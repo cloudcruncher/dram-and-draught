@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { experiences } from '../data/knowledge';
+const groups = [
+  ['trail', 'Trails'],
+  ['tour', 'Tours and visitor centres'],
+  ['walk', 'Walks and passports'],
+  ['brew', 'Brew your own'],
+] as const;
+---
+<Layout title="Experiences" current="experiences" description="Whisky trails, distillery tours, brewery tours and brew-your-own days.">
+  <h1>Experiences</h1>
+  <div class="notice"><strong>Check details and prices with the provider before booking.</strong> Dram &amp; Draught only links out. We take no bookings and are not affiliated with any provider listed.</div>
+  {groups.map(([kind, label]) => {
+    const items = experiences.filter((e) => e.kind === kind);
+    return items.length > 0 && (
+      <section>
+        <h2>{label}</h2>
+        <div class="grid g2">
+          {items.map((e) => (
+            <article class={`card ${e.drink}`}>
+              <h3>{e.name}</h3>
+              <p class="small muted">{e.drink === 'whisky' ? 'Whisky' : 'Beer'} · {e.where}</p>
+              <p>{e.summary}</p>
+              <a class="btn sm" href={e.url} target="_blank" rel="noopener noreferrer">Visit provider site<span class="sr"> (opens in a new tab)</span></a>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+</Layout>

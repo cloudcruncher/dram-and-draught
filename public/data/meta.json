@@ -1,0 +1,22 @@
+{
+ "built": "2026-12-05",
+ "counts": {
+  "distilleries": 222,
+  "breweries": 101
+ },
+ "sources": [
+  {
+   "name": "Wikidata",
+   "licence": "CC0 1.0",
+   "url": "https://www.wikidata.org/",
+   "used_for": "Scottish distilleries: location, founded/closed year, owner, website, Wikipedia link"
+  },
+  {
+   "name": "OpenStreetMap contributors",
+   "licence": "ODbL 1.0",
+   "url": "https://www.openstreetmap.org/copyright",
+   "used_for": "London breweries and taprooms; distillery visitor-centre tags"
+  }
+ ],
+ "notes": "Whisky regions are derived from location with a few named overrides; a brewery listed in OpenStreetMap may have closed. Prices are never scraped: shop links open retailer searches."
+}

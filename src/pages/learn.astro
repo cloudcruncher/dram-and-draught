@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { whiskyCards, beerCards, levels } from '../data/knowledge';
+const all = [
+  ...whiskyCards.map((c) => ({ ...c, drink: 'whisky' as const })),
+  ...beerCards.map((c) => ({ ...c, drink: 'beer' as const })),
+];
+const topics = [...new Set(all.flatMap((c) => c.tags))].sort();
+---
+<Layout title="Learn" current="learn" description="Bite-size whisky and beer knowledge cards that unlock as you level up.">
+  <h1>Learn</h1>
+  <p class="muted">Mark a card as read for +5 XP (once per card). Level 2 cards unlock at {levels[1]!.name}; level 3 at {levels[2]!.name}.</p>
+  <p><strong data-xp-level>Curious Sipper</strong> · <span data-xp-value>0</span> XP · <span class="muted" data-xp-next></span></p>
+  <form class="filters" id="filters" aria-label="Card filters" onsubmit="return false">
+    <div><label for="f-drink">Drink</label><select id="f-drink"><option value="">Whisky and beer</option><option value="whisky">Whisky</option><option value="beer">Beer</option></select></div>
+    <div><label for="f-topic">Topic</label><select id="f-topic"><option value="">All topics</option>{topics.map((t) => <option>{t}</option>)}</select></div>
+  </form>
+  <p class="small muted" id="count" role="status" aria-live="polite"></p>
+  <div class="grid g2" id="cards">
+    {all.map((c) => (
+      <article class={`card ${c.drink}`} data-drink={c.drink} data-tags={c.tags.join(' ')} data-level={c.level} data-id={c.id}>
+        <p class="small muted">{c.drink === 'whisky' ? 'Whisky' : 'Beer'} · {c.tags.join(', ')} · level {c.level}</p>
+        <h3>{c.title}</h3>
+        <p class="body">{c.body}</p>
+        <p class="lock-msg small muted" hidden>Locked: reach {levels[c.level - 1]!.name} to read this card.</p>
+        <button type="button" class="btn sm ghost read-btn">Mark as read (+5 XP)</button>
+      </article>
+    ))}
+  </div>
+  <script>
+    import { level, getState, markRead, bindXP } from '../lib/state';
+    const cards = [...document.querySelectorAll<HTMLElement>('#cards article')];
+    const f = (id: string) => (document.getElementById(id) as HTMLSelectElement).value;
+    function paint() {
+      const lvl = level(getState().xp).index;
+      const read = new Set(getState().read);
+      let shown = 0;
+      for (const c of cards) {
+        const locked = lvl < Number(c.dataset.level) - 1;
+        c.classList.toggle('locked', locked);
+        c.querySelector<HTMLElement>('.body')!.hidden = locked;
+        c.querySelector<HTMLElement>('.lock-msg')!.hidden = !locked;
+        const b = c.querySelector<HTMLButtonElement>('.read-btn')!;
+        b.hidden = locked;
+        const done = read.has(c.dataset.id!);
+        b.disabled = done; b.textContent = done ? 'Read ✓' : 'Mark as read (+5 XP)';
+        const show = (!f('f-drink') || c.dataset.drink === f('f-drink')) && (!f('f-topic') || c.dataset.tags!.split(' ').includes(f('f-topic')));
+        c.hidden = !show; if (show) shown++;
+      }
+      document.getElementById('count')!.textContent = `Showing ${shown} of ${cards.length} cards. ${read.size} read.`;
+    }
+    cards.forEach((c) => c.querySelector('.read-btn')!.addEventListener('click', () => { markRead(c.dataset.id!); paint(); }));
+    document.getElementById('filters')!.addEventListener('change', paint);
+    window.addEventListener('dd:xp', paint);
+    paint(); bindXP();
+  </script>
+</Layout>

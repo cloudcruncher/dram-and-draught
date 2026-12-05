@@ -1,0 +1,181 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { safeJson } from '../lib/safeJson';
+import { whiskyRegions } from '../data/knowledge';
+import distilleries from '../../public/data/distilleries.json';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const regionColour = Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour]));
+const slim = distilleries.map(({ id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia }) => ({
+  id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia,
+}));
+const ghosts = distilleries.filter((d) => d.status !== 'active').sort((a, z) => a.name.localeCompare(z.name));
+const axes = [['smoke', 'Smoke'], ['fruit', 'Fruit'], ['sweet', 'Sweet'], ['spice', 'Spice'], ['maritime', 'Maritime'], ['body', 'Body']] as const;
+---
+<Layout title="Whisky map" current="whisky" description="Map of Scottish distilleries by region, with stamps, region guides and ghost distilleries.">
+  <h1>Whisky map</h1>
+  <p class="lead muted">{distilleries.length} distilleries, past and present. Hollow grey markers are “ghosts”: lost or closed. Stamp the ones you visit for XP.</p>
+
+  <form class="filters" id="filters" aria-label="Map filters" onsubmit="return false">
+    <div><label for="f-region">Region</label>
+      <select id="f-region"><option value="">All regions</option>{whiskyRegions.map((r) => <option>{r.name}</option>)}</select></div>
+    <div><label for="f-status">Status</label>
+      <select id="f-status"><option value="">All</option><option value="active">Active</option><option value="lost">Lost</option><option value="closed">Closed</option></select></div>
+    <label class="chk" for="f-visitor"><input type="checkbox" id="f-visitor" /> Visitor centre</label>
+    <label class="chk" for="f-trail"><input type="checkbox" id="f-trail" /> Malt Whisky Trail</label>
+  </form>
+  <p class="small muted" id="count" role="status" aria-live="polite"></p>
+  <div id="map" class="map" role="region" aria-label="Map of distilleries" tabindex="-1"></div>
+  <div class="legend" aria-label="Legend">
+    {whiskyRegions.map((r) => <span><span class="dot" style={`background:${r.colour};border-color:${r.colour}`}></span>{r.name}</span>)}
+    <span><span class="dot" style="border-color:#777;border-style:dashed"></span>Lost / closed (ghost)</span>
+    <span><span class="dot" style="background:#c8780a;border-color:#2b1d12"></span>Stamped (dark outline)</span>
+  </div>
+  <h2 id="list-h">Active distilleries (list)</h2>
+  <p class="small muted">The same filters apply here. Use the buttons to stamp a visit without the map.</p>
+  <ul class="stamp-list" id="dist-list" aria-labelledby="list-h"></ul>
+  <script id="d-data" type="application/json" set:html={safeJson(slim)}></script>
+  <script id="d-colours" type="application/json" set:html={safeJson(regionColour)}></script>
+
+  <h2>The six regions</h2>
+  <div class="grid g2">
+    {whiskyRegions.map((r) => (
+      <article class="card whisky" style={`border-top-color:${r.colour}`} id={`region-${slugify(r.name)}`}>
+        <h3>{r.name}</h3>
+        <p><em>{r.tagline}</em></p>
+        <p>{r.character}</p>
+        <div aria-label="Flavour profile">
+          {axes.map(([k, label]) => (
+            <div class="fbar"><span>{label}</span><div class="bar-track" role="img" aria-label={`${label} ${r.profile[k]} out of 5`}><div class="bar-fill" style={`width:${r.profile[k] * 20}%;background:${r.colour}`}></div></div></div>
+          ))}
+        </div>
+        <p style="margin-top:.8rem">{r.flavours.map((f) => <span class="tag">{f}</span>)}</p>
+        <h4>Classics to start with</h4>
+        <ul>
+          {r.classics.map((c) => <li>{c} · <a href={`${b}/shop/#c-${slugify(c)}`}>Shop</a></li>)}
+        </ul>
+        <details>
+          <summary>Clues (what to look for)</summary>
+          <ul>{[...r.clues].reverse().map((c) => <li>{c}</li>)}</ul>
+        </details>
+        <p class="small muted" style="margin-top:.8rem"><strong>Did you know?</strong> {r.fact}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="ghosts">Ghost distilleries</h2>
+  <p class="muted">{ghosts.length} distilleries that no longer make whisky. Collect their lore for XP: it is history you can still taste in old bottles.</p>
+  <div class="grid g3">
+    {ghosts.map((g) => (
+      <article class="card ghost-card" data-ghost={g.id}>
+        <h3>{g.name}</h3>
+        <p class="small muted">{g.region} · {g.status === 'lost' ? 'Lost' : 'Closed'}{g.founded ? ` · founded ${g.founded}` : ''}{g.closed ? ` · closed ${g.closed}` : ''}{g.founded && g.closed ? ` · ran ${g.closed - g.founded} years` : ''}</p>
+        {g.owners.length > 0 && <p class="small">Owners: {g.owners.join(', ')}</p>}
+        <p class="small">{g.wikipedia && /^https?:\/\//i.test(g.wikipedia) && <a href={g.wikipedia} target="_blank" rel="noopener noreferrer">Wikipedia</a>}</p>
+        <button class="btn sm ghost" type="button" data-collect={g.id}>Collect lore</button>
+      </article>
+    ))}
+  </div>
+
+  <script>
+    import { makeMap, L, tip } from '../lib/map';
+    import { isStamped, stamp, bindXP, isHttpUrl } from '../lib/state';
+    interface D { id: string; name: string; lat: number; lon: number; founded: number | null; closed: number | null; region: string; status: string; visitorCentre: boolean; trails: string[]; website: string | null; wikipedia: string | null }
+    const data = JSON.parse(document.getElementById('d-data')!.textContent!) as D[];
+    const colours = JSON.parse(document.getElementById('d-colours')!.textContent!) as Record<string, string>;
+    const map = makeMap(document.getElementById('map')!, [57.2, -4.2], 6);
+    const layer = L.layerGroup().addTo(map);
+    const markers = new Map<string, L.CircleMarker>();
+
+    const style = (d: D): L.CircleMarkerOptions => {
+      const col = colours[d.region] ?? '#c8780a';
+      const stamped = isStamped('distilleries', d.id);
+      if (d.status !== 'active') return { radius: 6, color: stamped ? '#2b1d12' : '#777', weight: stamped ? 3 : 2, dashArray: '3 3', fill: false };
+      return { radius: 7, color: stamped ? '#2b1d12' : '#fff', weight: stamped ? 3 : 1.5, fillColor: col, fillOpacity: 0.9 };
+    };
+
+    const popup = (d: D): HTMLElement => {
+      const el = document.createElement('div');
+      const h = document.createElement('strong'); h.textContent = d.name; el.append(h);
+      const p = document.createElement('div');
+      p.textContent = `${d.region} · ${d.status === 'active' ? 'Active' : d.status === 'lost' ? 'Lost' : 'Closed'}` +
+        (d.founded ? ` · founded ${d.founded}` : '') + (d.closed ? ` · closed ${d.closed}` : '') + (d.visitorCentre ? ' · visitor centre' : '');
+      el.append(p);
+      const links = document.createElement('div');
+      for (const [label, url] of [['Website', d.website], ['Wikipedia', d.wikipedia]] as const) {
+        if (!isHttpUrl(url)) continue;
+        const a = document.createElement('a'); a.href = url; a.textContent = label; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        links.append(a, ' ');
+      }
+      el.append(links);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn sm'; btn.style.marginTop = '.4rem';
+      const paint = () => { btn.textContent = isStamped('distilleries', d.id) ? 'Stamped ✓' : 'Stamp visit'; btn.disabled = isStamped('distilleries', d.id); };
+      paint();
+      btn.addEventListener('click', () => { stamp('distilleries', d.id); paint(); markers.get(d.id)?.setStyle(style(d)); syncGhost(d.id); renderList(); });
+      el.append(btn);
+      return el;
+    };
+
+    for (const d of data) {
+      const m = L.circleMarker([d.lat, d.lon], style(d)).bindPopup(() => popup(d)).bindTooltip(tip(d.name));
+      markers.set(d.id, m);
+    }
+
+    const f = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+    const count = document.getElementById('count')!;
+    const apply = () => {
+      layer.clearLayers();
+      let n = 0;
+      for (const d of data) {
+        if (f('f-region').value && d.region !== f('f-region').value) continue;
+        if (f('f-status').value && d.status !== f('f-status').value) continue;
+        if (f('f-visitor').checked && !d.visitorCentre) continue;
+        if (f('f-trail').checked && !d.trails.includes('Malt Whisky Trail')) continue;
+        markers.get(d.id)!.setStyle(style(d)).addTo(layer);
+        n++;
+      }
+      count.textContent = `Showing ${n} of ${data.length} distilleries.`;
+      renderList();
+    };
+    const list = document.getElementById('dist-list')!;
+    function renderList() {
+      list.replaceChildren();
+      for (const d of data) {
+        if (d.status !== 'active') continue;
+        if (f('f-region').value && d.region !== f('f-region').value) continue;
+        if (f('f-status').value && d.status !== f('f-status').value) continue;
+        if (f('f-visitor').checked && !d.visitorCentre) continue;
+        if (f('f-trail').checked && !d.trails.includes('Malt Whisky Trail')) continue;
+        const on = isStamped('distilleries', d.id);
+        const li = document.createElement('li'); li.className = on ? 'done' : '';
+        const info = document.createElement('span');
+        const n = document.createElement('strong'); n.textContent = d.name;
+        const sub = document.createElement('span'); sub.className = 'small muted'; sub.style.display = 'block';
+        sub.textContent = [d.region, d.founded ? `founded ${d.founded}` : '', d.visitorCentre ? 'visitor centre' : ''].filter(Boolean).join(' · ');
+        info.append(n, sub);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ghost';
+        b.textContent = on ? 'Stamped ✓' : 'Stamp'; b.disabled = on;
+        b.setAttribute('aria-label', `${on ? 'Stamped' : 'Stamp'} ${d.name}`);
+        b.addEventListener('click', () => { stamp('distilleries', d.id); markers.get(d.id)?.setStyle(style(d)); syncGhost(d.id); renderList(); });
+        li.append(info, b); list.append(li);
+      }
+    }
+    document.getElementById('filters')!.addEventListener('change', apply);
+    apply();
+
+    function syncGhost(id: string) {
+      const b = document.querySelector<HTMLButtonElement>(`[data-collect="${id}"]`);
+      if (!b) return;
+      const on = isStamped('distilleries', id);
+      b.textContent = on ? 'Collected ✓' : 'Collect lore';
+      b.disabled = on;
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-collect]').forEach((b) => {
+      const id = b.dataset.collect!;
+      syncGhost(id);
+      b.addEventListener('click', () => { stamp('distilleries', id); syncGhost(id); markers.get(id)?.setStyle(style(data.find((d) => d.id === id)!)); });
+    });
+    bindXP();
+  </script>
+</Layout>

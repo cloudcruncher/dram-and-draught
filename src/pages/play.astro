@@ -1,0 +1,262 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { safeJson } from '../lib/safeJson';
+import distilleries from '../../public/data/distilleries.json';
+const slim = distilleries
+  .filter((d) => d.status === 'active' && d.founded)
+  .map(({ id, name, founded, region }) => ({ id, name, founded, region }));
+---
+<Layout title="Play" current="play" description="Five whisky and beer games: Blind Detective, Region Roulette, Older or Younger, Style Sleuth and Flavour Match.">
+  <h1>Play</h1>
+  <p class="muted">Every correct answer earns XP. Your best scores are saved on this device.</p>
+  <div class="tabs" role="group" aria-label="Choose a game" id="tabs">
+    <button class="chip" type="button" data-game="detective" aria-pressed="true">Blind Detective</button>
+    <button class="chip" type="button" data-game="roulette" aria-pressed="false">Region Roulette</button>
+    <button class="chip" type="button" data-game="older" aria-pressed="false">Older or Younger</button>
+    <button class="chip" type="button" data-game="sleuth" aria-pressed="false">Style Sleuth</button>
+    <button class="chip" type="button" data-game="flavour" aria-pressed="false">Flavour Match</button>
+  </div>
+  <section class="card game" id="panel" aria-labelledby="game-title">
+    <h2 id="game-title" style="margin-top:0"></h2>
+    <p class="muted" id="game-help"></p>
+    <p class="small"><strong>Best:</strong> <span id="best">0</span> · <strong>Score:</strong> <span id="score">0</span></p>
+    <div id="stage"></div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  </section>
+  <script id="d-data" type="application/json" set:html={safeJson(slim)}></script>
+
+  <script>
+    import { whiskyRegions, beerStyles, flavourWheel, retailers } from '../data/knowledge';
+    import type { BeerStyle } from '../data/knowledge';
+    import { addXP, addGameXP, recordBest, getState, bindXP } from '../lib/state';
+    interface D { id: string; name: string; founded: number; region: string }
+    const dists = JSON.parse(document.getElementById('d-data')!.textContent!) as D[];
+
+    // ---------- helpers
+    const params = new URLSearchParams(location.search);
+    const today = new Date().toISOString().slice(0, 10);
+    function mulberry(seed: number) {
+      return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }
+    let rand: () => number = Math.random;
+    const pick = <T,>(a: readonly T[]): T => a[Math.floor(rand() * a.length)]!;
+    const shuffle = <T,>(a: readonly T[]): T[] => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [r[i], r[j]] = [r[j]!, r[i]!]; } return r; };
+    function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
+      const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
+    }
+    function btn(text: string, onClick: () => void, cls = 'btn'): HTMLButtonElement {
+      const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', onClick); return b;
+    }
+    const $ = (id: string) => document.getElementById(id)!;
+    const stage = $('stage'), feedback = $('feedback');
+    let score = 0;
+    let current = 'detective';
+    const setScore = (n: number) => { score = n; $('score').textContent = String(n); if (recordBest(current, n)) { /* new best */ } $('best').textContent = String(getState().best[current] ?? 0); };
+    const say = (t: string) => { feedback.textContent = t; };
+    const disable = (box: HTMLElement) => box.querySelectorAll('button').forEach((b) => (b.disabled = true));
+
+    function optionsGrid(labels: string[], onPick: (label: string, b: HTMLButtonElement) => void): HTMLElement {
+      const g = el('div', 'opts');
+      g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Answer options');
+      for (const l of labels) { const b = btn(l, () => onPick(l, b)); g.append(b); }
+      return g;
+    }
+
+    // ---------- a. Blind Detective
+    function detective() {
+      let mode: 'whisky' | 'beer' = 'whisky';
+      let daily = params.get('daily') === '1';
+      if (daily) { rand = mulberry(Number(today.replace(/-/g, ''))); mode = rand() < 0.5 ? 'whisky' : 'beer'; }
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const items = mode === 'whisky' ? whiskyRegions.map((r) => ({ name: r.name, clues: r.clues })) : beerStyles.map((s) => ({ name: s.name, clues: s.clues }));
+        const answer = pick(items);
+        const opts = shuffle([answer, ...shuffle(items.filter((i) => i !== answer)).slice(0, 3)]).map((i) => i.name);
+        let used = 1; let done = false;
+        const modes = el('div', 'tabs');
+        if (!daily) for (const m of ['whisky', 'beer'] as const) {
+          const b = btn(m === 'whisky' ? 'Whisky region' : 'Beer style', () => { mode = m; round(); }, 'chip');
+          b.setAttribute('aria-pressed', String(mode === m)); modes.append(b);
+        } else modes.append(el('p', 'small muted', `Daily challenge for ${today}: everyone gets the same puzzle.`));
+        const ol = el('ol', 'clues'); ol.setAttribute('aria-label', 'Clues');
+        const clues = [...answer.clues];
+        const showClues = () => { ol.replaceChildren(...clues.slice(0, used).map((c) => el('li', '', c))); };
+        showClues();
+        const more = btn('Reveal next clue', () => { if (used < clues.length) { used++; showClues(); say(`Clue ${used} of ${clues.length}. Worth ${6 - used} points.`); } if (used >= clues.length) more.disabled = true; }, 'btn ghost');
+        if (used >= clues.length) more.disabled = true;
+        const grid = optionsGrid(opts, (label, b) => {
+          if (done) return;
+          if (label === answer.name) {
+            done = true; const pts = 6 - used; b.classList.add('right'); disable(grid); more.disabled = true;
+            setScore(score + pts); addGameXP('detective', pts);
+            if (daily) addXP(10, `daily:${today}`);
+            say(`Correct, it is ${answer.name}. +${pts} points.`);
+            stage.append(btn('Next round', () => { daily = false; rand = Math.random; round(); }));
+          } else {
+            b.classList.add('wrong'); b.disabled = true;
+            if (used < clues.length) { used++; showClues(); say(`Not ${label}. Here is another clue.`); if (used >= clues.length) more.disabled = true; }
+            else { done = true; disable(grid); say(`Not ${label}. The answer was ${answer.name}.`); stage.append(btn('Next round', () => { daily = false; rand = Math.random; round(); })); }
+          }
+        });
+        stage.prepend(modes);
+        stage.append(el('p', 'small muted', 'Clues start with the hardest. You start at 5 points and lose 1 per extra clue.'), ol, more, grid);
+      };
+      round();
+    }
+
+    // ---------- b. Region Roulette
+    function roulette() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        if (!dists.length) { stage.append(el('p', '', 'No distillery data available.')); return; }
+        const d = pick(dists);
+        stage.append(el('p', '', 'Which whisky region is this distillery in?'));
+        const h = el('h3', '', d.name); const yr = el('p', 'muted', `Founded ${d.founded}`);
+        const grid = optionsGrid(whiskyRegions.map((r) => r.name), (label, b) => {
+          disable(grid);
+          if (label === d.region) { b.classList.add('right'); setScore(score + 1); addGameXP('roulette', 3); say(`Correct, ${d.name} is in ${d.region}. Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { b.classList.add('wrong'); grid.querySelectorAll('button').forEach((x) => { if (x.textContent === d.region) x.classList.add('right'); }); say(`Not quite: ${d.name} is in ${d.region}. Streak ended at ${score}.`); setScore(0); stage.append(btn('Try another', round)); }
+        });
+        stage.append(h, yr, grid);
+      };
+      round();
+    }
+
+    // ---------- c. Older or Younger
+    function older() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const a = pick(dists); let b = pick(dists);
+        for (let i = 0; i < 50 && b.founded === a.founded; i++) b = pick(dists);
+        if (dists.length < 2 || b.founded === a.founded) { stage.append(el('p', '', 'Not enough distillery data for this game.')); return; }
+        stage.append(el('p', '', 'Which distillery was founded first?'));
+        const grid = optionsGrid([a.name, b.name], (label, btnEl) => {
+          disable(grid);
+          const winner = a.founded < b.founded ? a : b;
+          const detail = `${a.name}: ${a.founded}. ${b.name}: ${b.founded}.`;
+          if (label === winner.name) { btnEl.classList.add('right'); setScore(score + 1); addGameXP('older', 2); say(`Correct. ${detail} Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { btnEl.classList.add('wrong'); say(`Wrong. ${detail} Streak ended at ${score}.`); setScore(0); stage.append(btn('Try again', round)); }
+        });
+        stage.append(grid);
+      };
+      round();
+    }
+
+    // ---------- d. Style Sleuth
+    const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
+    function sleuth() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const s = pick(beerStyles);
+        const abv = Math.round((s.abv[0] + rand() * (s.abv[1] - s.abv[0])) * 10) / 10;
+        const ibu = Math.round(s.ibu[0] + rand() * (s.ibu[1] - s.ibu[0]));
+        const fits = (x: BeerStyle) => abv >= x.abv[0] && abv <= x.abv[1] && ibu >= x.ibu[0] && ibu <= x.ibu[1] && x.colour === s.colour;
+        const valid = beerStyles.filter(fits);
+        const opts = shuffle([s, ...shuffle(beerStyles.filter((x) => !fits(x))).slice(0, 3)]).map((x) => x.name);
+        const sw = el('span', 'swatch'); sw.style.background = swatch[s.colour]!; sw.setAttribute('role', 'img'); sw.setAttribute('aria-label', `Colour ${s.colour}`);
+        const p = el('p'); p.append(sw, ` ${s.colour} · ABV ${abv}% · ${ibu} IBU`);
+        stage.append(el('p', '', 'Which beer style fits these numbers?'), p);
+        const grid = optionsGrid(opts, (label, b) => {
+          disable(grid);
+          if (valid.some((v) => v.name === label)) { b.classList.add('right'); setScore(score + 1); addGameXP('sleuth', 3); say(`Correct: ${label}. Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { b.classList.add('wrong'); say(`Not ${label}. A fit would be ${valid.map((v) => v.name).join(' or ')}. Streak ended at ${score}.`); setScore(0); stage.append(btn('Try another', round)); }
+        });
+        stage.append(grid);
+      };
+      round();
+    }
+
+    // ---------- e. Flavour Match
+    type Axes = Record<string, number>;
+    const W: Record<string, Axes> = {
+      smoke: { smoke: 5 }, medicinal: { smoke: 4, maritime: 4 }, maritime: { maritime: 5 }, fruit: { fruit: 5 },
+      dried: { fruit: 4, sweet: 3, body: 3 }, citrus: { fruit: 4 }, floral: { fruit: 2, body: 1 }, honey: { sweet: 5 },
+      toffee: { sweet: 4, body: 3 }, spice: { spice: 5 }, wood: { spice: 3, body: 3 }, nutty: { body: 3, sweet: 2 },
+      'b:bitter': { bitter: 5 }, 'b:citrus': { hopAroma: 4, bitter: 3 }, 'b:tropical': { hopAroma: 5 }, 'b:pine': { hopAroma: 4, bitter: 4 },
+      'b:bready': { malt: 4 }, 'b:caramel': { malt: 5 }, 'b:roast': { roast: 5 }, 'b:sour': { sour: 5 }, 'b:fruity': { hopAroma: 3, body: 2 },
+      'b:spicy': { bitter: 2, body: 2 }, 'b:body': { body: 5 }, 'b:crisp': { body: 1, malt: 1 },
+    };
+    const negAxes = new Set(['smoke', 'maritime', 'sour', 'roast']);
+    function similarity(target: Axes, profile: Axes): number {
+      let num = 0, den = 0;
+      for (const ax of Object.keys(profile)) {
+        const specified = target[ax] !== undefined;
+        const want = specified ? target[ax]! : negAxes.has(ax) ? 0 : 2;
+        const w = specified ? 1 : 0.4;
+        num += w * (1 - Math.abs(profile[ax]! - want) / 5); den += w;
+      }
+      return num / den;
+    }
+    function flavour() {
+      let mode: 'whisky' | 'beer' = 'whisky';
+      const chosen = new Set<string>();
+      const render = () => {
+        stage.replaceChildren(); say('');
+        const modes = el('div', 'tabs');
+        for (const m of ['whisky', 'beer'] as const) { const b = btn(m === 'whisky' ? 'Whisky' : 'Beer', () => { mode = m; chosen.clear(); render(); }, 'chip'); b.setAttribute('aria-pressed', String(mode === m)); modes.append(b); }
+        stage.append(modes, el('p', '', 'Pick 2 or 3 flavours you enjoy.'));
+        const chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Flavours');
+        const key = (id: string) => (mode === 'beer' ? `b:${id}` : id);
+        for (const f of flavourWheel[mode]) {
+          const c = btn(f.label, () => {
+            if (chosen.has(f.id)) chosen.delete(f.id); else if (chosen.size < 3) chosen.add(f.id); else say('Three flavours at most. Deselect one first.');
+            chips.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(chosen.has(flavourWheel[mode][i]!.id))));
+            go.disabled = chosen.size < 2;
+          }, 'chip');
+          c.setAttribute('aria-pressed', String(chosen.has(f.id))); chips.append(c);
+        }
+        const out = el('div'); out.setAttribute('aria-live', 'polite');
+        const go = btn('Find matches', () => {
+          const target: Axes = {}; const cnt: Axes = {};
+          for (const id of chosen) for (const [ax, v] of Object.entries(W[key(id)] ?? {})) { target[ax] = (target[ax] ?? 0) + v; cnt[ax] = (cnt[ax] ?? 0) + 1; }
+          for (const ax of Object.keys(target)) target[ax] = target[ax]! / cnt[ax]!;
+          const pool = mode === 'whisky'
+            ? whiskyRegions.map((r) => ({ name: r.name, profile: r.profile as Axes, queries: r.classics.slice(0, 3).map((c) => `${c} whisky`), drink: 'whisky' as const }))
+            : beerStyles.map((s) => ({ name: s.name, profile: s.profile as Axes, queries: [`${s.name} beer`], drink: 'beer' as const }));
+          const ranked = pool.map((p) => ({ ...p, sim: similarity(target, p.profile) })).sort((a, z) => z.sim - a.sim).slice(0, 3);
+          out.replaceChildren();
+          for (const r of ranked) {
+            const card = el('div', 'card'); card.style.marginTop = '.6rem';
+            card.append(el('h3', '', `${r.name} · ${Math.round(r.sim * 100)}% match`));
+            const rs = retailers.filter((x) => x.drinks.includes(r.drink));
+            const links = el('p', 'small');
+            for (const q of r.queries) for (const rt of rs.slice(0, 2)) {
+              const a = el('a', '', `${q.replace(/ (whisky|beer)$/, '')} at ${rt.name}`); a.href = rt.search + encodeURIComponent(q);
+              a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; links.append(a, el('br'));
+            }
+            card.append(links); out.append(card);
+          }
+          out.append(el('p', 'small muted', 'Links open retailer searches. No live prices.'));
+          addGameXP('flavour', 3);
+          const top = Math.round(ranked[0]!.sim * 100);
+          score = top; $('score').textContent = String(top);
+          if (recordBest('flavour', top)) { /* saved */ } $('best').textContent = String(getState().best.flavour ?? 0);
+          say(`Best match: ${ranked[0]!.name}.`);
+        });
+        go.disabled = chosen.size < 2;
+        stage.append(chips, el('p'), go, out);
+      };
+      render();
+    }
+
+    // ---------- shell
+    const games: Record<string, { title: string; help: string; start: () => void }> = {
+      detective: { title: 'Blind Detective', help: 'Guess the whisky region or beer style from clues, hardest first. You start at 5 points and lose 1 for each extra clue. Whisky regions have 4 clues (lowest score 2); beer styles have 3 (lowest score 3). Game XP is capped at 30 per game per day.', start: detective },
+      roulette: { title: 'Region Roulette', help: 'Given a distillery and its founding year, pick its region. Build a streak.', start: roulette },
+      older: { title: 'Older or Younger', help: 'Two distilleries: which was founded first? Build a streak.', start: older },
+      sleuth: { title: 'Style Sleuth', help: 'ABV, IBU and colour are the clues. Name the beer style.', start: sleuth },
+      flavour: { title: 'Flavour Match', help: 'Choose flavours you love; we rank regions or styles by profile. Score is the top match percentage.', start: flavour },
+    };
+    function open(id: string) {
+      current = id; rand = Math.random; score = 0;
+      document.querySelectorAll<HTMLButtonElement>('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === id)));
+      $('game-title').textContent = games[id]!.title; $('game-help').textContent = games[id]!.help;
+      $('score').textContent = '0'; $('best').textContent = String(getState().best[id] ?? 0);
+      games[id]!.start();
+    }
+    document.querySelectorAll<HTMLButtonElement>('#tabs button').forEach((b) => b.addEventListener('click', () => open(b.dataset.game!)));
+    const g = params.get('game');
+    open(g && games[g] ? g : 'detective');
+    bindXP();
+  </script>
+</Layout>

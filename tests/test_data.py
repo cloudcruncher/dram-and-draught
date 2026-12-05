@@ -1,0 +1,100 @@
+"""Data contract: fail the refresh before anything is committed or deployed."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+from build_data import in_scotland, region_of  # noqa: E402
+
+DATA = ROOT / "public" / "data"
+REGIONS = {"Speyside", "Highland", "Lowland", "Islay", "Islands", "Campbeltown"}
+
+
+def load(name):
+    return json.loads((DATA / name).read_text())
+
+
+def test_distilleries_contract():
+    rows = load("distilleries.json")
+    assert len(rows) >= 150
+    assert len({r["id"] for r in rows}) == len(rows)
+    for r in rows:
+        assert r["region"] in REGIONS
+        assert r["status"] in {"active", "lost", "closed"}
+        assert 54.6 <= r["lat"] <= 61 and -8 <= r["lon"] <= 0
+    active = [r for r in rows if r["status"] == "active"]
+    assert len(active) >= 100
+    assert {r["region"] for r in active} == REGIONS
+
+
+def test_breweries_contract():
+    rows = load("breweries.json")
+    assert len(rows) >= 60
+    for r in rows:
+        assert r["kind"] in {"brewery", "taproom"}
+        assert 51.25 <= r["lat"] <= 51.72 and -0.55 <= r["lon"] <= 0.35
+    assert sum(r["beerMile"] for r in rows) >= 5
+
+
+def test_meta_has_licences():
+    meta = load("meta.json")
+    assert {s["licence"] for s in meta["sources"]} >= {"CC0 1.0", "ODbL 1.0"}
+
+
+def test_regions_of_known_distilleries():
+    known = {
+        ("Lagavulin", 55.635, -6.126): "Islay",
+        ("Springbank", 55.425, -5.608): "Campbeltown",
+        ("Talisker", 57.302, -6.357): "Islands",
+        ("Highland Park", 58.968, -2.955): "Islands",
+        ("Glenfiddich", 57.455, -3.128): "Speyside",
+        ("Auchentoshan", 55.923, -4.437): "Lowland",
+        ("Glenkinchie", 55.886, -2.892): "Lowland",
+        ("Oban", 56.414, -5.472): "Highland",
+        ("Deanston", 56.189, -4.072): "Highland",
+        ("Glengoyne", 56.007, -4.363): "Highland",
+        ("Jura", 55.833, -5.952): "Islands",
+    }
+    for (name, lat, lon), region in known.items():
+        assert region_of(name, lat, lon) == region, name
+
+
+def test_border_filter():
+    assert not in_scotland(55.205, -6.522)  # Bushmills, Northern Ireland
+    assert not in_scotland(54.67, -3.30)  # The Lakes, Cumbria
+    assert in_scotland(54.86, -4.45)  # Bladnoch
+    assert in_scotland(55.0, -3.27)  # Annandale
+
+
+URL_OK = __import__("re").compile(r"^https?://", __import__("re").I)
+
+
+def test_urls_are_http_only_and_names_have_no_markup():
+    for fname in ("distilleries.json", "breweries.json"):
+        for r in load(fname):
+            for key in ("website", "wikipedia"):
+                if key in r:
+                    assert r[key] is None or URL_OK.match(r[key]), (r["name"], r[key])
+            assert "<" not in r["name"] and ">" not in r["name"], r["name"]
+
+
+def test_safe_url():
+    from build_data import safe_url
+
+    assert safe_url("javascript:alert(1)") is None
+    assert safe_url("data:text/html,x") is None
+    assert safe_url("www.example.com") == "https://www.example.com"
+    assert safe_url("http://a.example/x") == "http://a.example/x"
+    assert safe_url("ftp://a.example") is None
+    assert safe_url(None) is None
+
+
+def test_visitor_centres_floor():
+    # Overpass returning nothing must not silently wipe the tags: current count is 46.
+    assert sum(r["visitorCentre"] for r in load("distilleries.json")) >= 30
+
+
+def test_game_data_has_distinct_founded_years():
+    years = {r["founded"] for r in load("distilleries.json") if r["status"] == "active" and r["founded"]}
+    assert len(years) >= 2

@@ -1,0 +1,236 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { safeJson } from '../lib/safeJson';
+import { flavourWheel } from '../data/knowledge';
+import distilleries from '../../public/data/distilleries.json';
+import breweries from '../../public/data/breweries.json';
+const places = {
+  whisky: [...distilleries].sort((a, z) => a.name.localeCompare(z.name)).map((d) => ({ ref: `d:${d.id}`, name: d.name })),
+  beer: [...breweries].sort((a, z) => a.name.localeCompare(z.name)).map((b) => ({ ref: `b:${b.id}`, name: b.name })),
+};
+---
+<Layout title="Journal" current="journal" description="Your private tasting and visit log with photos, stored only on this device.">
+  <h1>Journal</h1>
+  <p class="muted">Your own tasting and visit log. Entries and photos stay in this browser (IndexedDB) and never leave your device. Each new entry earns +10 XP; linking a place stamps it in your passport. Clearing browser data deletes your journal, so export a backup now and then.</p>
+
+  <section class="card" aria-labelledby="form-h">
+    <h2 id="form-h" style="margin-top:0">New entry</h2>
+    <form id="entry-form" autocomplete="off">
+      <div class="filters" style="margin-top:0">
+        <div class="field"><label for="e-date">Date</label><input id="e-date" type="date" required /></div>
+        <div class="field"><label for="e-type">Type</label><select id="e-type"><option value="whisky">Whisky</option><option value="beer">Beer</option></select></div>
+        <div class="field"><label for="e-rating">Rating</label><select id="e-rating"><option value="1">1 ★</option><option value="2">2 ★★</option><option value="3" selected>3 ★★★</option><option value="4">4 ★★★★</option><option value="5">5 ★★★★★</option></select></div>
+      </div>
+      <div class="field"><label for="e-name">Drink name</label><input id="e-name" type="text" required maxlength="200" style="width:100%" /></div>
+      <div class="filters" style="margin-top:0">
+        <div class="field"><label for="e-place">Place (optional)</label><select id="e-place"></select></div>
+        <div class="field"><label for="e-place-text">or somewhere else</label><input id="e-place-text" type="text" maxlength="200" /></div>
+      </div>
+      <fieldset class="field" style="border:1px solid var(--line);border-radius:8px">
+        <legend>Flavours</legend>
+        <div class="chips" id="e-flavours"></div>
+      </fieldset>
+      <div class="field"><label for="e-notes">Notes</label><textarea id="e-notes" maxlength="5000"></textarea></div>
+      <div class="field">
+        <label for="e-photos">Photos (up to 3)</label>
+        <input id="e-photos" type="file" accept="image/*" multiple />
+        <p class="small muted">Photos are resized in your browser (max 1280px, JPEG) before saving.</p>
+        <div class="thumbs" id="e-thumbs"></div>
+      </div>
+      <div class="row">
+        <button class="btn" type="submit" id="e-save">Add entry</button>
+        <button class="btn ghost" type="button" id="e-cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <p class="feedback" id="form-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <h2>Entries</h2>
+  <div class="row" style="margin-bottom:1rem">
+    <button class="btn ghost" type="button" id="export">Export JSON</button>
+    <span class="btn ghost file-btn"><label for="import" style="margin:0;font-weight:600;cursor:pointer">Import JSON</label>
+    <input id="import" type="file" accept="application/json,.json" /></span>
+    <span class="small muted" id="io-msg" role="status" aria-live="polite"></span>
+  </div>
+  <div class="grid g2" id="entries"></div>
+  <p class="muted" id="empty" hidden>No entries yet. Add your first dram or draught above.</p>
+
+  <script id="places" type="application/json" set:html={safeJson(places)}></script>
+  <script id="wheel" type="application/json" set:html={safeJson(flavourWheel)}></script>
+
+  <script>
+    import { listEntries, saveEntry, deleteEntry, newId, compressImage, exportAll, importAll, MAX_IMPORT_BYTES } from '../lib/journal';
+    import type { JournalEntry } from '../lib/journal';
+    import { addXPDailyLimited, stamp, bindXP } from '../lib/state';
+
+    type Type = 'whisky' | 'beer';
+    const places = JSON.parse(document.getElementById('places')!.textContent!) as Record<Type, { ref: string; name: string }[]>;
+    const wheel = JSON.parse(document.getElementById('wheel')!.textContent!) as Record<Type, { id: string; label: string }[]>;
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const form = $<HTMLFormElement>('entry-form');
+    const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+    let editing: JournalEntry | null = null;
+    let photos: Blob[] = [];
+    let flavours = new Set<string>();
+    let formUrls: string[] = [];
+    let listUrls: string[] = [];
+    const placeName = (e: JournalEntry): string => {
+      if (e.placeRef) for (const t of ['whisky', 'beer'] as const) { const p = places[t].find((x) => x.ref === e.placeRef); if (p) return p.name; }
+      return e.placeText;
+    };
+
+    function drawPlaces() {
+      const type = $<HTMLSelectElement>('e-type').value as Type;
+      const sel = $<HTMLSelectElement>('e-place'); const keep = sel.value;
+      sel.replaceChildren(new Option('None', ''));
+      for (const p of places[type]) sel.add(new Option(p.name, p.ref));
+      sel.value = places[type].some((p) => p.ref === keep) ? keep : '';
+    }
+    function drawFlavours() {
+      const type = $<HTMLSelectElement>('e-type').value as Type;
+      const box = $('e-flavours'); box.replaceChildren();
+      for (const f of wheel[type]) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = f.label;
+        b.setAttribute('aria-pressed', String(flavours.has(f.label)));
+        b.addEventListener('click', () => { if (flavours.has(f.label)) flavours.delete(f.label); else flavours.add(f.label); b.setAttribute('aria-pressed', String(flavours.has(f.label))); });
+        box.append(b);
+      }
+    }
+    function drawThumbs() {
+      formUrls.forEach((u) => URL.revokeObjectURL(u)); formUrls = [];
+      const box = $('e-thumbs'); box.replaceChildren();
+      photos.forEach((p, i) => {
+        const wrap = document.createElement('div');
+        const img = document.createElement('img'); const u = URL.createObjectURL(p); formUrls.push(u); img.src = u; img.alt = `Photo ${i + 1}`;
+        const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn sm ghost'; rm.textContent = 'Remove'; rm.setAttribute('aria-label', `Remove photo ${i + 1}`);
+        rm.addEventListener('click', () => { photos.splice(i, 1); drawThumbs(); });
+        wrap.append(img, document.createElement('br'), rm); box.append(wrap);
+      });
+    }
+    function resetForm() {
+      editing = null; photos = []; flavours = new Set();
+      form.reset(); $<HTMLInputElement>('e-date').value = today(); $<HTMLSelectElement>('e-rating').value = '3';
+      $('form-h').textContent = 'New entry'; $('e-save').textContent = 'Add entry'; $('e-cancel').hidden = true;
+      drawPlaces(); drawFlavours(); drawThumbs();
+    }
+
+    $('e-type').addEventListener('change', () => { flavours = new Set(); drawPlaces(); drawFlavours(); });
+    $('e-photos').addEventListener('change', async (ev) => {
+      const input = ev.target as HTMLInputElement; const msg = $('form-msg');
+      const files = [...(input.files ?? [])];
+      input.disabled = true; $('e-save').setAttribute('disabled', '');
+      try {
+        for (const f of files) {
+          if (photos.length >= 3) { msg.textContent = 'Only 3 photos per entry.'; break; }
+          try {
+            const blob = await compressImage(f);
+            if (photos.length >= 3) { msg.textContent = 'Only 3 photos per entry.'; break; }
+            photos.push(blob);
+          } catch { msg.textContent = `Could not read ${f.name}.`; }
+        }
+      } finally {
+        input.disabled = false; $('e-save').removeAttribute('disabled'); input.value = ''; drawThumbs();
+      }
+    });
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = $('form-msg');
+      const val = (id: string) => $<HTMLInputElement>(id).value;
+      const entry: JournalEntry = {
+        id: editing?.id ?? newId(), created: editing?.created ?? Date.now(),
+        date: val('e-date'), name: val('e-name').trim(), type: val('e-type') as Type,
+        placeRef: val('e-place'), placeText: val('e-place-text').trim(), rating: Number(val('e-rating')),
+        flavours: [...flavours], notes: val('e-notes').trim(), photos: [...photos],
+      };
+      try {
+        await saveEntry(entry);
+      } catch {
+        msg.textContent = 'Could not save: this browser blocked storage (private mode?).'; return;
+      }
+      const wasNew = !editing;
+      if (wasNew) addXPDailyLimited('journal', 10, 3);
+      if (entry.placeRef.startsWith('d:')) stamp('distilleries', entry.placeRef.slice(2));
+      else if (entry.placeRef.startsWith('b:')) stamp('breweries', entry.placeRef.slice(2));
+      msg.textContent = wasNew ? 'Entry added.' : 'Entry updated.';
+      resetForm(); await render();
+    });
+    $('e-cancel').addEventListener('click', () => { resetForm(); $('form-msg').textContent = 'Edit cancelled.'; });
+
+    function startEdit(e: JournalEntry) {
+      editing = e; photos = [...e.photos]; flavours = new Set(e.flavours);
+      $<HTMLInputElement>('e-date').value = e.date; $<HTMLSelectElement>('e-type').value = e.type;
+      $<HTMLSelectElement>('e-rating').value = String(e.rating); $<HTMLInputElement>('e-name').value = e.name;
+      drawPlaces(); $<HTMLSelectElement>('e-place').value = e.placeRef; $<HTMLInputElement>('e-place-text').value = e.placeText;
+      $<HTMLTextAreaElement>('e-notes').value = e.notes;
+      $('form-h').textContent = 'Edit entry'; $('e-save').textContent = 'Save changes'; $('e-cancel').hidden = false;
+      drawFlavours(); drawThumbs(); form.scrollIntoView({ behavior: 'smooth' }); $<HTMLInputElement>('e-name').focus();
+    }
+
+    let renderToken = 0;
+    async function render() {
+      const token = ++renderToken;
+      let entries: JournalEntry[] = [];
+      try { entries = await listEntries(); } catch { if (token === renderToken) { $('empty').hidden = false; $('empty').textContent = 'Journal storage is unavailable in this browser.'; } return; }
+      if (token !== renderToken) return; // a newer render started while we waited
+      listUrls.forEach((u) => URL.revokeObjectURL(u)); listUrls = [];
+      const box = $('entries'); box.replaceChildren();
+      $('empty').hidden = entries.length > 0;
+      for (const e of entries) {
+        const card = document.createElement('article'); card.className = `card entry ${e.type}`;
+        const h = document.createElement('h3'); h.textContent = e.name;
+        const meta = document.createElement('p'); meta.className = 'small muted';
+        meta.textContent = [e.date, e.type === 'whisky' ? 'Whisky' : 'Beer', placeName(e)].filter(Boolean).join(' · ');
+        const r = document.createElement('p'); r.className = 'rating'; r.setAttribute('aria-label', `Rating ${e.rating} out of 5`); r.textContent = '★'.repeat(e.rating) + '☆'.repeat(5 - e.rating);
+        card.append(h, meta, r);
+        if (e.flavours.length) { const p = document.createElement('p'); for (const f of e.flavours) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = f; p.append(t); } card.append(p); }
+        if (e.notes) { const n = document.createElement('p'); n.style.whiteSpace = 'pre-wrap'; n.textContent = e.notes; card.append(n); }
+        if (e.photos.length) {
+          const th = document.createElement('div'); th.className = 'thumbs';
+          e.photos.forEach((p, i) => { const img = document.createElement('img'); const u = URL.createObjectURL(p); listUrls.push(u); img.src = u; img.alt = `Photo ${i + 1} for ${e.name}`; img.loading = 'lazy'; th.append(img); });
+          card.append(th);
+        }
+        const row = document.createElement('div'); row.className = 'row';
+        const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn sm ghost'; edit.textContent = 'Edit'; edit.setAttribute('aria-label', `Edit ${e.name}`);
+        edit.addEventListener('click', () => startEdit(e));
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm ghost'; del.textContent = 'Delete'; del.setAttribute('aria-label', `Delete ${e.name}`);
+        row.append(edit, del); card.append(row);
+        del.addEventListener('click', () => {
+          if (card.querySelector('.confirm')) return;
+          const c = document.createElement('div'); c.className = 'confirm'; c.setAttribute('role', 'alertdialog'); c.setAttribute('aria-label', `Confirm delete ${e.name}`);
+          const t = document.createElement('p'); t.textContent = `Delete “${e.name}”? This cannot be undone.`;
+          const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn sm danger'; yes.textContent = 'Yes, delete';
+          const no = document.createElement('button'); no.type = 'button'; no.className = 'btn sm ghost'; no.textContent = 'Keep it';
+          const r2 = document.createElement('div'); r2.className = 'row'; r2.append(yes, no); c.append(t, r2); card.append(c); no.focus();
+          no.addEventListener('click', () => { c.remove(); del.focus(); });
+          yes.addEventListener('click', async () => {
+            try { await deleteEntry(e.id); } catch { $('io-msg').textContent = 'Could not delete this entry: browser storage failed.'; return; }
+            if (editing?.id === e.id) resetForm();
+            await render(); $('io-msg').textContent = 'Entry deleted.';
+          });
+        });
+        box.append(card);
+      }
+    }
+
+    $('export').addEventListener('click', async () => {
+      try {
+        const json = await exportAll();
+        const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        const a = document.createElement('a'); a.href = url; a.download = `dram-and-draught-journal-${today()}.json`; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('io-msg').textContent = 'Exported.';
+      } catch { $('io-msg').textContent = 'Export failed.'; }
+    });
+    $('import').addEventListener('change', async (ev) => {
+      const input = ev.target as HTMLInputElement; const f = input.files?.[0]; if (!f) return;
+      if (f.size > MAX_IMPORT_BYTES) { $('io-msg').textContent = 'Import failed: file is over 20 MB.'; input.value = ''; return; }
+      try { const n = await importAll(await f.text()); $('io-msg').textContent = `Imported ${n} entries.`; await render(); }
+      catch { $('io-msg').textContent = 'Import failed: that file is not a valid Dram & Draught export.'; }
+      input.value = '';
+    });
+
+    resetForm(); render(); bindXP();
+  </script>
+</Layout>

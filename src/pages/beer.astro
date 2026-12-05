@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { safeJson } from '../lib/safeJson';
+import { beerStyles } from '../data/knowledge';
+import breweries from '../../public/data/breweries.json';
+const districts = [...new Set(breweries.map((x) => x.district).filter((x): x is string => !!x))].sort();
+const slim = breweries.map(({ id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle }) => ({
+  id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle,
+}));
+const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
+const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${unit}`;
+---
+<Layout title="London beer passport" current="beer" description="Digital passport for London breweries and taprooms, badges, and a guide to 18 beer styles.">
+  <h1>London beer passport</h1>
+  <p class="muted">{breweries.length} breweries and taprooms. Stamp the ones you visit to earn XP and badges.</p>
+  <div class="notice">This is a free companion to the physical Beer Passport (<a href="https://www.beerpassport.co.uk/" target="_blank" rel="noopener noreferrer">beerpassport.co.uk</a>), not a replacement. Dram &amp; Draught is not affiliated with Beer Passport. Our stamps are only for your own tracking; they do not earn discounts at venues.</div>
+
+  <form class="filters" id="filters" aria-label="Venue filters" onsubmit="return false">
+    <div><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Venue name" /></div>
+    <div><label for="f-kind">Type</label><select id="f-kind"><option value="">All</option><option value="taproom">Taproom</option><option value="brewery">Brewery</option></select></div>
+    <div><label for="f-district">District</label><select id="f-district"><option value="">All</option>{districts.map((d) => <option>{d}</option>)}</select></div>
+    <label class="chk" for="f-mile"><input type="checkbox" id="f-mile" /> Bermondsey Beer Mile</label>
+    <label class="chk" for="f-ale"><input type="checkbox" id="f-ale" /> Real ale</label>
+    <label class="chk" for="f-todo"><input type="checkbox" id="f-todo" /> Not yet stamped</label>
+  </form>
+  <p class="small muted" id="count" role="status" aria-live="polite"></p>
+  <div id="map" class="map" role="region" aria-label="Map of London breweries and taprooms"></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#e0a62a;border-color:#fff"></span>Taproom</span>
+    <span><span class="dot" style="background:#3f6b22;border-color:#fff"></span>Brewery</span>
+    <span><span class="dot" style="background:#e0a62a;border-color:#2b1d12"></span>Stamped (dark outline)</span>
+  </div>
+  <script id="b-data" type="application/json" set:html={safeJson(slim)}></script>
+
+  <h2>Badges</h2>
+  <div class="badges" id="badges" aria-live="polite"></div>
+
+  <h2>Your passport</h2>
+  <ul class="stamp-list" id="stamps"></ul>
+
+  <h2 id="styles">Beer style guide</h2>
+  <p class="muted">ABV is alcohol by volume; IBU is bitterness. Ranges are typical, not strict.</p>
+  <div class="grid g2">
+    {beerStyles.map((s) => (
+      <article class="card beer">
+        <h3><span class="swatch" style={`background:${swatch[s.colour]}`} role="img" aria-label={`Colour: ${s.colour}`}></span> {s.name}</h3>
+        <p class="small muted">{s.family} · {s.colour}</p>
+        <p>{s.description}</p>
+        <table>
+          <tbody>
+            <tr><th scope="row">ABV</th><td>{rng(s.abv, '%')}</td></tr>
+            <tr><th scope="row">IBU</th><td>{rng(s.ibu)}</td></tr>
+            <tr><th scope="row">Glass</th><td>{s.glass}</td></tr>
+            <tr><th scope="row">Serve at</th><td>{rng(s.servingTempC, '°C')}</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:.6rem">{s.aromas.map((a) => <span class="tag">{a}</span>)}</p>
+        {s.londonNote && <p class="small"><strong>London:</strong> {s.londonNote}</p>}
+      </article>
+    ))}
+  </div>
+
+  <script>
+    import { makeMap, L, tip } from '../lib/map';
+    import { isStamped, stamp, getState, bindXP, addXP, isHttpUrl } from '../lib/state';
+    interface B { id: string; name: string; lat: number; lon: number; kind: string; district: string | null; street: string | null; website: string | null; openingHours: string | null; beerMile: boolean; realAle: boolean }
+    const data = JSON.parse(document.getElementById('b-data')!.textContent!) as B[];
+    const map = makeMap(document.getElementById('map')!, [51.505, -0.09], 11);
+    const layer = L.layerGroup().addTo(map);
+    const markers = new Map<string, L.CircleMarker>();
+    const stamped = (id: string) => isStamped('breweries', id);
+
+    const style = (b: B): L.CircleMarkerOptions => ({
+      radius: 7, fillColor: b.kind === 'taproom' ? '#e0a62a' : '#3f6b22', fillOpacity: 0.95,
+      color: stamped(b.id) ? '#2b1d12' : '#fff', weight: stamped(b.id) ? 3 : 1.5,
+    });
+
+    const doStamp = (b: B) => { stamp('breweries', b.id); refresh(); };
+
+    const popup = (b: B): HTMLElement => {
+      const el = document.createElement('div');
+      const h = document.createElement('strong'); h.textContent = b.name; el.append(h);
+      const p = document.createElement('div');
+      p.textContent = [b.kind === 'taproom' ? 'Taproom' : 'Brewery', b.district, b.street, b.beerMile ? 'Beer Mile' : '', b.realAle ? 'Real ale' : ''].filter(Boolean).join(' · ');
+      el.append(p);
+      if (b.openingHours) { const o = document.createElement('div'); o.className = 'small'; o.textContent = `Hours: ${b.openingHours}`; el.append(o); }
+      if (isHttpUrl(b.website)) { const a = document.createElement('a'); a.href = b.website; a.textContent = 'Website'; a.target = '_blank'; a.rel = 'noopener noreferrer'; el.append(a); }
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn sm'; btn.style.display = 'block'; btn.style.marginTop = '.4rem';
+      btn.textContent = stamped(b.id) ? 'Stamped ✓' : 'Stamp passport'; btn.disabled = stamped(b.id);
+      btn.addEventListener('click', () => { doStamp(b); btn.textContent = 'Stamped ✓'; btn.disabled = true; });
+      el.append(btn);
+      return el;
+    };
+    for (const b of data) markers.set(b.id, L.circleMarker([b.lat, b.lon], style(b)).bindPopup(() => popup(b)).bindTooltip(tip(b.name)));
+
+    const f = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+    const visible = (): B[] => {
+      const q = f('f-q').value.trim().toLowerCase();
+      return data.filter((b) =>
+        (!q || b.name.toLowerCase().includes(q)) &&
+        (!f('f-kind').value || b.kind === f('f-kind').value) &&
+        (!f('f-district').value || b.district === f('f-district').value) &&
+        (!f('f-mile').checked || b.beerMile) && (!f('f-ale').checked || b.realAle) &&
+        (!f('f-todo').checked || !stamped(b.id)));
+    };
+
+    const list = document.getElementById('stamps')!;
+    function renderList(vis: B[]) {
+      list.replaceChildren();
+      for (const b of vis) {
+        const li = document.createElement('li'); li.className = stamped(b.id) ? 'done' : '';
+        const info = document.createElement('span');
+        const n = document.createElement('strong'); n.textContent = b.name;
+        const sub = document.createElement('span'); sub.className = 'small muted'; sub.style.display = 'block';
+        sub.textContent = [b.district, b.kind].filter(Boolean).join(' · ');
+        info.append(n, sub);
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn sm ghost';
+        btn.textContent = stamped(b.id) ? 'Stamped ✓' : 'Stamp'; btn.disabled = stamped(b.id);
+        btn.setAttribute('aria-label', `${stamped(b.id) ? 'Stamped' : 'Stamp'} ${b.name}`);
+        btn.addEventListener('click', () => doStamp(b));
+        li.append(info, btn); list.append(li);
+      }
+    }
+
+    interface Badge { id: string; icon: string; name: string; desc: string; done: boolean; progress: string }
+    const badgesEl = document.getElementById('badges')!;
+    function badges(): Badge[] {
+      const s = new Set(getState().stamps.breweries.filter((id) => data.some((b) => b.id === id)));
+      const out: Badge[] = [];
+      const mile = data.filter((b) => b.beerMile);
+      const mileN = mile.filter((b) => s.has(b.id)).length;
+      out.push({ id: 'mile', icon: '🚂', name: 'Bermondsey Beer Mile', desc: `Stamp all ${mile.length} Beer Mile venues`, done: mileN === mile.length && mile.length > 0, progress: `${mileN}/${mile.length}` });
+      const ale = data.filter((b) => b.realAle);
+      const aleNeed = Math.min(3, ale.length);
+      const aleN = ale.filter((b) => s.has(b.id)).length;
+      out.push({ id: 'ale', icon: '🍺', name: 'Real Ale hunter', desc: `Stamp ${aleNeed} real ale venues`, done: ale.length > 0 && aleN >= aleNeed, progress: `${Math.min(aleN, aleNeed)}/${aleNeed}` });
+      const byDistrict = new Map<string, B[]>();
+      for (const b of data) if (b.district) byDistrict.set(b.district, [...(byDistrict.get(b.district) ?? []), b]);
+      for (const [d, bs] of [...byDistrict].sort()) {
+        if (bs.length < 3) continue;
+        const n = bs.filter((b) => s.has(b.id)).length;
+        out.push({ id: `d-${d}`, icon: '📍', name: `${d} local`, desc: `Stamp 3 venues in ${d}`, done: n >= 3, progress: `${Math.min(n, 3)}/3` });
+      }
+      for (const t of [10, 25, 50]) out.push({ id: `n-${t}`, icon: t === 10 ? '🥉' : t === 25 ? '🥈' : '🥇', name: `${t} stamps`, desc: `Collect ${t} stamps`, done: s.size >= t, progress: `${Math.min(s.size, t)}/${t}` });
+      return out;
+    }
+    function renderBadges() {
+      badgesEl.replaceChildren();
+      for (const b of badges()) {
+        const d = document.createElement('div'); d.className = `badge${b.done ? ' earned' : ''}`;
+        const i = document.createElement('div'); i.className = 'ico'; i.setAttribute('aria-hidden', 'true'); i.textContent = b.icon;
+        const n = document.createElement('strong'); n.textContent = b.name;
+        const t = document.createElement('div'); t.className = 'small muted'; t.textContent = `${b.desc} (${b.done ? 'earned' : b.progress})`;
+        d.append(i, n, t); badgesEl.append(d);
+        if (b.done) addXP(25, `badge:${b.id}`);
+      }
+    }
+
+    function refresh() {
+      const vis = visible();
+      layer.clearLayers();
+      for (const b of vis) markers.get(b.id)!.setStyle(style(b)).addTo(layer);
+      renderList(vis);
+      renderBadges();
+      document.getElementById('count')!.textContent = `Showing ${vis.length} of ${data.length} venues. ${getState().stamps.breweries.filter((id) => data.some((b) => b.id === id)).length} stamped.`;
+    }
+    document.getElementById('filters')!.addEventListener('input', refresh);
+    refresh();
+    bindXP();
+  </script>
+</Layout>

@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import meta from '../../public/data/meta.json';
+---
+<Layout title="About" current="about" description="Data sources, licences, how the data refreshes and disclaimers.">
+  <h1>About</h1>
+  <p class="lead muted">Dram &amp; Draught is a free, static site: a knowledge base and passport for Scotch whisky and London craft beer. Your progress and journal live only in your browser.</p>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Data sources and licences</h2>
+    <div class="grid g2">
+      {meta.sources.map((s) => (
+        <article class="card">
+          <h3><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></h3>
+          <p><span class="tag">{s.licence}</span></p>
+          <p class="small">Used for: {s.used_for}</p>
+        </article>
+      ))}
+    </div>
+    <p class="small muted">Current data: {meta.counts.distilleries} distilleries and {meta.counts.breweries} breweries and taprooms, built {meta.built}. Map tiles and venue data © OpenStreetMap contributors, available under the Open Database Licence.</p>
+  </section>
+
+  <section aria-labelledby="ref-h">
+    <h2 id="ref-h">How the data refreshes</h2>
+    <p>A scheduled GitHub Actions workflow runs weekly. It re-queries Wikidata and OpenStreetMap, rebuilds the JSON data files, runs the tests and republishes the site.</p>
+  </section>
+
+  <section aria-labelledby="cav-h">
+    <h2 id="cav-h">Caveats</h2>
+    <div class="notice">{meta.notes}</div>
+    <p>Region and style knowledge is written by hand from published sources and kept deliberately general. Venue opening hours and existence can change: check before you travel.</p>
+  </section>
+
+  <section aria-labelledby="dis-h">
+    <h2 id="dis-h">Disclaimers</h2>
+    <p><strong>Please drink responsibly. 18+ (UK legal drinking age).</strong> For advice and support see <a href="https://www.drinkaware.co.uk/" target="_blank" rel="noopener noreferrer">drinkaware.co.uk</a>.</p>
+    <p>Dram &amp; Draught is not affiliated with Beer Passport, any distillery, brewery, tour provider or retailer. Shop links are plain search links with no affiliate tags and no live prices. Experience links go to the provider: check details and prices before booking.</p>
+  </section>
+</Layout>

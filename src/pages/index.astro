@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { facts } from '../data/knowledge';
+import distilleries from '../../public/data/distilleries.json';
+import breweries from '../../public/data/breweries.json';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const activeCount = distilleries.filter((d) => d.status === 'active').length;
+const todayFact = facts[new Date().getDate() % facts.length]!;
+const activeIds = distilleries.filter((d) => d.status === 'active').map((d) => d.id);
+const sections = [
+  ['whisky', 'Whisky map', 'Every Scottish distillery on one map, the six regions, and the lost “ghost” distilleries.', 'whisky'],
+  ['beer', 'London beer passport', 'Stamp taprooms and breweries, earn Beer Mile and district badges, learn 18 styles.', 'beer'],
+  ['play', 'Play', 'Five quick games: blind detective, region roulette, older or younger and more.', ''],
+  ['learn', 'Learn', 'Bite-size cards that unlock as you level up.', ''],
+  ['experiences', 'Experiences', 'Tours, trails and brew-your-own days.', ''],
+  ['shop', 'Shop', 'Search links to retailers. No live prices.', ''],
+  ['journal', 'Journal', 'Your private tasting log, with photos, kept on this device.', ''],
+] as const;
+---
+<Layout title="Dram & Draught" current="">
+  <section class="hero">
+    <p class="kicker">Scotch whisky · London craft beer</p>
+    <h1>Collect the map, one dram and draught at a time.</h1>
+    <p class="lead">A free knowledge base and passport. Stamp distilleries and taprooms, learn the regions and styles, play quick games, and keep your own tasting journal. Everything stays on your device.</p>
+  </section>
+
+  <section class="card" aria-labelledby="xp-h">
+    <h2 id="xp-h" style="margin-top:0">Your progress</h2>
+    <p><strong data-xp-level>Curious Sipper</strong> · <span data-xp-value>0</span> XP · <span class="muted" data-xp-next></span></p>
+    <div class="bar-track" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" data-xp-bar style="width:0"></div></div>
+  </section>
+
+  <div class="grid g2" style="margin-top:1rem">
+    <section class="card fact-box" aria-labelledby="fact-h">
+      <h2 id="fact-h" style="margin-top:0">Fact of the day</h2>
+      <p id="fact" data-facts={JSON.stringify(facts)}>{todayFact.text}</p>
+      <p class="small muted" id="fact-topic">{todayFact.topic === 'whisky' ? 'Whisky' : 'Beer'}</p>
+    </section>
+    <section class="card" aria-labelledby="daily-h">
+      <h2 id="daily-h" style="margin-top:0">Daily challenge</h2>
+      <p>Today’s Blind Detective is the same for everyone. Solve it in as few clues as you can.</p>
+      <a class="btn" href={`${b}/play/?game=detective&daily=1`}>Take today’s challenge</a>
+    </section>
+  </div>
+
+  <section class="stats card" style="margin-top:1rem" id="stats" data-active-ids={JSON.stringify(activeIds)} data-brew-ids={JSON.stringify(breweries.map((x) => x.id))} aria-label="Quick stats">
+    <div class="stat"><b><span id="s-dist">0</span>/{activeCount}</b>active distilleries visited</div>
+    <div class="stat"><b><span id="s-brew">0</span>/{breweries.length}</b>taprooms and breweries stamped</div>
+    <div class="stat"><b id="s-read">0</b>cards read</div>
+  </section>
+
+  <h2>Explore</h2>
+  <div class="grid g2">
+    {sections.map(([slug, title, text, cls]) => (
+      <a class={`card ${cls}`} href={`${b}/${slug}/`}><h3>{title}</h3><p class="muted">{text}</p></a>
+    ))}
+  </div>
+
+  <script>
+    import { getState } from '../lib/state';
+    const facts = JSON.parse(document.getElementById('fact')!.dataset.facts!) as { text: string; topic: string }[];
+    const d = new Date();
+    const dayNum = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    const f = facts[dayNum % facts.length]!;
+    document.getElementById('fact')!.textContent = f.text;
+    document.getElementById('fact-topic')!.textContent = f.topic === 'whisky' ? 'Whisky' : 'Beer';
+
+    const s = getState();
+    const brewIds = new Set(JSON.parse(document.getElementById('stats')!.dataset.brewIds!) as string[]);
+    const active = new Set(JSON.parse(document.getElementById('stats')!.dataset.activeIds!) as string[]);
+    document.getElementById('s-dist')!.textContent = String(s.stamps.distilleries.filter((i) => active.has(i)).length);
+    document.getElementById('s-brew')!.textContent = String(s.stamps.breweries.filter((i) => brewIds.has(i)).length);
+    document.getElementById('s-read')!.textContent = String(s.read.length);
+  </script>
+</Layout>

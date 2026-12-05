@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { whiskyRegions, beerStyles, retailers } from '../data/knowledge';
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const whiskyShops = retailers.filter((r) => r.drinks.includes('whisky'));
+const beerShops = retailers.filter((r) => r.drinks.includes('beer'));
+const rel = 'noopener noreferrer nofollow';
+---
+<Layout title="Shop" current="shop" description="Retailer search links for whisky classics and beer styles. No live prices.">
+  <h1>Shop</h1>
+  <div class="notice"><strong>No live prices: links open the retailer’s own search; prices and availability change.</strong> No affiliate tags are used. Please drink responsibly: 18+ only.</div>
+
+  <h2>Whisky classics by region</h2>
+  {whiskyRegions.map((r) => (
+    <section class="card whisky" style={`border-top-color:${r.colour};margin-bottom:1rem`}>
+      <h3>{r.name}</h3>
+      <ul style="list-style:none;padding:0;margin:0">
+        {r.classics.map((c) => (
+          <li id={`c-${slugify(c)}`} style="padding:.35rem 0;border-bottom:1px solid var(--line)">
+            <strong>{c}</strong>:
+            {whiskyShops.map((s) => (
+              <> <a href={s.search + encodeURIComponent(`${c} whisky`)} target="_blank" rel={rel}>{s.name}<span class="sr"> (opens in a new tab)</span></a></>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <h2>Beer styles</h2>
+  <div class="grid g2">
+    {beerStyles.map((s) => (
+      <section class="card beer" id={`s-${s.id}`}>
+        <h3>{s.name}</h3>
+        <p class="small">{beerShops.map((r) => (
+          <><a href={r.search + encodeURIComponent(`${s.name} beer`)} target="_blank" rel={rel}>{r.name}<span class="sr"> (opens in a new tab)</span></a>{' '}</>
+        ))}</p>
+      </section>
+    ))}
+  </div>
+</Layout>
