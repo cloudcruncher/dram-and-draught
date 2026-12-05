@@ -50,7 +50,7 @@
   "district": "SE1",
   "street": "Druid Street",
   "website": "https://www.anspachandhobday.com/",
-  "openingHours": "Fr 17:00-21:30; Sa 10:30-17:30; Su 12:30-17:00",
+  "openingHours": "Fr 14:00-22:00; Sa 11:00-22:00; Su 13:00-19:00; We 17:00-21:00; Th 15:00-22:00",
   "beerMile": true,
   "realAle": false,
   "slug": "anspach-hobday"
@@ -140,6 +140,20 @@
   "slug": "beavertown-brewery"
  },
  {
+  "id": "osm-w741955712",
+  "name": "Beavertown Brewery",
+  "lat": 51.64536,
+  "lon": -0.03011,
+  "kind": "brewery",
+  "district": null,
+  "street": null,
+  "website": null,
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "beavertown-brewery"
+ },
+ {
   "id": "osm-n10077766402",
   "name": "Belleville Brewing Co.",
   "lat": 51.44564,
@@ -152,6 +166,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "belleville-brewing-co"
+ },
+ {
+  "id": "osm-n7803925157",
+  "name": "Bexley Brewery",
+  "lat": 51.47797,
+  "lon": 0.19556,
+  "kind": "brewery",
+  "district": null,
+  "street": null,
+  "website": "https://bexleybrewery.co.uk/",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": true,
+  "slug": "bexley-brewery"
  },
  {
   "id": "osm-n9008509217",
@@ -194,6 +222,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "blondies-brewery"
+ },
+ {
+  "id": "osm-n14231910450",
+  "name": "Bohem Brewery",
+  "lat": 51.60728,
+  "lon": -0.05679,
+  "kind": "brewery",
+  "district": "N17",
+  "street": "West Road",
+  "website": "https://www.bohembrewery.com",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "bohem-brewery"
  },
  {
   "id": "osm-n6849378456",
@@ -253,17 +295,17 @@
  },
  {
   "id": "osm-w205600627",
-  "name": "Brockley Brewing",
-  "lat": 51.46227,
-  "lon": -0.03616,
+  "name": "Brockley Brewery",
+  "lat": 51.46228,
+  "lon": -0.03615,
   "kind": "brewery",
   "district": "SE4",
   "street": "Harcourt Road",
   "website": "https://www.brockleybrewery.co.uk/",
-  "openingHours": null,
+  "openingHours": "Mo 17:00-21:00; Tu-Th 17:00-22:30; Fr 16:00-22:30; Sa 13:00-22:30; Su 13:00-22:00",
   "beerMile": false,
   "realAle": false,
-  "slug": "brockley-brewing"
+  "slug": "brockley-brewery"
  },
  {
   "id": "osm-n4285984291",
@@ -291,6 +333,20 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": true,
+  "slug": "camden-town-brewery"
+ },
+ {
+  "id": "osm-w680100748",
+  "name": "Camden Town Brewery",
+  "lat": 51.64041,
+  "lon": -0.03181,
+  "kind": "brewery",
+  "district": "EN3",
+  "street": "Morson Road",
+  "website": null,
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
   "slug": "camden-town-brewery"
  },
  {
@@ -371,8 +427,8 @@
   "kind": "taproom",
   "district": "E17",
   "street": "Lockwood Way",
-  "website": "https://www.wildcardbrewery.co.uk/",
-  "openingHours": null,
+  "website": "https://www.eastlondonbrewing.com/",
+  "openingHours": "Mo-We off; Th,Fr 17:00-23:00; Sa 12:00-23:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
   "slug": "east-london-brewery"
@@ -428,7 +484,7 @@
   "district": "SE1",
   "street": "Druid Street",
   "website": null,
-  "openingHours": "Th-Fr 17:00-22:00 Sa 15:00-23:00",
+  "openingHours": "Th-Fr 17:00-22:00; Sa 15:00-23:00",
   "beerMile": true,
   "realAle": false,
   "slug": "fabal-beerhall"
@@ -488,6 +544,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "gipsy-hill-brewing-company"
+ },
+ {
+  "id": "osm-n12166844022",
+  "name": "Gravity Well Brewing",
+  "lat": 51.60646,
+  "lon": -0.05772,
+  "kind": "brewery",
+  "district": null,
+  "street": null,
+  "website": "https://www.gravitywellbrewing.co.uk/",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "gravity-well-brewing"
  },
  {
   "id": "osm-n8355222754",
@@ -567,7 +637,7 @@
   "kind": "taproom",
   "district": "E8",
   "street": "Bohemia Place",
-  "website": "https://www.hackneychurchbrew.co/",
+  "website": "https://hackneychurchbrew.co",
   "openingHours": "Mo-Tu off; We-Th 17:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
   "beerMile": false,
   "realAle": false,
@@ -602,6 +672,20 @@
   "slug": "hiver-taproom"
  },
  {
+  "id": "osm-w1298834057",
+  "name": "Hop Inn Micropub",
+  "lat": 51.56776,
+  "lon": 0.22024,
+  "kind": "taproom",
+  "district": "RM11",
+  "street": "North Street",
+  "website": "https://hopinnhornchurch.co.uk/",
+  "openingHours": "Tu,We 16:00-22:00; Su 12:00-21:00; Th,Fr 14:00-22:30; Sa 12:00-22:30",
+  "beerMile": false,
+  "realAle": false,
+  "slug": "hop-inn-micropub"
+ },
+ {
   "id": "osm-w344529560",
   "name": "Howling Hops Brewery",
   "lat": 51.54281,
@@ -614,6 +698,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "howling-hops-brewery"
+ },
+ {
+  "id": "osm-n11020498904",
+  "name": "Husk Brewery & Taproom",
+  "lat": 51.5134,
+  "lon": 0.00948,
+  "kind": "taproom",
+  "district": "E16",
+  "street": "Silvertown Way",
+  "website": "https://www.huskbrewing.com/",
+  "openingHours": "Fr 17:00-23:00; Sa 13:00-20:00; Su 14:00-23:00",
+  "beerMile": false,
+  "realAle": false,
+  "slug": "husk-brewery-taproom"
  },
  {
   "id": "osm-w430437501",
@@ -646,8 +744,8 @@
  {
   "id": "osm-n9579395698",
   "name": "Kompassion Kombucha",
-  "lat": 51.54383,
-  "lon": -0.02329,
+  "lat": 51.54382,
+  "lon": -0.02335,
   "kind": "brewery",
   "district": "E9",
   "street": "Wallis Road",
@@ -801,12 +899,12 @@
   "id": "osm-n7040675187",
   "name": "Neckstamper Brewing",
   "lat": 51.56931,
-  "lon": -0.03792,
+  "lon": -0.03786,
   "kind": "taproom",
   "district": "E10",
   "street": "Staffa Road",
   "website": "https://neckstamper.com/",
-  "openingHours": null,
+  "openingHours": "Fr 16:00-20:00;Sa 14:00-19:00",
   "beerMile": false,
   "realAle": false,
   "slug": "neckstamper-brewing"
@@ -856,8 +954,8 @@
  {
   "id": "osm-n3493582134",
   "name": "Orbit Beers Brewery Tap Room",
-  "lat": 51.48516,
-  "lon": -0.09593,
+  "lat": 51.48502,
+  "lon": -0.09591,
   "kind": "taproom",
   "district": "SE17",
   "street": "Fielding Street",
@@ -978,6 +1076,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "pretty-decent-beer-co-london"
+ },
+ {
+  "id": "osm-n12616619501",
+  "name": "Redemption Brewing Co.",
+  "lat": 51.60636,
+  "lon": -0.05837,
+  "kind": "brewery",
+  "district": null,
+  "street": null,
+  "website": "https://redemptionbrewing.co.uk/",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "redemption-brewing-co"
  },
  {
   "id": "osm-w293285859",
@@ -1134,6 +1246,48 @@
   "slug": "the-barrel-project"
  },
  {
+  "id": "osm-n2341125350",
+  "name": "The Bohemia",
+  "lat": 51.61532,
+  "lon": -0.17646,
+  "kind": "taproom",
+  "district": "N12",
+  "street": "High Road",
+  "website": "https://www.thebohemia.co.uk/",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": true,
+  "slug": "the-bohemia"
+ },
+ {
+  "id": "osm-n8475949320",
+  "name": "The Craft Beer Rooms",
+  "lat": 51.37599,
+  "lon": 0.0102,
+  "kind": "taproom",
+  "district": null,
+  "street": null,
+  "website": null,
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "the-craft-beer-rooms"
+ },
+ {
+  "id": "osm-n5798900528",
+  "name": "The Dial",
+  "lat": 51.50049,
+  "lon": 0.00536,
+  "kind": "taproom",
+  "district": "SE10",
+  "street": "Peninsula Square",
+  "website": "https://thedialldn.com/",
+  "openingHours": "Mo-We 12:00-23:00; Th 12:00-24:00; Fr 12:00-25:00; Sa 10:00-25:00; Su 10:00-24:00",
+  "beerMile": false,
+  "realAle": false,
+  "slug": "the-dial"
+ },
+ {
   "id": "osm-w451564160",
   "name": "The Earl of Camden",
   "lat": 51.53782,
@@ -1174,6 +1328,20 @@
   "beerMile": false,
   "realAle": false,
   "slug": "the-goodness-brewing-company"
+ },
+ {
+  "id": "osm-n9891375140",
+  "name": "The Green Goddess",
+  "lat": 51.47714,
+  "lon": 0.01885,
+  "kind": "taproom",
+  "district": "SE3",
+  "street": "Vanbrugh Park",
+  "website": "https://www.thegreengoddess.pub/",
+  "openingHours": "Tu 16:00-22:30; We-Sa 12:00-22:30; Su 12:00-21:00",
+  "beerMile": false,
+  "realAle": false,
+  "slug": "the-green-goddess"
  },
  {
   "id": "osm-w275292695",
@@ -1386,6 +1554,20 @@
   "slug": "werewolf-beer"
  },
  {
+  "id": "osm-w291698477",
+  "name": "Wild IS Earth Kombucha Microbrewery",
+  "lat": 51.55019,
+  "lon": -0.14111,
+  "kind": "taproom",
+  "district": null,
+  "street": "Kentish Town Road",
+  "website": "https://wildisearth.com/",
+  "openingHours": null,
+  "beerMile": false,
+  "realAle": false,
+  "slug": "wild-is-earth-kombucha-microbrewery"
+ },
+ {
   "id": "osm-w960205640",
   "name": "Wimbledon Brewery",
   "lat": 51.41303,
@@ -1412,5 +1594,19 @@
   "beerMile": false,
   "realAle": false,
   "slug": "wolfpack"
+ },
+ {
+  "id": "osm-n10280308628",
+  "name": "Zero Degrees",
+  "lat": 51.46728,
+  "lon": 0.00822,
+  "kind": "taproom",
+  "district": "SE3",
+  "street": "Montpelier Vale",
+  "website": "https://www.zerodegrees.co.uk/restaurants/blackheath/",
+  "openingHours": "Su-Th 12:00-24:00; Fr-Sa 12:00-25:00",
+  "beerMile": false,
+  "realAle": false,
+  "slug": "zero-degrees"
  }
 ]
