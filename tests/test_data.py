@@ -160,3 +160,15 @@ def test_london_venue_checks_file():
             assert v.get(field) is None or v[field].startswith("https://"), (k, field)
     assert sum(bool(v.get("tours")) for v in VENUE_CHECKS.values()) >= 10
     assert sum(bool(v.get("brewDay")) for v in VENUE_CHECKS.values()) >= 3
+
+
+def test_overpass_rejects_partial_mirror_answer(tmp_path, monkeypatch):
+    import build_data
+
+    (tmp_path / "x.json").write_text(json.dumps({"elements": [{"id": i} for i in range(100)]}))
+    answers = iter([{"elements": [{"id": i} for i in range(80)]}, {"elements": [{"id": i} for i in range(98)]}])
+    monkeypatch.setattr(build_data, "CACHE", tmp_path)
+    monkeypatch.setattr(build_data, "pause", lambda s: None)
+    monkeypatch.setattr(build_data, "get_json", lambda url, body: next(answers))
+    assert len(build_data.overpass("q", "x")) == 98  # 80 rejected as partial, next mirror's 98 accepted
+    assert len(json.loads((tmp_path / "x.json").read_text())["elements"]) == 98

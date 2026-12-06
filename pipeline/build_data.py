@@ -360,6 +360,13 @@ def overpass(query: str, cache_name: str) -> list[dict]:
                 raise RuntimeError(f"overpass remark: {str(data['remark'])[:80]}")
             if not data.get("elements"):
                 raise RuntimeError("overpass returned no elements")
+            # A lagging or overloaded mirror can answer with part of the data (seen Dec 2026: 9 of 116
+            # London venues missing). OSM rarely loses a tenth of a category in a week, so treat that as
+            # a failed mirror rather than publish it.
+            if cache.exists():
+                before = len(json.loads(cache.read_text())["elements"])
+                if len(data["elements"]) < 0.9 * before:
+                    raise RuntimeError(f"partial answer: {len(data['elements'])} elements, last good {before}")
             write_cache(cache, data)
             return data["elements"]
         except Exception as e:  # rate limits, timeouts and runtime errors are normal on public mirrors
