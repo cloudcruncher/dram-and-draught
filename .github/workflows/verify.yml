@@ -1,0 +1,51 @@
+name: Verify links and venues
+
+# Monthly health check; the weekly "Refresh data and deploy" run keeps the data itself current.
+# A red run (GitHub emails the repo owner) means something needs a human look: a dead link,
+# a London venue new to OSM that has not been hand-checked, or a checked venue whose OSM id vanished.
+# Nothing is committed or deployed here.
+on:
+  schedule:
+    - cron: "41 6 1 * *" # 1st of each month, 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+
+      - name: Fetch live data and compare with hand checks
+        run: |
+          uv run --locked python pipeline/build_data.py | tee build.log
+          {
+            echo "## Venue checks"
+            grep -E "warning: checked venue|note: .*not hand-checked" build.log || echo "All London venues hand-checked; no checked venue missing from OSM."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Data contract checks
+        run: uv run --locked pytest -q
+
+      - name: Check every link
+        id: links
+        continue-on-error: true
+        run: uv run --locked python pipeline/check_urls.py --summary "$RUNNER_TEMP/links.md"
+
+      - name: Report
+        run: |
+          cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
+          fail=0
+          if grep -qE "warning: checked venue|note: .*not hand-checked" build.log; then
+            echo "::error::London venues need a hand check (see summary)"; fail=1
+          fi
+          if [ "${{ steps.links.outcome }}" != "success" ]; then
+            echo "::error::Dead links found (see summary)"; fail=1
+          fi
+          exit $fail
