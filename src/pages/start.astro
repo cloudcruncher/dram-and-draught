@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { journeys, tierNames, validateTasting } from '../data/tasting';
+import { whiskyCards, beerCards } from '../data/knowledge';
+validateTasting();
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cardTitle = Object.fromEntries([...whiskyCards, ...beerCards].map((c) => [c.id, c.title]));
+const steps = [
+  ['👀', 'Look', 'Hold it to the light. Whisky colour hints at the cask (but caramel can be added). Beer: clear or hazy, pale or dark, how much head?'],
+  ['👃', 'Nose', 'Whisky: mouth slightly open, gentle sniffs, nose a little way back from the glass. Beer: swirl, then breathe in. Most of “taste” is smell.'],
+  ['👅', 'Sip', 'Small sip, roll it around. Sweet, bitter, sour, salty? Whisky: hold it for a few seconds; try again with a drop of water.'],
+  ['⏳', 'Finish', 'Swallow and wait. Short or long? Drying, warming, bitter, smoky? What is left after ten seconds?'],
+  ['✍️', 'Note it', 'Mark it tasted, give it 👍 or 👎, and log flavours in your journal. Your picks get better with every verdict.'],
+] as const;
+---
+<Layout title="Start here" current="start" description="New to whisky or craft beer? Guided tasting paths from first sip to enthusiast, a how-to-taste primer and a taste finder.">
+  <section class="hero">
+    <p class="kicker">New? Curious? Already keen?</p>
+    <h1>Start here</h1>
+    <p class="lead">Pick a path that matches where you are. Each step names a few widely available drinks: taste <em>any one</em> to tick it off. Every step teaches one idea, and finishing a path earns a badge and +50 XP.</p>
+  </section>
+
+  <h2 id="how">How to taste, in five steps</h2>
+  <ol class="grid g3 how" style="list-style:none;padding:0">
+    {steps.map(([ico, t, d], i) => (
+      <li class="card"><p class="how-ico" aria-hidden="true">{ico}</p><h3>{i + 1}. {t}</h3><p class="small">{d}</p></li>
+    ))}
+  </ol>
+  <p class="small muted">Drink water alongside, taste lighter drinks before heavier ones, and keep pours small: a 25 ml dram or a third of a pint is plenty to learn from. 18+ only.</p>
+
+  <h2 id="finder">Taste finder</h2>
+  <section class="card" aria-labelledby="finder-h">
+    <h3 id="finder-h" style="margin-top:0">Four questions, three picks</h3>
+    <div class="tabs" role="group" aria-label="Drink" id="q-drink">
+      <button class="chip" type="button" data-drink="whisky" aria-pressed="true">Whisky</button>
+      <button class="chip" type="button" data-drink="beer" aria-pressed="false">Beer</button>
+    </div>
+    <form id="quiz" onsubmit="return false"></form>
+    <div id="quiz-out" aria-live="polite"></div>
+  </section>
+
+  <h2 id="paths">Guided paths</h2>
+  <form class="filters" id="filters" aria-label="Path filters" onsubmit="return false">
+    <div><label for="f-drink">Drink</label><select id="f-drink"><option value="">Whisky and beer</option><option value="whisky">Whisky</option><option value="beer">Beer</option></select></div>
+    <div><label for="f-tier">Your level</label><select id="f-tier"><option value="">All levels</option>{([1, 2, 3] as const).map((t) => <option value={t}>{tierNames[t]}</option>)}</select></div>
+  </form>
+  <div class="grid g2" id="journeys">
+    {journeys.map((j) => (
+      <article class={`card ${j.drink} journey`} id={`j-${j.id}`} data-journey={j.id} data-drink={j.drink} data-tier={j.tier}>
+        <p class="small muted">{j.drink === 'whisky' ? 'Whisky' : 'Beer'} · {tierNames[j.tier]}</p>
+        <h3><span aria-hidden="true">{j.icon}</span> {j.name}</h3>
+        <p>{j.summary}</p>
+        <div class="bar-track" role="progressbar" aria-label={`${j.name} progress`} aria-valuemin="0" aria-valuemax={j.steps.length} aria-valuenow="0"><div class="bar-fill" data-bar style="width:0"></div></div>
+        <p class="small" data-progress>0/{j.steps.length} steps</p>
+        <ol class="steps">
+          {j.steps.map((s, i) => (
+            <li data-step={i} data-ids={s.ids.join(' ')}>
+              <details>
+              <summary><strong>{s.title}</strong></summary>
+              <p class="small">{s.why}</p>
+              <p class="small">Try one of:</p>
+              <ul class="opts-list">
+                {s.ids.map((id) => <li data-opt={id}></li>)}
+              </ul>
+              {s.cards.length > 0 && <p class="small muted">Read: {s.cards.map((c, k) => <>{k > 0 && ', '}<a href={`${b}/learn/#${c}`}>{cardTitle[c]}</a></>)}</p>}
+              </details>
+            </li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </div>
+
+  <script>
+    import { getState, addXP, toast, bindXP, wasAwarded } from '../lib/state';
+    import type { TasteKind } from '../lib/state';
+    import { tasteControls, recsFromProfile, findItem, journalLink } from '../lib/taste';
+    import { journeys } from '../data/tasting';
+    import type { Profile } from '../lib/recommend';
+
+    const tasteHref = (k: TasteKind, id: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/taste/#${k === 'whisky' ? 'w' : 'b'}-${id}`;
+
+    // ---------- guided paths
+    document.querySelectorAll<HTMLElement>('.journey').forEach((card) => {
+      const k = card.dataset.drink as TasteKind;
+      card.querySelectorAll<HTMLElement>('[data-opt]').forEach((li) => {
+        const it = findItem(k, li.dataset.opt!)!;
+        const a = document.createElement('a'); a.href = tasteHref(k, it.id); a.textContent = it.name;
+        const sub = document.createElement('span'); sub.className = 'small muted'; sub.textContent = ` ${it.sub}`;
+        li.append(a, sub, ' ', tasteControls(k, it.id, it.name));
+      });
+    });
+
+    /** On load, open the first unfinished step of each path; after that the user decides. */
+    function openNextSteps() {
+      document.querySelectorAll<HTMLElement>('.journey').forEach((card) => {
+        const next = card.querySelector<HTMLElement>('[data-step]:not(.done)');
+        next?.querySelector('details')?.setAttribute('open', '');
+      });
+    }
+    function paintJourneys() {
+      const s = getState();
+      for (const j of journeys) {
+        const card = document.getElementById(`j-${j.id}`)!;
+        const tasted = new Set(s.tasted[j.drink]);
+        let done = 0;
+        card.querySelectorAll<HTMLElement>('[data-step]').forEach((li) => {
+          const ok = li.dataset.ids!.split(' ').some((id) => tasted.has(id));
+          li.classList.toggle('done', ok);
+          if (ok) done++;
+        });
+        const n = j.steps.length;
+        card.querySelector<HTMLElement>('[data-bar]')!.style.width = `${Math.round((done / n) * 100)}%`;
+        card.querySelector('[role=progressbar]')!.setAttribute('aria-valuenow', String(done));
+        card.querySelector<HTMLElement>('[data-progress]')!.textContent = done === n ? `Complete: all ${n} steps ✓` : `${done}/${n} steps`;
+        card.classList.toggle('complete', done === n);
+        if (done === n && !wasAwarded(`journey:${j.id}`) && addXP(50, `journey:${j.id}`) > 0) toast(`Path complete: ${j.name}`);
+      }
+    }
+    const f = (id: string) => (document.getElementById(id) as HTMLSelectElement).value;
+    function filterJourneys() {
+      document.querySelectorAll<HTMLElement>('.journey').forEach((c) => {
+        c.hidden = !!(f('f-drink') && c.dataset.drink !== f('f-drink')) || !!(f('f-tier') && c.dataset.tier !== f('f-tier'));
+      });
+    }
+    document.getElementById('filters')!.addEventListener('change', filterJourneys);
+
+    // ---------- taste finder
+    interface Q { q: string; opts: [string, Profile][] }
+    const quizzes: Record<TasteKind, Q[]> = {
+      whisky: [
+        { q: 'How do you feel about smoke (bonfires, smoked food)?', opts: [['No thanks', { smoke: 0 }], ['A hint is nice', { smoke: 2 }], ['Bring it on', { smoke: 5 }]] },
+        { q: 'Which dessert?', opts: [['Fruit salad or lemon tart', { fruit: 4, sweet: 3, spice: 1 }], ['Sticky toffee or Christmas cake', { fruit: 4, sweet: 5, spice: 3 }], ['Cheese board', { fruit: 2, sweet: 2, spice: 2, maritime: 2 }]] },
+        { q: 'Seaside flavours: oysters, salted caramel, sea air?', opts: [['Not for me', { maritime: 0 }], ['Sometimes', { maritime: 2 }], ['Love them', { maritime: 4 }]] },
+        { q: 'Coffee or wine: light or bold?', opts: [['Light and delicate', { body: 1 }], ['Somewhere in the middle', { body: 3 }], ['Rich and bold', { body: 5 }]] },
+      ],
+      beer: [
+        { q: 'Bitterness: dark chocolate, grapefruit, black coffee?', opts: [['Keep it gentle', { bitter: 1 }], ['Some is good', { bitter: 3 }], ['The more the better', { bitter: 5 }]] },
+        { q: 'Pale, amber or dark?', opts: [['Pale and golden', { roast: 0, malt: 2 }], ['Amber, toffee, biscuit', { roast: 1, malt: 4 }], ['Dark, coffee, chocolate', { roast: 5, malt: 4 }]] },
+        { q: 'Which aroma appeals most?', opts: [['Fresh bread', { hopAroma: 1 }], ['Citrus and flowers', { hopAroma: 3 }], ['Mango and passion fruit', { hopAroma: 5 }]] },
+        { q: 'Sour sweets or sharp lemonade?', opts: [['No thanks', { sour: 0 }], ['Now and then', { sour: 2 }], ['Yes please', { sour: 5 }]] },
+      ],
+    };
+    let drink: TasteKind = 'whisky';
+    const quiz = document.getElementById('quiz')!;
+    const out = document.getElementById('quiz-out')!;
+    function drawQuiz() {
+      document.querySelectorAll<HTMLButtonElement>('#q-drink [data-drink]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drink === drink)));
+      quiz.replaceChildren(); out.replaceChildren();
+      quizzes[drink].forEach((q, qi) => {
+        const fs = document.createElement('fieldset'); fs.className = 'q';
+        const lg = document.createElement('legend'); lg.textContent = `${qi + 1}. ${q.q}`; fs.append(lg);
+        q.opts.forEach(([label], oi) => {
+          const l = document.createElement('label'); l.className = 'chk';
+          const r = document.createElement('input'); r.type = 'radio'; r.name = `q${qi}`; r.value = String(oi); if (oi === 1) r.checked = true;
+          l.append(r, ` ${label}`); fs.append(l);
+        });
+        quiz.append(fs);
+      });
+      const go = document.createElement('button'); go.type = 'submit'; go.className = 'btn'; go.textContent = 'Show my picks';
+      quiz.append(go);
+    }
+    quiz.addEventListener('submit', () => {
+      const target: Profile = drink === 'beer' ? { body: 2 } : {};
+      quizzes[drink].forEach((q, qi) => {
+        const v = (quiz.querySelector(`input[name=q${qi}]:checked`) as HTMLInputElement | null)?.value ?? '1';
+        Object.assign(target, q.opts[Number(v)]![1]);
+      });
+      const picks = recsFromProfile(drink, target, 3);
+      out.replaceChildren();
+      const h = document.createElement('h4'); h.textContent = picks.length ? 'Try these first:' : 'You have tasted everything we would suggest!'; out.append(h);
+      const ul = document.createElement('ul'); ul.className = 'recs';
+      for (const p of picks) {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.href = tasteHref(drink, p.id); a.textContent = p.name;
+        const sub = document.createElement('span'); sub.className = 'small muted'; sub.style.display = 'block'; sub.textContent = p.sub;
+        const j = document.createElement('a'); j.href = journalLink(drink, p.name); j.className = 'small'; j.textContent = 'Log in journal';
+        li.append(a, sub, j); ul.append(li);
+      }
+      out.append(ul);
+      addXP(5, `quiz:${drink}`);
+    });
+    document.querySelectorAll<HTMLButtonElement>('#q-drink [data-drink]').forEach((b) => b.addEventListener('click', () => { drink = b.dataset.drink as TasteKind; drawQuiz(); }));
+
+    drawQuiz(); paintJourneys(); openNextSteps(); filterJourneys();
+    window.addEventListener('dd:taste', paintJourneys);
+    bindXP();
+  </script>
+</Layout>

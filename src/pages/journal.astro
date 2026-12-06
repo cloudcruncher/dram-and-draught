@@ -232,5 +232,12 @@ const places = {
     });
 
     resetForm(); render(); bindXP();
+    // Prefill from the Tasting / Start pages: ?type=whisky|beer&name=...
+    {
+      const q = new URLSearchParams(location.search);
+      const t = q.get('type'); const n = q.get('name');
+      if (t === 'whisky' || t === 'beer') { $<HTMLSelectElement>('e-type').value = t; drawPlaces(); drawFlavours(); }
+      if (n) { $<HTMLInputElement>('e-name').value = n.slice(0, 200); $('e-name').focus(); }
+    }
   </script>
 </Layout>

@@ -3,11 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import { facts } from '../data/knowledge';
 import distilleries from '../../public/data/distilleries.json';
 import breweries from '../../public/data/breweries.json';
+import { bottles, topBeers } from '../data/tasting';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const activeCount = distilleries.filter((d) => d.status === 'active').length;
 const todayFact = facts[new Date().getDate() % facts.length]!;
 const activeIds = distilleries.filter((d) => d.status === 'active').map((d) => d.id);
 const sections = [
+  ['start', 'Start here', 'New to it? Guided tasting paths from first sip to enthusiast, a how-to-taste primer and a taste finder.', ''],
+  ['taste', 'Tasting passport', 'Stamp drinks you taste, not just places: a starter whisky shelf and the UK Top 50 beers, with picks for you.', ''],
   ['whisky', 'Whisky map', 'Every Scottish distillery on one map, the six regions, and the lost “ghost” distilleries.', 'whisky'],
   ['beer', 'London beer passport', 'Stamp taprooms and breweries, earn Beer Mile and district badges, learn 18 styles.', 'beer'],
   ['play', 'Play', 'Five quick games: blind detective, region roulette, older or younger and more.', ''],
@@ -21,7 +24,8 @@ const sections = [
   <section class="hero">
     <p class="kicker">Scotch whisky · London craft beer</p>
     <h1>Collect the map, one dram and draught at a time.</h1>
-    <p class="lead">A free knowledge base and passport. Stamp distilleries and taprooms, learn the regions and styles, play quick games, and keep your own tasting journal. Everything stays on your device.</p>
+    <p class="lead">A free knowledge base and passport. Stamp distilleries and taprooms you visit and the drinks you taste, follow guided paths, play quick games, and keep your own tasting journal. Everything stays on your device.</p>
+    <p class="row"><a class="btn" href={`${b}/start/`}>New here? Start here</a> <a class="btn ghost" href={`${b}/taste/`}>Tasting passport</a></p>
   </section>
 
   <section class="card" aria-labelledby="xp-h">
@@ -43,9 +47,10 @@ const sections = [
     </section>
   </div>
 
-  <section class="stats card" style="margin-top:1rem" id="stats" data-active-ids={JSON.stringify(activeIds)} data-brew-ids={JSON.stringify(breweries.map((x) => x.id))} aria-label="Quick stats">
+  <section class="stats card" style="margin-top:1rem" id="stats" data-active-ids={JSON.stringify(activeIds)} data-brew-ids={JSON.stringify(breweries.map((x) => x.id))} data-taste-ids={JSON.stringify({ whisky: bottles.map((x) => x.id), beer: topBeers.map((x) => x.id) })} aria-label="Quick stats">
     <div class="stat"><b><span id="s-dist">0</span>/{activeCount}</b>active distilleries visited</div>
     <div class="stat"><b><span id="s-brew">0</span>/{breweries.length}</b>taprooms and breweries stamped</div>
+    <div class="stat"><b id="s-tasted">0</b>drinks tasted</div>
     <div class="stat"><b id="s-read">0</b>cards read</div>
   </section>
 
@@ -71,5 +76,8 @@ const sections = [
     document.getElementById('s-dist')!.textContent = String(s.stamps.distilleries.filter((i) => active.has(i)).length);
     document.getElementById('s-brew')!.textContent = String(s.stamps.breweries.filter((i) => brewIds.has(i)).length);
     document.getElementById('s-read')!.textContent = String(s.read.length);
+    const tasteIds = JSON.parse(document.getElementById('stats')!.dataset.tasteIds!) as { whisky: string[]; beer: string[] };
+    const tw = new Set(tasteIds.whisky), tb = new Set(tasteIds.beer);
+    document.getElementById('s-tasted')!.textContent = String(s.tasted.whisky.filter((i) => tw.has(i)).length + s.tasted.beer.filter((i) => tb.has(i)).length);
   </script>
 </Layout>

@@ -1,0 +1,190 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { bottles, topBeers, tierNames, validateTasting, TOP_BEERS_SOURCE } from '../data/tasting';
+import { whiskyRegions, retailers } from '../data/knowledge';
+validateTasting();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rel = 'noopener noreferrer nofollow';
+const whiskyShops = retailers.filter((r) => r.drinks.includes('whisky'));
+const beerShops = retailers.filter((r) => r.drinks.includes('beer'));
+const regionColour = Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour]));
+const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region.localeCompare(z.region) || a.name.localeCompare(z.name));
+---
+<Layout title="Tasting passport" current="taste" description="Stamp the drinks you taste, not just the places you visit: a starter whisky shelf and the UK Top 50 beers of 2026, with picks based on what you liked.">
+  <h1>Tasting passport</h1>
+  <p class="lead muted">Visits go on the maps; <strong>drinks you taste go here</strong>. Mark a drink tasted (+10 XP), give it 👍 or 👎, and the “For you” picks learn what you like. New to it all? <a href={`${base}/start/`}>Start here</a> for guided paths.</p>
+
+  <section class="card" aria-labelledby="for-h">
+    <h2 id="for-h" style="margin-top:0">For you</h2>
+    <div class="grid g2">
+      <div><h3>Whisky</h3><ul class="recs" id="rec-whisky"></ul></div>
+      <div><h3>Beer</h3><ul class="recs" id="rec-beer"></ul></div>
+    </div>
+  </section>
+
+  <section class="stats card" style="margin-top:1rem" aria-label="Tasting stats">
+    <div class="stat"><b><span id="n-whisky">0</span>/{bottles.length}</b>whiskies tasted</div>
+    <div class="stat"><b><span id="n-beer">0</span>/{topBeers.length}</b>UK Top 50 beers tasted</div>
+    <div class="stat"><b id="n-regions">0/6</b>regions tasted</div>
+  </section>
+
+  <h2>Badges</h2>
+  <div class="badges" id="badges" aria-live="polite"></div>
+
+  <div class="tabs" role="group" aria-label="Choose a list" id="tabs">
+    <button class="chip" type="button" data-tab="whisky" aria-pressed="true">Whisky shelf ({bottles.length})</button>
+    <button class="chip" type="button" data-tab="beer" aria-pressed="false">UK Top 50 beers</button>
+  </div>
+  <form class="filters" id="filters" aria-label="List filters" onsubmit="return false">
+    <div><label for="f-tier">Level</label><select id="f-tier"><option value="">All levels</option>{([1, 2, 3] as const).map((t) => <option value={t}>{tierNames[t]}</option>)}</select></div>
+    <div data-only="whisky"><label for="f-region">Region</label><select id="f-region"><option value="">All regions</option>{whiskyRegions.map((r) => <option>{r.name}</option>)}</select></div>
+    <label class="chk" for="f-todo"><input type="checkbox" id="f-todo" /> Not yet tasted</label>
+  </form>
+  <p class="small muted" id="count" role="status" aria-live="polite"></p>
+
+  <section id="panel-whisky" aria-label="Whisky shelf">
+    <p class="small muted">Core-range bottles that UK specialists and many supermarkets stock. Shop links open a retailer search: check stock and price there.</p>
+    <ul class="taste-list">
+      {byTierThenRegion.map((b) => (
+        <li class="card whisky" style={`border-top-color:${regionColour[b.region]}`} id={`w-${b.id}`} data-kind="whisky" data-id={b.id} data-tier={b.tier} data-region={b.region}>
+          <p class="small muted">{tierNames[b.tier]} · {b.region} · {b.cask}</p>
+          <h3>{b.name}</h3>
+          <p>{b.notice}</p>
+          <p class="small links">
+            <a data-journal href="#">Log in journal</a> ·
+            {whiskyShops.map((s, i) => (<>{i > 0 && ' · '}<a href={s.search + encodeURIComponent(b.name)} target="_blank" rel={rel}>{s.name}<span class="sr"> (opens in a new tab)</span></a></>))}
+          </p>
+          <span data-ctl data-label={b.name}></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="panel-beer" aria-label="UK Top 50 beers" hidden>
+    <p class="small muted">From <a href={TOP_BEERS_SOURCE.url} target="_blank" rel="noopener noreferrer">{TOP_BEERS_SOURCE.name}</a>, voted by drinkers and an expert panel. All are UK-brewed and sold in the UK; many are in supermarkets. ABV is the can or bottle strength; cask versions can be weaker.</p>
+    <ol class="taste-list">
+      {topBeers.map((b) => (
+        <li class="card beer" id={`b-${b.id}`} data-kind="beer" data-id={b.id} data-tier={b.tier} data-name={`${b.brewery} ${b.name}`}>
+          <p class="small muted"><span class="rank">#{b.rank}</span> · {tierNames[b.tier]} · {b.style}{b.abv !== null && ` · ${b.abv}%`}</p>
+          <h3>{b.name}</h3>
+          <p class="small">{b.brewery}{b.town && `, ${b.town}`}</p>
+          <p class="small links">
+            <a data-journal href="#">Log in journal</a> · <a href={`${base}/beer/#styles`}>Style guide</a> ·
+            {beerShops.map((s, i) => (<>{i > 0 && ' · '}<a href={s.search + encodeURIComponent(`${b.brewery} ${b.name}`)} target="_blank" rel={rel}>{s.name}<span class="sr"> (opens in a new tab)</span></a></>))}
+          </p>
+          <span data-ctl data-label={`${b.brewery} ${b.name}`}></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <script>
+    import { getState, addXP, bindXP, wasAwarded } from '../lib/state';
+    import type { TasteKind } from '../lib/state';
+    import { tasteControls, recsFromVerdicts, recsFromProfile, journalLink, findItem } from '../lib/taste';
+    import { bottles, topBeers } from '../data/tasting';
+    import type { Profile } from '../lib/recommend';
+
+    const cards = [...document.querySelectorAll<HTMLElement>('.taste-list > li')];
+    for (const c of cards) {
+      const k = c.dataset.kind as TasteKind;
+      const ctl = c.querySelector<HTMLElement>('[data-ctl]')!;
+      ctl.replaceWith(tasteControls(k, c.dataset.id!, ctl.dataset.label!));
+      c.querySelector<HTMLAnchorElement>('[data-journal]')!.href = journalLink(k, ctl.dataset.label!);
+    }
+
+    let tab: TasteKind = location.hash.startsWith('#b-') ? 'beer' : 'whisky';
+    const f = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+    function paintList() {
+      document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+      document.getElementById('panel-whisky')!.hidden = tab !== 'whisky';
+      document.getElementById('panel-beer')!.hidden = tab !== 'beer';
+      document.querySelectorAll<HTMLElement>('[data-only]').forEach((e) => (e.hidden = e.dataset.only !== tab));
+      const tasted = new Set(getState().tasted[tab]);
+      let shown = 0, total = 0;
+      for (const c of cards) {
+        if (c.dataset.kind !== tab) continue;
+        total++;
+        const show = (!f('f-tier').value || c.dataset.tier === f('f-tier').value)
+          && (tab !== 'whisky' || !f('f-region').value || c.dataset.region === f('f-region').value)
+          && (!f('f-todo').checked || !tasted.has(c.dataset.id!));
+        c.hidden = !show;
+        c.classList.toggle('done', tasted.has(c.dataset.id!));
+        if (show) shown++;
+      }
+      document.getElementById('count')!.textContent = `Showing ${shown} of ${total}.`;
+    }
+
+    function recList(k: TasteKind) {
+      const ul = document.getElementById(`rec-${k}`)!;
+      ul.replaceChildren();
+      let recs = recsFromVerdicts(k);
+      let hint = '';
+      if (recs.length === 0) {
+        // No likes yet: start with easy, crowd-pleasing picks.
+        const start: Profile = k === 'whisky' ? { smoke: 0, fruit: 4, sweet: 4, spice: 1, maritime: 0, body: 2 } : { bitter: 2, malt: 2, hopAroma: 3, body: 2, sour: 0, roast: 0 };
+        recs = recsFromProfile(k, start).map((item) => ({ item, because: null }));
+        if (recs.length) hint = 'Easy first picks. Give a 👍 to something you taste and these will follow your taste.';
+      }
+      for (const r of recs) {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.href = `#${k === 'whisky' ? 'w' : 'b'}-${r.item.id}`; a.textContent = r.item.name;
+        a.addEventListener('click', () => { tab = k; f('f-tier').value = ''; f('f-region').value = ''; f('f-todo').checked = false; paintList(); });
+        const sub = document.createElement('span'); sub.className = 'small muted'; sub.style.display = 'block';
+        sub.textContent = r.because ? `${r.item.sub} · because you liked ${r.because.name}` : r.item.sub;
+        li.append(a, sub); ul.append(li);
+      }
+      if (hint) { const p = document.createElement('li'); p.className = 'small muted'; p.textContent = hint; ul.append(p); }
+      if (recs.length === 0) { const p = document.createElement('li'); p.className = 'small muted'; p.textContent = 'You have tasted everything here. Impressive.'; ul.append(p); }
+    }
+
+    interface Badge { id: string; icon: string; name: string; desc: string; done: boolean; progress: string }
+    function badges(): Badge[] {
+      const s = getState();
+      const w = new Set(s.tasted.whisky.filter((id) => bottles.some((b) => b.id === id)));
+      const b = new Set(s.tasted.beer.filter((id) => topBeers.some((x) => x.id === id)));
+      const regions = new Set(bottles.filter((x) => w.has(x.id)).map((x) => x.region));
+      const top = (n: number) => topBeers.filter((x) => x.rank <= n && b.has(x.id)).length;
+      const smoky = bottles.filter((x) => x.profile.smoke >= 4 && w.has(x.id)).length;
+      const families = new Set(topBeers.filter((x) => b.has(x.id)).map((x) => x.styleId));
+      const out: Badge[] = [
+        { id: 'w5', icon: '🥃', name: 'First flight', desc: 'Taste 5 whiskies', done: w.size >= 5, progress: `${Math.min(w.size, 5)}/5` },
+        { id: 'w-regions', icon: '🗺️', name: 'Map in a glass', desc: 'Taste a whisky from all 6 regions', done: regions.size >= 6, progress: `${regions.size}/6` },
+        { id: 'w-smoke', icon: '🔥', name: 'Peat freak', desc: 'Taste 3 heavily peated whiskies', done: smoky >= 3, progress: `${Math.min(smoky, 3)}/3` },
+        { id: 'w-all', icon: '🏆', name: 'Top shelf', desc: `Taste all ${bottles.length} whiskies`, done: w.size >= bottles.length, progress: `${w.size}/${bottles.length}` },
+        { id: 'b-top10', icon: '🔟', name: 'Top 10', desc: 'Taste the UK Top 10', done: top(10) >= 10, progress: `${top(10)}/10` },
+        { id: 'b-styles', icon: '🎨', name: 'Style spread', desc: 'Taste 6 different beer styles', done: families.size >= 6, progress: `${Math.min(families.size, 6)}/6` },
+        { id: 'b-top25', icon: '🥈', name: 'Top 25', desc: 'Taste the UK Top 25', done: top(25) >= 25, progress: `${top(25)}/25` },
+        { id: 'b-top50', icon: '🥇', name: 'The full 50', desc: 'Taste all of the UK Top 50', done: top(50) >= 50, progress: `${top(50)}/50` },
+      ];
+      return out;
+    }
+    function paintBadges() {
+      const el = document.getElementById('badges')!;
+      el.replaceChildren();
+      for (const b of badges()) {
+        const d = document.createElement('div'); d.className = `badge${b.done ? ' earned' : ''}`;
+        const i = document.createElement('div'); i.className = 'ico'; i.setAttribute('aria-hidden', 'true'); i.textContent = b.icon;
+        const n = document.createElement('strong'); n.textContent = b.name;
+        const t = document.createElement('div'); t.className = 'small muted'; t.textContent = `${b.desc} (${b.done ? 'earned' : b.progress})`;
+        d.append(i, n, t); el.append(d);
+        if (b.done && !wasAwarded(`badge:taste:${b.id}`)) addXP(40, `badge:taste:${b.id}`);
+      }
+    }
+    function paintStats() {
+      const s = getState();
+      document.getElementById('n-whisky')!.textContent = String(s.tasted.whisky.filter((id) => findItem('whisky', id)).length);
+      document.getElementById('n-beer')!.textContent = String(s.tasted.beer.filter((id) => findItem('beer', id)).length);
+      const regions = new Set(bottles.filter((x) => s.tasted.whisky.includes(x.id)).map((x) => x.region));
+      document.getElementById('n-regions')!.textContent = `${regions.size}/6`;
+    }
+    const all = () => { paintList(); recList('whisky'); recList('beer'); paintBadges(); paintStats(); };
+
+    document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab as TasteKind; paintList(); }));
+    document.getElementById('filters')!.addEventListener('change', paintList);
+    window.addEventListener('dd:taste', all);
+    all();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    bindXP();
+  </script>
+</Layout>

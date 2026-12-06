@@ -77,7 +77,7 @@ main { padding-block: 1.5rem 3rem; min-height: 70vh; }
 #nav { display: none; width: 100%; order: 5; }
 #nav.open { display: block; }
 #nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem; }
-#nav a { display: block; padding: .45rem .8rem; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 500; }
+#nav a { display: block; padding: .45rem .65rem; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 500; }
 #nav a:hover { background: var(--surface-2); }
 #nav a[aria-current='page'] { background: var(--btn); color: var(--btn-ink); }
 .tools { display: flex; gap: .5rem; align-items: center; }
@@ -194,3 +194,26 @@ th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line);
 .file-btn { display: inline-block; margin: 0; border-radius: 999px; }
 .file-btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+
+/* tasting passport, guided paths */
+.taste-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.taste-list > li.done { outline: 2px solid var(--hop); }
+.taste-list .rank { font-family: var(--serif); font-weight: 700; color: var(--amber); }
+.taste-ctl { display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: center; vertical-align: middle; }
+.btn.ghost.on { background: var(--hop); border-color: var(--hop); color: #fff; }
+:root[data-theme='dark'] .btn.ghost.on { color: #10200a; }
+.chip.thumb { padding: .1rem .5rem; }
+.recs { padding-left: 1.1rem; }
+.recs li { margin-bottom: .5rem; }
+.how-ico { font-size: 1.8rem; margin: 0; }
+.steps { padding-left: 1.2rem; margin-top: .8rem; }
+.steps > li { margin-bottom: .9rem; padding: .4rem .5rem; border-left: 3px dashed var(--line); }
+.steps > li.done { border-left: 3px solid var(--hop); }
+.steps > li.done summary strong::after { content: ' ✓'; color: var(--ok); }
+.steps summary { cursor: pointer; }
+.opts-list { list-style: none; padding: 0; margin: 0 0 .4rem; }
+.opts-list li { padding: .25rem 0; border-bottom: 1px solid var(--line); }
+.journey.complete { border-color: var(--hop); }
+fieldset.q { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 .8rem; }
+fieldset.q legend { font-weight: 600; }
+fieldset.q .chk { display: inline-flex; gap: .3rem; font-weight: 500; margin-right: 1rem; }

@@ -18,7 +18,7 @@ const topics = [...new Set(all.flatMap((c) => c.tags))].sort();
   <p class="small muted" id="count" role="status" aria-live="polite"></p>
   <div class="grid g2" id="cards">
     {all.map((c) => (
-      <article class={`card ${c.drink}`} data-drink={c.drink} data-tags={c.tags.join(' ')} data-level={c.level} data-id={c.id}>
+      <article class={`card ${c.drink}`} data-drink={c.drink} data-tags={c.tags.join(' ')} data-level={c.level} data-id={c.id} id={c.id}>
         <p class="small muted">{c.drink === 'whisky' ? 'Whisky' : 'Beer'} · {c.tags.join(', ')} · level {c.level}</p>
         <h3>{c.title}</h3>
         <p class="body">{c.body}</p>

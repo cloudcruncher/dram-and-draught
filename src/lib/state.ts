@@ -2,9 +2,16 @@ import { levels } from '../data/knowledge';
 
 const KEY = 'dd:v1';
 
+export type TasteKind = 'whisky' | 'beer';
+export type Verdict = 'up' | 'down';
+
 export interface DDState {
   xp: number;
   stamps: { distilleries: string[]; breweries: string[] };
+  /** Drinks tasted (separate from venue visits), by tasting-passport id */
+  tasted: { whisky: string[]; beer: string[] };
+  /** Verdict on a tasted drink, keyed `${kind}:${id}` */
+  verdict: Record<string, Verdict>;
   read: string[];
   best: Record<string, number>;
   awarded: string[];
@@ -15,6 +22,8 @@ export interface DDState {
 const fresh = (): DDState => ({
   xp: 0,
   stamps: { distilleries: [], breweries: [] },
+  tasted: { whisky: [], beer: [] },
+  verdict: {},
   read: [],
   best: {},
   awarded: [],
@@ -30,6 +39,11 @@ function sanitise(raw: unknown): DDState {
   if (typeof r.xp === 'number' && Number.isFinite(r.xp) && r.xp >= 0) s.xp = Math.floor(r.xp);
   s.stamps.distilleries = strs(r.stamps?.distilleries);
   s.stamps.breweries = strs(r.stamps?.breweries);
+  s.tasted.whisky = strs(r.tasted?.whisky);
+  s.tasted.beer = strs(r.tasted?.beer);
+  if (r.verdict && typeof r.verdict === 'object') {
+    for (const [k, v] of Object.entries(r.verdict)) if (v === 'up' || v === 'down') s.verdict[k] = v;
+  }
   s.read = strs(r.read);
   s.awarded = strs(r.awarded);
   if (r.daily && typeof r.daily === 'object') {
@@ -118,6 +132,11 @@ export function toast(msg: string): void {
 }
 
 /** Add XP. With onceKey the award happens only the first time. Returns XP actually added. */
+/** True if a once-key award was already given: a cheap check before addXP in repaint code. */
+export function wasAwarded(onceKey: string): boolean {
+  return getState().awarded.includes(onceKey);
+}
+
 export function addXP(amount: number, onceKey?: string): number {
   const s = reload();
   if (onceKey) {
@@ -145,6 +164,41 @@ export function stamp(kind: 'distilleries' | 'breweries', id: string): boolean {
   save();
   addXP(15, `stamp:${kind}:${id}`);
   return true;
+}
+
+export function isTasted(kind: TasteKind, id: string): boolean {
+  return getState().tasted[kind].includes(id);
+}
+
+/** Mark a drink tasted (+10 XP the first time ever) or untasted. Fires `dd:taste`. */
+export function setTasted(kind: TasteKind, id: string, on: boolean): void {
+  const s = reload();
+  const list = s.tasted[kind];
+  const has = list.includes(id);
+  if (on === has) return;
+  if (on) list.push(id);
+  else {
+    list.splice(list.indexOf(id), 1);
+    delete s.verdict[`${kind}:${id}`];
+  }
+  save();
+  if (on) addXP(10, `taste:${kind}:${id}`);
+  window.dispatchEvent(new CustomEvent('dd:taste', { detail: { kind, id, on } }));
+}
+
+export function getVerdict(kind: TasteKind, id: string): Verdict | null {
+  return getState().verdict[`${kind}:${id}`] ?? null;
+}
+
+/** Set or clear (null) a verdict; only for tasted drinks. */
+export function setVerdict(kind: TasteKind, id: string, v: Verdict | null): void {
+  const s = reload();
+  if (!s.tasted[kind].includes(id)) return;
+  const key = `${kind}:${id}`;
+  if (v) s.verdict[key] = v;
+  else delete s.verdict[key];
+  save();
+  window.dispatchEvent(new CustomEvent('dd:taste', { detail: { kind, id, on: true } }));
 }
 
 export function markRead(cardId: string): boolean {
