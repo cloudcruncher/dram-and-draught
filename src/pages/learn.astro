@@ -1,19 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { whiskyCards, beerCards, levels } from '../data/knowledge';
+import { QUIZ_BONUS } from '../lib/quiz';
 const all = [
   ...whiskyCards.map((c) => ({ ...c, drink: 'whisky' as const })),
   ...beerCards.map((c) => ({ ...c, drink: 'beer' as const })),
 ];
 const topics = [...new Set(all.flatMap((c) => c.tags))].sort();
+const path = all.map(({ id, level, tags, title }) => ({ id, level, tags, title }));
 ---
-<Layout title="Learn" current="learn" description="Bite-size whisky and beer knowledge cards that unlock as you level up.">
+<Layout title="Learn" current="learn" description={`${all.length} bite-size whisky and beer cards with check-yourself quizzes, unlocking as you level up.`}>
   <h1>Learn</h1>
-  <p class="muted">Mark a card as read for +5 XP (once per card). Level 2 cards unlock at {levels[1]!.name}; level 3 at {levels[2]!.name}.</p>
+  <p class="muted">Mark a card as read for +5 XP (once per card). Answer its quiz correctly on the first try for another +{QUIZ_BONUS} XP, once. A later correct answer still marks the card read. Level 2 cards unlock at {levels[1]!.name}; level 3 at {levels[2]!.name}.</p>
   <p><strong data-xp-level>Curious Sipper</strong> · <span data-xp-value>0</span> XP · <span class="muted" data-xp-next></span></p>
+  <script id="path-data" type="application/json" set:html={JSON.stringify(path).replace(/</g, '\\u003c')}></script>
+  <section class="card" aria-labelledby="path-h">
+    <h2 id="path-h" style="margin-top:0">Your learning path</h2>
+    <p id="next" aria-live="polite"></p>
+    <ul class="opts-list" id="progress" aria-label="Progress by topic"></ul>
+  </section>
   <form class="filters" id="filters" aria-label="Card filters" onsubmit="return false">
     <div><label for="f-drink">Drink</label><select id="f-drink"><option value="">Whisky and beer</option><option value="whisky">Whisky</option><option value="beer">Beer</option></select></div>
     <div><label for="f-topic">Topic</label><select id="f-topic"><option value="">All topics</option>{topics.map((t) => <option>{t}</option>)}</select></div>
+    <div><label for="f-status">Status</label><select id="f-status"><option value="">All cards</option><option value="unread">Unread</option><option value="read">Read</option></select></div>
   </form>
   <p class="small muted" id="count" role="status" aria-live="polite"></p>
   <div class="grid g2" id="cards">
@@ -23,14 +32,56 @@ const topics = [...new Set(all.flatMap((c) => c.tags))].sort();
         <h3>{c.title}</h3>
         <p class="body">{c.body}</p>
         <p class="lock-msg small muted" hidden>Locked: reach {levels[c.level - 1]!.name} to read this card.</p>
+        {c.quiz && (
+          <div class="quiz" data-answer={c.quiz.answer} role="group" aria-labelledby={`q-${c.id}`}>
+            <p id={`q-${c.id}`}><strong>Check yourself:</strong> {c.quiz.q}</p>
+            <div class="opts">
+              {c.quiz.options.map((o, i) => <button type="button" class="btn sm ghost" data-i={i}>{o}</button>)}
+            </div>
+            <p class="small quiz-msg" role="status" aria-live="polite"></p>
+          </div>
+        )}
         <button type="button" class="btn sm ghost read-btn">Mark as read (+5 XP)</button>
       </article>
     ))}
   </div>
   <script>
-    import { level, getState, markRead, bindXP } from '../lib/state';
+    import { level, getState, markRead, passQuiz, quizPassed, bindXP } from '../lib/state';
+    import { topicProgress, nextCard } from '../lib/learn';
+    import { QUIZ_BONUS } from '../lib/quiz';
+    const path = JSON.parse(document.getElementById('path-data')!.textContent!) as { id: string; level: 1 | 2 | 3; tags: string[]; title: string }[];
     const cards = [...document.querySelectorAll<HTMLElement>('#cards article')];
     const f = (id: string) => (document.getElementById(id) as HTMLSelectElement).value;
+    function paintPath(read: Set<string>, lvl: number) {
+      const prog = document.getElementById('progress')!;
+      prog.replaceChildren(...topicProgress(path, read).map((p) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn sm ghost';
+        b.textContent = `${p.topic} ${p.read}/${p.total} read`;
+        b.setAttribute('aria-label', `Show ${p.topic} cards: ${p.read} of ${p.total} read`);
+        b.addEventListener('click', () => {
+          (document.getElementById('f-topic') as HTMLSelectElement).value = p.topic;
+          (document.getElementById('f-drink') as HTMLSelectElement).value = '';
+          (document.getElementById('f-status') as HTMLSelectElement).value = '';
+          paint();
+        });
+        li.append(b);
+        return li;
+      }));
+      const nxt = document.getElementById('next')!;
+      const n = nextCard(path, read, lvl);
+      if (n) {
+        const a = document.createElement('a'); a.href = `#${n.id}`; a.textContent = n.title;
+        a.addEventListener('click', () => {
+          for (const id of ['f-drink', 'f-topic', 'f-status']) (document.getElementById(id) as HTMLSelectElement).value = '';
+          paint();
+        });
+        nxt.replaceChildren('Suggested next card: ', a, ` (${n.tags.join(', ')}, level ${n.level}).`);
+      } else {
+        nxt.textContent = read.size >= path.length ? 'You have read every card. Brilliant.' : 'Everything unlocked is read. Earn XP to unlock more cards.';
+      }
+    }
     function paint() {
       const lvl = level(getState().xp).index;
       const read = new Set(getState().read);
@@ -44,12 +95,41 @@ const topics = [...new Set(all.flatMap((c) => c.tags))].sort();
         b.hidden = locked;
         const done = read.has(c.dataset.id!);
         b.disabled = done; b.textContent = done ? 'Read ✓' : 'Mark as read (+5 XP)';
-        const show = (!f('f-drink') || c.dataset.drink === f('f-drink')) && (!f('f-topic') || c.dataset.tags!.split(' ').includes(f('f-topic')));
+        const quiz = c.querySelector<HTMLElement>('.quiz');
+        if (quiz) {
+          quiz.hidden = locked;
+          if (quizPassed(c.dataset.id!) || quiz.dataset.solved) {
+            quiz.querySelectorAll('button').forEach((o) => { (o as HTMLButtonElement).disabled = true; o.classList.toggle('right', Number((o as HTMLElement).dataset.i) === Number(quiz.dataset.answer)); });
+            const m = quiz.querySelector<HTMLElement>('.quiz-msg')!;
+            if (!m.textContent) m.textContent = 'Quiz passed ✓';
+          }
+        }
+        const st = f('f-status');
+        const show = (!f('f-drink') || c.dataset.drink === f('f-drink'))
+          && (!f('f-topic') || c.dataset.tags!.split(' ').includes(f('f-topic')))
+          && (!st || (st === 'read') === done);
         c.hidden = !show; if (show) shown++;
       }
       document.getElementById('count')!.textContent = `Showing ${shown} of ${cards.length} cards. ${read.size} read.`;
+      paintPath(read, lvl);
     }
-    cards.forEach((c) => c.querySelector('.read-btn')!.addEventListener('click', () => { markRead(c.dataset.id!); paint(); }));
+    cards.forEach((c) => {
+      c.querySelector('.read-btn')!.addEventListener('click', () => { markRead(c.dataset.id!); paint(); });
+      const quiz = c.querySelector<HTMLElement>('.quiz');
+      quiz?.querySelectorAll<HTMLButtonElement>('button').forEach((o) => o.addEventListener('click', () => {
+        const msg = quiz.querySelector<HTMLElement>('.quiz-msg')!;
+        if (Number(o.dataset.i) === Number(quiz.dataset.answer)) {
+          quiz.dataset.solved = '1';
+          const got = passQuiz(c.dataset.id!, !quiz.dataset.missed);
+          msg.textContent = got ? `Correct! +${QUIZ_BONUS} XP bonus, and the card is marked as read.` : 'Correct! The card is marked as read (the bonus is for a first-try answer).';
+          paint();
+        } else {
+          quiz.dataset.missed = '1';
+          o.classList.add('wrong'); o.disabled = true;
+          msg.textContent = 'Not quite. Re-read the card and try another answer.';
+        }
+      }));
+    });
     document.getElementById('filters')!.addEventListener('change', paint);
     window.addEventListener('dd:xp', paint);
     paint(); bindXP();

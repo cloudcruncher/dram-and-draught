@@ -1,3 +1,4 @@
+import type { Quiz } from '../lib/quiz';
 // Hand-written knowledge base for Dram & Draught. Original text; facts checked against producers,
 // the Scotch Whisky Regulations 2009 and published histories. Keep claims general where they change.
 
@@ -127,6 +128,8 @@ export interface Card {
   body: string;
   tags: string[];
   level: 1 | 2 | 3; // unlocked at Novice, Enthusiast, Connoisseur
+  /** Optional one-question check: a correct answer marks the card read and gives a one-off XP bonus. */
+  quiz?: Quiz;
 }
 
 export const whiskyCards: Card[] = [
@@ -180,6 +183,57 @@ export const whiskyCards: Card[] = [
     body: 'The earliest written mention of Scotch is in the Exchequer Rolls of 1494: "eight bolls of malt to Friar John Cor wherewith to make aqua vitae".' },
   { id: 'w-excise', level: 3, tags: ['history'], title: 'Smugglers and the 1823 Act',
     body: 'Heavy taxes once made illicit stills common in the Highlands. The Excise Act of 1823 made licensed distilling worthwhile, and many of today’s famous names were founded or legalised in the years after.' },
+  { id: 'w-malting', level: 1, tags: ['production'], title: 'Malting: tricking barley into sprouting',
+    body: 'Barley is soaked for about two days, then left to germinate for several more. Sprouting makes enzymes that can turn starch into sugar. Hot air (and sometimes peat smoke) in a kiln stops it before the grain uses up its starch. A handful of distilleries, such as Balvenie, Laphroaig and Springbank, still turn some of the grain by hand on a malting floor.',
+    quiz: { q: 'Why is barley allowed to sprout before it is dried?', options: ['To make enzymes that can convert starch to sugar', 'To add colour to the spirit', 'To remove the husk'], answer: 0 } },
+  { id: 'w-mashing', level: 2, tags: ['production'], title: 'Mashing: making the wort',
+    body: 'Ground malt (grist) is mixed with hot water in a mash tun. The enzymes turn starch into sugar and the sweet liquid, called wort, is drained off. The mash is rinsed with several waters, each hotter than the last. The leftover grain, draff, is usually sold as cattle feed.',
+    quiz: { q: 'What is the sweet liquid drained from the mash tun called?', options: ['Wash', 'Wort', 'Feints'], answer: 1 } },
+  { id: 'w-ferment', level: 2, tags: ['production'], title: 'Fermentation time shapes flavour',
+    body: 'In large washbacks, yeast turns the sugars into alcohol, making a beer-like wash of about 7 to 9% ABV. A short ferment of around two days is cleaner and more cereal-like; a longer one, of several days, lets fruity flavours develop.',
+    quiz: { q: 'What tends to come from a longer fermentation?', options: ['More fruity character', 'Higher colour', 'A stronger wash'], answer: 0 } },
+  { id: 'w-double', level: 2, tags: ['production'], title: 'Two stills, two jobs',
+    body: 'The wash still turns the wash into "low wines" of about 20 to 25% ABV. The spirit still distils them again, and the stillman makes the cut. The new make comes off at about 68 to 70% ABV and is usually watered down to around 63.5% before it goes into casks.',
+    quiz: { q: 'Roughly what strength is new make spirit as it comes off the spirit still?', options: ['About 25%', 'About 40%', 'About 70%'], answer: 2 } },
+  { id: 'w-maturation', level: 1, tags: ['production', 'casks'], title: 'What maturation actually does',
+    body: 'New make is clear and sharp. Over the years the cask adds flavour and colour (vanilla, spice, dried fruit), takes away harsh compounds, and lets air in and out through the wood so the spirit mellows. Most of the flavour in a mature Scotch comes from the cask, not just the still.',
+    quiz: { q: 'Where does most of the colour of a mature Scotch come from?', options: ['The yeast', 'The oak cask', 'The peat'], answer: 1 } },
+  { id: 'w-virgin-oak', level: 2, tags: ['casks'], title: 'New oak and refill casks',
+    body: 'A brand new oak cask pushes strong vanilla, coconut, cedar and sawdusty spice into the spirit, quickly, so it is used sparingly. At the other end, a refill cask has given up most of its flavour and lets the spirit speak for itself. "Rejuvenated" casks are scraped and re-charred to bring some of that wood influence back.',
+    quiz: { q: 'What does a refill cask do compared with a first-fill cask?', options: ['Adds more flavour from the wood', 'Gives gentler wood influence', 'Adds peat smoke'], answer: 1 } },
+  { id: 'w-port-wine-rum', level: 2, tags: ['casks'], title: 'Port, wine and rum casks',
+    body: 'Ruby port pipes give ripe plum and dark cherry notes. Red wine casks add grape tannin and berry notes, and white-wine casks such as Sauternes bring honey and apricot. Rum casks give molasses, brown sugar and a touch of tropical fruit. They are mostly used for finishes, not whole maturations.',
+    quiz: { q: 'Which flavours do rum casks tend to give?', options: ['Smoke and tar', 'Molasses and brown sugar', 'Fresh grass'], answer: 1 } },
+  { id: 'w-label-single', level: 1, tags: ['label'], title: '"Single" means one distillery',
+    body: 'On a single malt, "single" means the whisky all comes from one distillery, not one cask. A single malt is vatted from many casks of the same distillery. A blended malt combines malts from several distilleries; a blended Scotch also contains grain whisky. Most labels say which it is, in small print.',
+    quiz: { q: 'What does "single" mean on a single malt label?', options: ['One cask', 'One distillery', 'One year of distilling'], answer: 1 } },
+  { id: 'w-single-cask', level: 2, tags: ['label'], title: 'Single cask bottlings',
+    body: 'A single cask bottling comes from just one cask, so it is a few hundred bottles at most and no two are quite alike. Independent bottlers such as Gordon & MacPhail, Signatory and Douglas Laing buy casks from distilleries and bottle them under their own labels, often with a cask number and date on the label.',
+    quiz: { q: 'What is special about a single cask whisky?', options: ['It is all from one cask, so it is limited and unique', 'It is always cask strength', 'It is always peated'], answer: 0 } },
+  { id: 'w-speyside', level: 1, tags: ['regions'], title: 'Speyside: the fruity heartland',
+    body: 'The Spey valley has the densest cluster of distilleries in Scotland, well over fifty, including Glenfiddich, The Macallan and Glenlivet. The style tends to be soft and fruity, with honey, orchard fruit and often sherry-cask richness. It is a good place to start.',
+    quiz: { q: 'Which region has the densest cluster of distilleries?', options: ['Islay', 'Speyside', 'Campbeltown'], answer: 1 } },
+  { id: 'w-islay', level: 1, tags: ['regions', 'peat'], title: 'Islay: peat and sea',
+    body: 'The small island of Islay is known for smoky, maritime, often medicinal whisky from distilleries such as Laphroaig, Lagavulin and Ardbeg. Not every Islay is heavily peated: Bunnahabhain and Bruichladdich’s Classic Laddie are unpeated.',
+    quiz: { q: 'Which style is Islay best known for?', options: ['Smoky and maritime', 'Light and floral', 'Sweet and fruity'], answer: 0 } },
+  { id: 'w-campbeltown', level: 2, tags: ['regions', 'history'], title: 'Campbeltown: the comeback',
+    body: 'A remote town on the Kintyre peninsula once had around thirty distilleries and called itself the whisky capital of the world. Today three long-established distilleries remain: Springbank, Glengyle (Kilkerran) and Glen Scotia. The style is oily, salty and a bit funky, with a little smoke.',
+    quiz: { q: 'How many distilleries does Campbeltown have today?', options: ['Three', 'Thirty', 'Ten'], answer: 0 } },
+  { id: 'w-lowland', level: 2, tags: ['regions'], title: 'Lowland: light and gentle',
+    body: 'South of the Highland line, Lowland whisky is traditionally light, grassy and floral. Auchentoshan is known for triple distillation, which makes a particularly delicate spirit. Glenkinchie and Bladnoch are other Lowland names.',
+    quiz: { q: 'Which Lowland distillery is known for triple distillation?', options: ['Auchentoshan', 'Lagavulin', 'Talisker'], answer: 0 } },
+  { id: 'w-highland-islands', level: 2, tags: ['regions'], title: 'Highlands and Islands: a wide range',
+    body: 'The Highlands are the biggest region and the style varies widely, from rich and fruity to dry and coastal. Island distilleries on Skye (Talisker), Orkney (Highland Park, Scapa), Mull, Jura and Arran are usually grouped as "Islands". The Islands are not a legally defined region, but the habit has stuck.',
+    quiz: { q: 'Which island is home to Talisker?', options: ['Orkney', 'Jura', 'Skye'], answer: 2 } },
+  { id: 'w-loch', level: 2, tags: ['history'], title: 'The whisky loch',
+    body: 'In the early 1980s Scotland had far more maturing whisky than the world wanted, nicknamed the "whisky loch". Distilleries were mothballed, closed or demolished. A few, such as Brora and Port Ellen, have since come back, but many are gone for good.',
+    quiz: { q: 'What was the "whisky loch"?', options: ['A real loch used for storage', 'A glut of unsold whisky in the 1980s', 'A famous distillery'], answer: 1 } },
+  { id: 'w-brora', level: 3, tags: ['history'], title: 'Brora: a ghost reborn',
+    body: 'The new Clynelish distillery was built in 1967-68 beside the old one. The old distillery closed in 1968 and reopened in 1969 as "Clynelish 2", making a heavily peated spirit. It was renamed Brora in 1975, closed in 1983, became a legend, and began distilling again in 2021 after a restoration by Diageo.',
+    quiz: { q: 'In which year did Brora close?', options: ['1967', '1983', '2021'], answer: 1 } },
+  { id: 'w-peat-elsewhere', level: 2, tags: ['peat'], title: 'Peat beyond Islay',
+    body: 'Smoke is not just an Islay trait. Highland Park on Orkney, Talisker on Skye, Ardmore and Benromach in the Highlands and Speyside, and Springbank in Campbeltown all make peated whisky, usually with a gentler, sweeter or more earthy smoke.',
+    quiz: { q: 'Which of these also makes peated whisky?', options: ['Only Islay', 'Highland Park on Orkney', 'Glenkinchie'], answer: 1 } },
 ];
 
 export interface BeerStyle {
@@ -336,6 +390,116 @@ export const beerCards: Card[] = [
     body: 'In the early 2000s London had only a handful of breweries. By the late 2010s there were over a hundred. The London Brewers Alliance, founded in 2010, brings many of them together.' },
   { id: 'b-passport', level: 1, tags: ['london'], title: 'The Beer Passport',
     body: 'Beer Passport is a pocket book of 80+ London taprooms. You collect a stamp and a discount at each one. Dram & Draught’s passport tracks your visits alongside it.' },
+  { id: 'b-malt', level: 1, tags: ['ingredients'], title: 'Malt: the beer’s backbone',
+    body: 'Pale malt is the base of most beers. Crystal (caramel) malt adds sweetness and colour, and roasted barley or chocolate malt gives the coffee and cocoa notes of stouts and porters. Maris Otter, a classic English barley, is prized for its biscuity flavour.',
+    quiz: { q: 'Which malt gives stouts their coffee and cocoa notes?', options: ['Pale malt', 'Roasted malts', 'Wheat malt'], answer: 1 } },
+  { id: 'b-yeast', level: 2, tags: ['ingredients'], title: 'What yeast adds',
+    body: 'Yeast does more than make alcohol. English ale yeast gives fruity esters like pear and apple; Bavarian wheat beer yeast gives banana and clove. Wild yeast such as Brettanomyces adds funky, barnyard and fruity notes to sour and farmhouse beers.',
+    quiz: { q: 'Which flavours is Bavarian wheat beer yeast known for?', options: ['Banana and clove', 'Coffee and chocolate', 'Grapefruit and pine'], answer: 0 } },
+  { id: 'b-water', level: 2, tags: ['ingredients', 'history'], title: 'Burton water and pale ale',
+    body: 'Water rich in calcium sulphate (gypsum) from wells at Burton upon Trent let brewers make crisp, bitter pale ales with a clean hop edge. Brewers elsewhere copied it by adding gypsum, a process called "Burtonising". London’s water, high in carbonates, suited darker, softer porters and milds.',
+    quiz: { q: 'Which mineral is Burton water known for?', options: ['Gypsum (calcium sulphate)', 'Iron', 'Table salt'], answer: 0 } },
+  { id: 'b-ipa', level: 2, tags: ['history', 'hops'], title: 'Where IPA came from',
+    body: 'India Pale Ale is traditionally linked with strong, well-hopped pale ales shipped from England to India in the 1700s and 1800s. Hops are a natural preservative. The story is partly legend, but the style grew into the global IPA and its New World hop-forward offspring.',
+    quiz: { q: 'Why were hops useful in beer shipped to India?', options: ['They are a natural preservative', 'They made it fizzier', 'They cooled it'], answer: 0 } },
+  { id: 'b-keg', level: 1, tags: ['serving'], title: 'Cask versus keg',
+    body: 'Cask ale is live and conditioned in the cask, served by handpump with gentle carbonation. Keg beer is usually filtered, served cold and pushed by gas (CO2 or a CO2 and nitrogen mix), which keeps it stable for weeks. "Craft keg" at London taprooms is typically fresh, cold and fizzier than cask.',
+    quiz: { q: 'Which beer is conditioned live in the cask and served by handpump?', options: ['Keg beer', 'Cask ale', 'Canned lager'], answer: 1 } },
+  { id: 'b-cellar', level: 2, tags: ['serving'], title: 'How long cask ale lasts',
+    body: 'Once a cask is tapped, air gets in and the beer starts to go off. Most pubs aim to serve a cask within about three days. Look for clear beer (unless the style is hazy), a clean smell, and a pub with good turnover.',
+    quiz: { q: 'Roughly how long should a tapped cask last?', options: ['A few days', 'A few months', 'A year'], answer: 0 } },
+  { id: 'b-temp', level: 1, tags: ['serving'], title: 'Serving temperature',
+    body: 'Cold numbs flavour. As a guide: pilsner and light lager about 4 to 7°C, pale ales and IPAs 6 to 9°C, stouts and porters 8 to 12°C, strong ales and barley wines 10 to 13°C. Let a fridge-cold dark beer warm for a few minutes.',
+    quiz: { q: 'Which beer is best served a little warmer?', options: ['Light lager', 'Barley wine', 'Pilsner'], answer: 1 } },
+  { id: 'b-pint', level: 1, tags: ['serving'], title: 'The pint and its fractions',
+    body: 'A UK pint is 568 ml, a little bigger than a US pint. Craft taprooms often serve thirds (about 189 ml) and halves, which is a good way to try strong beers or several in a session.',
+    quiz: { q: 'How many ml is a UK pint?', options: ['473', '568', '750'], answer: 1 } },
+  { id: 'b-porter-origin', level: 2, tags: ['history'], title: 'Porter and stout',
+    body: 'Porter appeared in London in the early 1700s: a dark, hopped, brown beer that suited long ageing. A stronger version was called "stout porter", which became just "stout". A popular story links the name to market porters, though the origin is disputed.',
+    quiz: { q: 'What was stout originally?', options: ['A stronger porter', 'A pale lager', 'A wheat beer'], answer: 0 } },
+  { id: 'b-other-miles', level: 2, tags: ['london'], title: 'Beyond Bermondsey',
+    body: 'Bermondsey is not the only brewing cluster. The Blackhorse Beer Mile in Walthamstow has taprooms around Blackhorse Road, and Hackney Wick and Fish Island have a dense knot of brewers, bars and arches. Most open at weekends; check hours first.',
+    quiz: { q: 'Which area has the Blackhorse Beer Mile?', options: ['Walthamstow', 'Chiswick', 'Brixton'], answer: 0 } },
+  { id: 'b-pilsner', level: 2, tags: ['history'], title: 'The first golden lager',
+    body: 'In 1842 a brewery in Plzeň (Pilsen) in Bohemia, then part of the Austrian Empire and now the Czech Republic, brewed the first pale golden lager: pale malt, soft local water and spicy Saaz hops. It became Pilsner Urquell and the model for most of the world’s lager.',
+    quiz: { q: 'In which year was the first golden lager brewed in Plzeň?', options: ['1714', '1842', '1971'], answer: 1 } },
+  { id: 'b-sour', level: 2, tags: ['tasting'], title: 'How sour beer gets sour',
+    body: 'Sour beers get their tang from lactic acid bacteria, often alongside wild yeast. Berliner Weisse and gose are fresh and lightly salty or tart; Belgian lambics are aged for years in barrels. Many modern brewers sour a batch quickly in the kettle.',
+    quiz: { q: 'What causes the tang in most sour beers?', options: ['Lactic acid bacteria', 'More hops', 'Roasted malt'], answer: 0 } },
+  { id: 'b-haze', level: 2, tags: ['hops', 'tasting'], title: 'Why hazy IPAs are hazy',
+    body: 'Hazy (or New England) IPAs are left unfiltered, with lots of suspended yeast, proteins and hop oils. Heavy late and dry hopping gives juicy aromas with low bitterness, and the soft body comes from oats or wheat. Drink them fresh.',
+    quiz: { q: 'What gives a hazy IPA its juicy aroma?', options: ['Heavy late and dry hopping', 'Long ageing', 'Roasted barley'], answer: 0 } },
+];
+
+/** Check-yourself quizzes for the original cards; newer cards carry theirs inline. */
+const quizzes: Record<string, Quiz> = {
+  'w-scotch-rules': { q: 'What is the minimum time Scotch must spend in oak?', options: ['One year', 'Three years', 'Twelve years'], answer: 1 },
+  'w-age': { q: 'What does the age on a Scotch label tell you?', options: ['The youngest whisky in the bottle', 'The oldest whisky in the bottle', 'The average age of the whisky'], answer: 0 },
+  'w-nas': { q: 'A Scotch with no age statement is at least...', options: ['Three years old', 'Five years old', 'Ten years old'], answer: 0 },
+  'w-older': { q: 'What can happen to peat smoke over very long maturation?', options: ['It gets stronger', 'It turns sweet', 'It fades'], answer: 2 },
+  'w-categories': { q: 'A Blended Malt contains...', options: ['Grain from one distillery', 'Malt and grain together', 'Malt from several distilleries'], answer: 2 },
+  'w-angels': { q: 'Roughly how much of a cask evaporates each year in Scotland?', options: ['About 2%', 'About 20%', 'About 0.1%'], answer: 0 },
+  'w-bourbon': { q: 'Which flavours do ex-bourbon casks mostly give?', options: ['Raisins and treacle', 'Smoke and tar', 'Vanilla and coconut'], answer: 2 },
+  'w-sherry': { q: 'Which sherry cask is known for sticky raisin sweetness?', options: ['Fino', 'Manzanilla', 'Pedro Ximénez'], answer: 2 },
+  'w-sizes': { q: 'Which cask is largest?', options: ['Barrel', 'Hogshead', 'Butt'], answer: 2 },
+  'w-finish': { q: 'What is a cask finish?', options: ['The last drop in the bottle', 'A final period in a second type of cask', 'A filtering step'], answer: 1 },
+  'w-peat': { q: 'What carries smoke flavour from peat into the whisky?', options: ['Sulphur', 'Sugars', 'Phenols'], answer: 2 },
+  'w-ppm': { q: 'What does ppm measure on a peated malt?', options: ['Alcohol', 'Sugar', 'Phenols in the malt'], answer: 2 },
+  'w-peat-terroir': { q: 'Why is Orkney peat different from Islay peat?', options: ['It is mostly heather, with few trees on the islands', 'It is much older', 'It has no smoke'], answer: 0 },
+  'w-making': { q: 'Which step turns sugar in the wort into alcohol?', options: ['Fermenting', 'Malting', 'Mashing'], answer: 0 },
+  'w-stills': { q: 'What do tall, narrow stills tend to give?', options: ['Lighter, fruitier spirit', 'Oily, heavy spirit', 'Smoky spirit'], answer: 0 },
+  'w-cut': { q: 'What is kept by the stillman at the cut?', options: ['The foreshots', 'The heart of the run', 'The feints'], answer: 1 },
+  'w-cs': { q: 'What is cask strength whisky?', options: ['Bottled without adding water', 'Always 40%', 'Aged longer than 20 years'], answer: 0 },
+  'w-chill': { q: 'What can happen to a non chill-filtered whisky when cold?', options: ['It freezes solid', 'It may go cloudy', 'It turns sweet'], answer: 1 },
+  'w-colour': { q: 'Which colouring is allowed in Scotch?', options: ['Any natural dye', 'None at all', 'Plain caramel'], answer: 2 },
+  'w-water': { q: 'How should you add water to a cask strength whisky?', options: ['A few drops at a time', 'A big splash at once', 'Never'], answer: 0 },
+  'w-nose': { q: 'Why nose gently with the mouth slightly open?', options: ['To keep the whisky cold', 'Alcohol can numb the nose if you inhale hard', 'To make it stronger'], answer: 1 },
+  'w-finish-taste': { q: 'What is the finish?', options: ['The flavour that stays after swallowing', 'The first aroma', 'The label'], answer: 0 },
+  'w-lost': { q: 'Which of these closed in the 1980s and has since been rebuilt?', options: ['Glenfiddich', 'Talisker', 'Port Ellen'], answer: 2 },
+  'w-1494': { q: 'What did the 1494 record mention?', options: ['A tax on bottles', 'A new distillery', 'Malt to make aqua vitae'], answer: 2 },
+  'w-excise': { q: 'What did the 1823 Excise Act do?', options: ['Banned whisky', 'Made licensed distilling worthwhile', 'Fixed the minimum age'], answer: 1 },
+  'b-four': { q: 'Which ingredient gives beer bitterness?', options: ['Malt', 'Yeast', 'Hops'], answer: 2 },
+  'b-ale-lager': { q: 'What separates ale from lager?', options: ['The yeast', 'The hops', 'The glass'], answer: 0 },
+  'b-numbers': { q: 'What does IBU measure?', options: ['Colour', 'Bitterness', 'Strength'], answer: 1 },
+  'b-cask': { q: 'What temperature is cask ale usually served at?', options: ['11 to 13°C', '0 to 2°C', '20 to 25°C'], answer: 0 },
+  'b-fresh': { q: 'Which beer style should be drunk fresh?', options: ['Barley wine', 'Hoppy IPA', 'Imperial stout'], answer: 1 },
+  'b-glass': { q: 'What does a tulip glass do?', options: ['Traps aroma above the beer', 'Keeps beer warm', 'Makes it fizzier'], answer: 0 },
+  'b-hops-uk': { q: 'Which hop is a classic English variety?', options: ['Citra', 'Galaxy', 'East Kent Goldings'], answer: 2 },
+  'b-hops-new': { q: 'Which hop is known for pine and passion fruit?', options: ['Simcoe', 'Fuggle', 'Saaz'], answer: 0 },
+  'b-dryhop': { q: 'What does dry hopping add?', options: ['Bitterness only', 'Aroma without much bitterness', 'Sourness'], answer: 1 },
+  'b-off': { q: 'What does butterscotch in a beer suggest?', options: ['Perfect ageing', 'Fresh hops', 'Diacetyl, a fermentation fault'], answer: 2 },
+  'b-flood': { q: 'In which year was the London Beer Flood?', options: ['1814', '1914', '1714'], answer: 0 },
+  'b-mile': { q: 'Which brewery helped start the Bermondsey Beer Mile in 2009?', options: ['Fuller’s', 'Truman’s', 'The Kernel'], answer: 2 },
+  'b-boom': { q: 'Roughly when did London’s craft brewery boom accelerate?', options: ['The 1950s', 'The 1800s', 'The 2010s'], answer: 2 },
+  'b-porter-scale': { q: 'Why did porter lead to bigger breweries?', options: ['It was cheap', 'It was brewed at home', 'It improved with age, so brewers stored it in huge vats'], answer: 2 },
+  'b-truman': { q: 'Where was Truman’s Black Eagle Brewery?', options: ['Chiswick', 'Bermondsey', 'Brick Lane'], answer: 2 },
+  'b-griffin': { q: 'Which company owns the Griffin Brewery site\'s beers today?', options: ['Guinness', 'Heineken', 'Asahi'], answer: 2 },
+  'b-passport': { q: 'What do you collect at each taproom?', options: ['A stamp', 'A trophy', 'A glass'], answer: 0 },
+};
+for (const c of [...whiskyCards, ...beerCards]) if (!c.quiz && quizzes[c.id]) c.quiz = quizzes[c.id];
+
+
+export interface CaskType { id: string; name: string; descriptors: string[]; note: string }
+/** Cask Detective: what each cask type typically gives. Descriptors are general tendencies, not guarantees. */
+export const caskTypes: CaskType[] = [
+  { id: 'bourbon', name: 'Ex-bourbon barrel', descriptors: ['vanilla', 'butterscotch', 'caramel', 'soft baking spice', 'toasted oak'],
+    note: 'American oak that held bourbon: the most common Scotch cask, giving vanilla, butterscotch and caramel.' },
+  { id: 'oloroso', name: 'Oloroso sherry', descriptors: ['walnuts', 'dried fruit', 'dark chocolate', 'Christmas cake', 'old leather'],
+    note: 'Oloroso is dry, nutty sherry; its casks give rich dried fruit, nuts and dark spice.' },
+  { id: 'px', name: 'Pedro Ximénez (PX) sherry', descriptors: ['raisins', 'treacle', 'figs', 'sticky toffee', 'dates'],
+    note: 'PX is a very sweet sherry; its casks give raisin, fig and treacle sweetness and a deep colour.' },
+  { id: 'port', name: 'Port pipe', descriptors: ['jammy fruit', 'ripe plum', 'sweet red fruit', 'dark cherry', 'light tannins'],
+    note: 'Port pipes are long, narrow casks that give ripe red fruit and a pinkish tinge.' },
+  { id: 'red-wine', name: 'Red wine cask', descriptors: ['red berries', 'grape tannin', 'dry spice', 'blackcurrant', 'earthy'],
+    note: 'Red wine casks add grippy tannin and dark berry notes; the effect varies with the wine.' },
+  { id: 'sauternes', name: 'Sauternes (sweet white wine)', descriptors: ['honey', 'apricot', 'orange peel', 'sweet pastry', 'white blossom'],
+    note: 'Sauternes casks give honeyed apricot and orange sweetness.' },
+  { id: 'rum', name: 'Rum cask', descriptors: ['molasses', 'brown sugar', 'banana', 'tropical fruit', 'toffee'],
+    note: 'Rum casks give treacle sweetness and a tropical fruit note.' },
+  { id: 'virgin', name: 'Virgin (new) oak', descriptors: ['strong vanilla', 'coconut', 'cedar', 'sawdust', 'dill', 'bold spice'],
+    note: 'A new oak cask has plenty of wood to give, so flavour is strong, spicy and quick.' },
+  { id: 'refill', name: 'Refill hogshead', descriptors: ['malty', 'cereal', 'gentle vanilla', 'spirit-led', 'light oak', 'clean'],
+    note: 'Refill casks have little left to give, so distillery character shows through.' },
 ];
 
 export interface Fact { text: string; topic: 'whisky' | 'beer' }
@@ -344,7 +508,7 @@ export const facts: Fact[] = [
   { topic: 'whisky', text: 'Scotch is spelt whisky; Irish and most American is whiskey.' },
   { topic: 'whisky', text: 'Three years in oak is the legal minimum for Scotch; most single malts are bottled far older.' },
   { topic: 'whisky', text: 'Once bottled, whisky stops ageing. A 12 year old bottled in 1990 is still a 12 year old.' },
-  { topic: 'whisky', text: 'Campbeltown once had around 30 distilleries. Today it has three.' },
+  { topic: 'whisky', text: 'Campbeltown once had around 30 distilleries. Today three long-established distilleries remain.' },
   { topic: 'whisky', text: 'Islay’s ten distilleries serve an island of about 3,000 people.' },
   { topic: 'whisky', text: 'Most Scotch casks are second-hand: US law requires new oak for bourbon, so used barrels cross the Atlantic.' },
   { topic: 'whisky', text: 'Orkney peat has little wood in it, because the islands have so few trees.' },
@@ -390,49 +554,7 @@ export const flavourWheel: { whisky: Flavour[]; beer: Flavour[] } = {
   ],
 };
 
-export interface Experience {
-  id: string;
-  kind: 'tour' | 'trail' | 'brew' | 'walk';
-  drink: 'whisky' | 'beer';
-  name: string;
-  where: string;
-  summary: string;
-  url: string;
-}
-
-// Links go to the provider; prices and dates change, so the site says "check before booking".
-export const experiences: Experience[] = [
-  { id: 'malt-trail', kind: 'trail', drink: 'whisky', name: 'Malt Whisky Trail', where: 'Speyside',
-    summary: 'Eight distilleries and the Speyside Cooperage on one signed route, including the preserved Dallas Dhu.',
-    url: 'https://maltwhiskytrail.com/' },
-  { id: 'hebridean-trail', kind: 'trail', drink: 'whisky', name: 'Hebridean Whisky Trail', where: 'West coast islands',
-    summary: 'Island-hopping by ferry between distilleries from Islay and Jura to Skye, Raasay, Harris and Lewis.',
-    url: 'https://www.hebrideanwhisky.com/' },
-  { id: 'swa-tours', kind: 'tour', drink: 'whisky', name: 'Distillery visitor centres', where: 'Across Scotland',
-    summary: 'Over 70 Scotch whisky visitor centres, listed with a map by the Scotch Whisky Association.',
-    url: 'https://www.scotch-whisky.org.uk/discover-scotch/tours-trails-and-tourism' },
-  { id: 'visitscotland', kind: 'tour', drink: 'whisky', name: 'VisitScotland distillery guide', where: 'Across Scotland',
-    summary: 'Region-by-region guide to visiting distilleries, with warehouse tastings and island tips.',
-    url: 'https://www.visitscotland.com/things-to-do/food-drink/whisky/distilleries' },
-  { id: 'beer-mile', kind: 'walk', drink: 'beer', name: 'Bermondsey Beer Mile', where: 'Bermondsey, SE1/SE16',
-    summary: 'Railway-arch taprooms from London Bridge to South Bermondsey. Best on a Saturday; pace yourself with thirds.',
-    url: 'https://www.openstreetmap.org/#map=15/51.4975/-0.0700' },
-  { id: 'beer-passport', kind: 'walk', drink: 'beer', name: 'Beer Passport', where: 'London-wide',
-    summary: 'Pocket passport to 80+ London brewery taprooms with a stamp and discount at each. Endorsed by the London Brewers Alliance.',
-    url: 'https://www.beerpassport.co.uk/' },
-  { id: 'griffin', kind: 'tour', drink: 'beer', name: 'Griffin Brewery tour', where: 'Chiswick, W4',
-    summary: 'Tours of the historic riverside brewery behind London Pride and ESB.',
-    url: 'https://www.fullers.co.uk/' },
-  { id: 'london-beer-lab', kind: 'brew', drink: 'beer', name: 'London Beer Lab brew day', where: 'Brixton, SW9',
-    summary: 'Brew your own batch in a small group over about five hours and take the bottles home.',
-    url: 'https://www.londonbeerlab.com/' },
-  { id: 'sambrooks', kind: 'brew', drink: 'beer', name: 'Sambrook’s Brew School', where: 'Wandsworth, SW18',
-    summary: 'Brewing courses and brewery experiences at the Ram Brewery site in Wandsworth.',
-    url: 'https://www.sambrooksbrewery.co.uk/' },
-  { id: 'brewhouse-kitchen', kind: 'brew', drink: 'beer', name: 'Brewhouse & Kitchen brewer day', where: 'Several London sites',
-    summary: 'A day with the brewer: mash in, learn the process, lunch and a mini keg to take home.',
-    url: 'https://brewhouseandkitchen.com/' },
-];
+export { experiences, type Experience } from './experiences.ts';
 
 export interface Retailer { id: string; name: string; drinks: ('whisky' | 'beer')[]; search: string }
 // Search links only: no prices are scraped or shown, and no affiliate tags are set yet.

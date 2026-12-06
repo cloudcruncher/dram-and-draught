@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from build_data import in_scotland, region_of  # noqa: E402
+from build_data import KNOWN_VISITOR_CENTRES, in_scotland, region_of  # noqa: E402
 
 DATA = ROOT / "public" / "data"
 REGIONS = {"Speyside", "Highland", "Lowland", "Islay", "Islands", "Campbeltown"}
@@ -93,6 +93,13 @@ def test_safe_url():
 def test_visitor_centres_floor():
     # Overpass returning nothing must not silently wipe the tags: current count is 46.
     assert sum(r["visitorCentre"] for r in load("distilleries.json")) >= 30
+
+
+def test_known_visitor_centres_exist_and_flagged():
+    rows = {r["name"].lower(): r for r in load("distilleries.json")}
+    for stem in KNOWN_VISITOR_CENTRES:
+        assert stem in rows, stem
+        assert rows[stem]["visitorCentre"] is True, stem
 
 
 def test_game_data_has_distinct_founded_years():

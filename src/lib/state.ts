@@ -1,4 +1,5 @@
 import { levels } from '../data/knowledge';
+import { QUIZ_BONUS, quizKey } from './quiz';
 
 const KEY = 'dd:v1';
 
@@ -13,6 +14,8 @@ export interface DDState {
   /** Verdict on a tasted drink, keyed `${kind}:${id}` */
   verdict: Record<string, Verdict>;
   read: string[];
+  /** Experiences marked as done, by experience id */
+  done: string[];
   best: Record<string, number>;
   awarded: string[];
   /** XP earned today per game, keyed `${game}:${YYYY-MM-DD}`; old days are pruned */
@@ -25,6 +28,7 @@ const fresh = (): DDState => ({
   tasted: { whisky: [], beer: [] },
   verdict: {},
   read: [],
+  done: [],
   best: {},
   awarded: [],
   daily: {},
@@ -45,6 +49,7 @@ function sanitise(raw: unknown): DDState {
     for (const [k, v] of Object.entries(r.verdict)) if (v === 'up' || v === 'down') s.verdict[k] = v;
   }
   s.read = strs(r.read);
+  s.done = strs(r.done);
   s.awarded = strs(r.awarded);
   if (r.daily && typeof r.daily === 'object') {
     for (const [k, v] of Object.entries(r.daily)) if (typeof v === 'number' && Number.isFinite(v) && v >= 0) s.daily[k] = v;
@@ -210,6 +215,22 @@ export function markRead(cardId: string): boolean {
   return true;
 }
 
+export function isDone(id: string): boolean {
+  return getState().done.includes(id);
+}
+
+/** Mark an experience done (+10 XP the first time ever) or not done. Fires `dd:done`. */
+export function setDone(id: string, on: boolean): void {
+  const s = reload();
+  const has = s.done.includes(id);
+  if (on === has) return;
+  if (on) s.done.push(id);
+  else s.done.splice(s.done.indexOf(id), 1);
+  save();
+  if (on) addXP(10, `done:${id}`);
+  window.dispatchEvent(new CustomEvent('dd:done', { detail: { id, on } }));
+}
+
 export const GAME_DAILY_CAP = 30;
 const todayKey = (): string => {
   const d = new Date();
@@ -286,4 +307,13 @@ export function bindXP(): void {
       window.dispatchEvent(new CustomEvent('dd:xp', { detail: { xp: getState().xp, added: 0 } }));
     }
   });
+}
+
+/** True if the card's quiz bonus was already paid. */
+export const quizPassed = (cardId: string): boolean => wasAwarded(quizKey(cardId));
+
+/** A correct quiz answer marks the card read (+5 XP once). The bonus is paid only for a first-try answer, once per card (not farmable). Returns the bonus XP given. */
+export function passQuiz(cardId: string, firstTry = true): number {
+  markRead(cardId);
+  return firstTry ? addXP(QUIZ_BONUS, quizKey(cardId)) : 0;
 }

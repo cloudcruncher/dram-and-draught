@@ -81,7 +81,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Aberlour_distillery",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "aberlour"
  },
@@ -521,7 +521,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Balvenie_distillery",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "balvenie"
  },
@@ -1039,7 +1039,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Clynelish_distillery",
   "region": "Highland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "clynelish"
  },
@@ -1530,7 +1530,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glen_Grant_distillery",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [
    "Malt Whisky Trail"
   ],
@@ -1580,7 +1580,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glen_Moray_distillery",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [
    "Malt Whisky Trail"
   ],
@@ -1614,7 +1614,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glen_Scotia_distillery",
   "region": "Campbeltown",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "glen-scotia"
  },
@@ -1742,7 +1742,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glenfarclas_distillery",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "glenfarclas"
  },
@@ -1760,7 +1760,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glenfiddich",
   "region": "Speyside",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [
    "Malt Whisky Trail"
   ],
@@ -1892,7 +1892,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glenkinchie_distillery",
   "region": "Lowland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "glenkinchie"
  },
@@ -1960,7 +1960,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glenmorangie_distillery",
   "region": "Highland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "glenmorangie"
  },
@@ -2044,7 +2044,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Glenturret_distillery",
   "region": "Highland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "glenturret"
  },
@@ -2614,7 +2614,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Lindores_Abbey_distillery",
   "region": "Lowland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "lindores-abbey"
  },
@@ -2978,7 +2978,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Old_Pulteney_distillery",
   "region": "Highland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "old-pulteney"
  },
@@ -3620,7 +3620,7 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Tullibardine_distillery",
   "region": "Highland",
   "status": "active",
-  "visitorCentre": false,
+  "visitorCentre": true,
   "trails": [],
   "slug": "tullibardine"
  },

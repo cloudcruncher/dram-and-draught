@@ -5,15 +5,21 @@ import distilleries from '../../public/data/distilleries.json';
 const slim = distilleries
   .filter((d) => d.status === 'active' && d.founded)
   .map(({ id, name, founded, region }) => ({ id, name, founded, region }));
+const still = distilleries
+  .filter((d) => d.founded)
+  .map((d) => ({ id: d.id, name: d.name, region: d.region, status: d.status, founded: d.founded, closed: d.closed ?? null }));
 ---
-<Layout title="Play" current="play" description="Five whisky and beer games: Blind Detective, Region Roulette, Older or Younger, Style Sleuth and Flavour Match.">
+<Layout title="Play" current="play" description="Eight whisky and beer games: Blind Detective, Region Roulette, Older or Younger, Still Running?, Cask Detective, Style Sleuth, Stronger Pour and Flavour Match.">
   <h1>Play</h1>
   <p class="muted">Every correct answer earns XP. Your best scores are saved on this device.</p>
   <div class="tabs" role="group" aria-label="Choose a game" id="tabs">
     <button class="chip" type="button" data-game="detective" aria-pressed="true">Blind Detective</button>
     <button class="chip" type="button" data-game="roulette" aria-pressed="false">Region Roulette</button>
     <button class="chip" type="button" data-game="older" aria-pressed="false">Older or Younger</button>
+    <button class="chip" type="button" data-game="still" aria-pressed="false">Still Running?</button>
+    <button class="chip" type="button" data-game="cask" aria-pressed="false">Cask Detective</button>
     <button class="chip" type="button" data-game="sleuth" aria-pressed="false">Style Sleuth</button>
+    <button class="chip" type="button" data-game="stronger" aria-pressed="false">Stronger Pour</button>
     <button class="chip" type="button" data-game="flavour" aria-pressed="false">Flavour Match</button>
   </div>
   <section class="card game" id="panel" aria-labelledby="game-title">
@@ -24,13 +30,17 @@ const slim = distilleries
     <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
   </section>
   <script id="d-data" type="application/json" set:html={safeJson(slim)}></script>
+  <script id="still-data" type="application/json" set:html={safeJson(still)}></script>
 
   <script>
-    import { whiskyRegions, beerStyles, flavourWheel, retailers } from '../data/knowledge';
+    import { whiskyRegions, beerStyles, flavourWheel, retailers, caskTypes } from '../data/knowledge';
     import type { BeerStyle } from '../data/knowledge';
     import { addXP, addGameXP, recordBest, getState, bindXP } from '../lib/state';
+    import { stillQuestion, caskQuestion, abvDuel } from '../lib/games';
+    import type { StillD } from '../lib/games';
     interface D { id: string; name: string; founded: number; region: string }
     const dists = JSON.parse(document.getElementById('d-data')!.textContent!) as D[];
+    const stillPool = JSON.parse(document.getElementById('still-data')!.textContent!) as StillD[];
 
     // ---------- helpers
     const params = new URLSearchParams(location.search);
@@ -142,6 +152,65 @@ const slim = distilleries
       round();
     }
 
+    // ---------- Still Running?
+    function still() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const q = stillQuestion(stillPool, rand);
+        if (!q) { stage.append(el('p', '', 'Not enough distillery data for this game.')); return; }
+        const { d } = q;
+        stage.append(el('p', '', 'Is this distillery still running?'), el('h3', '', d.name), el('p', 'muted', `${d.region} region`));
+        const grid = optionsGrid(['Still running', 'Lost or closed'], (label, b) => {
+          disable(grid);
+          const guessRunning = label === 'Still running';
+          const years = q.running ? `Founded ${d.founded}.` : d.closed ? `Founded ${d.founded}, closed ${d.closed}.` : `Founded ${d.founded}; the closing year is not recorded.`;
+          const fate = q.running ? 'still running' : d.status === 'closed' ? 'closed' : 'lost';
+          if (guessRunning === q.running) { b.classList.add('right'); setScore(score + 1); addGameXP('still', 2); say(`Correct, ${d.name} is ${fate}. ${years} Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { b.classList.add('wrong'); say(`Not quite: ${d.name} is ${fate}. ${years} Streak ended at ${score}.`); setScore(0); stage.append(btn('Try another', round)); }
+        });
+        stage.append(grid);
+      };
+      round();
+    }
+
+    // ---------- Cask Detective
+    function cask() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const q = caskQuestion(caskTypes, rand);
+        stage.append(el('p', '', 'This whisky was matured in a cask that gave these flavours. Which cask?'));
+        const ul = el('ul', 'clues'); ul.setAttribute('aria-label', 'Flavours');
+        for (const c of q.clues) ul.append(el('li', '', c));
+        stage.append(ul);
+        const grid = optionsGrid(q.options.map((o) => o.name), (label, b) => {
+          disable(grid);
+          if (label === q.answer.name) { b.classList.add('right'); setScore(score + 1); addGameXP('cask', 3); say(`Correct: ${q.answer.name}. ${q.answer.note} Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { b.classList.add('wrong'); grid.querySelectorAll('button').forEach((x) => { if (x.textContent === q.answer.name) x.classList.add('right'); }); say(`Not ${label}. It was ${q.answer.name}. ${q.answer.note} Streak ended at ${score}.`); setScore(0); stage.append(btn('Try another', round)); }
+        });
+        stage.append(grid);
+      };
+      round();
+    }
+
+    // ---------- Stronger Pour
+    function stronger() {
+      const round = () => {
+        stage.replaceChildren(); say('');
+        const duel = abvDuel(beerStyles, rand);
+        if (!duel) { stage.append(el('p', '', 'Not enough beer style data.')); return; }
+        const [a, b] = duel.pair;
+        stage.append(el('p', '', 'Which beer style is usually stronger (higher ABV)?'));
+        const grid = optionsGrid([a.name, b.name], (label, btnEl) => {
+          disable(grid);
+          const detail = `${a.name}: ${a.abv[0]} to ${a.abv[1]}% ABV. ${b.name}: ${b.abv[0]} to ${b.abv[1]}% ABV.`;
+          if (label === duel.pair[duel.stronger].name) { btnEl.classList.add('right'); setScore(score + 1); addGameXP('stronger', 2); say(`Correct. ${detail} Streak ${score}.`); stage.append(btn('Next', round)); }
+          else { btnEl.classList.add('wrong'); say(`Not quite. ${detail} Streak ended at ${score}.`); setScore(0); stage.append(btn('Try another', round)); }
+        });
+        stage.append(grid);
+      };
+      round();
+    }
+
     // ---------- d. Style Sleuth
     const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
     function sleuth() {
@@ -244,6 +313,9 @@ const slim = distilleries
       detective: { title: 'Blind Detective', help: 'Guess the whisky region or beer style from clues, hardest first. You start at 5 points and lose 1 for each extra clue. Whisky regions have 4 clues (lowest score 2); beer styles have 3 (lowest score 3). Game XP is capped at 30 per game per day.', start: detective },
       roulette: { title: 'Region Roulette', help: 'Given a distillery and its founding year, pick its region. Build a streak.', start: roulette },
       older: { title: 'Older or Younger', help: 'Two distilleries: which was founded first? Build a streak.', start: older },
+      still: { title: 'Still Running?', help: 'A distillery from Scotland’s past and present: is it still making whisky, or has it been lost or closed? Years are revealed after you answer. Build a streak.', start: still },
+      cask: { title: 'Cask Detective', help: 'Three flavours, four casks. Work out which cask type gave them: ex-bourbon, sherry, port, wine, rum, new oak or refill. Build a streak.', start: cask },
+      stronger: { title: 'Stronger Pour', help: 'Two beer styles: which is usually stronger? Compared by the middle of each style’s typical ABV range. Build a streak.', start: stronger },
       sleuth: { title: 'Style Sleuth', help: 'ABV, IBU and colour are the clues. Name the beer style.', start: sleuth },
       flavour: { title: 'Flavour Match', help: 'Choose flavours you love; we rank regions or styles by profile. Score is the top match percentage.', start: flavour },
     };

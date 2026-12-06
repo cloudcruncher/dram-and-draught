@@ -158,6 +158,53 @@ MALT_WHISKY_TRAIL = [
 ]
 
 
+# Hand-checked visitor centres (Dec 2026): distilleries listed in src/data/experiences.ts as tours or cask tastings,
+# plus active Malt Whisky Trail members. OR-ed into visitorCentre because OSM tagging misses many of them.
+KNOWN_VISITOR_CENTRES = {
+    "aberlour",
+    "ardbeg",
+    "arran",
+    "auchentoshan",
+    "balvenie",
+    "benromach",
+    "blair athol",
+    "bowmore",
+    "bruichladdich",
+    "cardhu",
+    "clydeside",
+    "clynelish",
+    "dalmore",
+    "dalwhinnie",
+    "deanston",
+    "edradour",
+    "glen grant",
+    "glen moray",
+    "glen scotia",
+    "glenfarclas",
+    "glenfiddich",
+    "glengoyne",
+    "glenkinchie",
+    "glenmorangie",
+    "glenturret",
+    "highland park",
+    "holyrood",
+    "jura",
+    "kilchoman",
+    "lagavulin",
+    "laphroaig",
+    "lindores abbey",
+    "oban",
+    "old pulteney",
+    "strathisla",
+    "talisker",
+    "the glenlivet",
+    "the macallan",
+    "tobermory",
+    "tullibardine",
+    "wolfburn",
+}
+
+
 # DD_OFFLINE=1 skips the network and builds from pipeline/cache (used to re-apply sanitising).
 OFFLINE = os.environ.get("DD_OFFLINE") == "1"
 
@@ -471,7 +518,7 @@ def build_distilleries() -> list[dict]:
             d["website"] = WEBSITE_OVERRIDES[stem]
         elif is_fan_site(d["website"]):
             d["website"] = None
-        d["visitorCentre"] = bool(
+        d["visitorCentre"] = stem in KNOWN_VISITOR_CENTRES or bool(
             t.get("tourism") in {"attraction", "museum", "information"}
             or t.get("visitor_centre") == "yes"
             or t.get("tour") == "yes"
