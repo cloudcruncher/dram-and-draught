@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { validateTasting } from '../data/tasting';
+validateTasting();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="Compare drinks" current="taste" description="Put two or three whiskies or beers side by side: flavour chart, what differs, what they share, and which bottle to try next.">
+  <h1>Compare drinks</h1>
+  <p class="lead muted">Choose two or three drinks to see their flavours side by side, what sets them apart, and <strong>which bottle to try next</strong>. Tip: on the <a href={`${base}/taste/`}>Tasting passport</a>, tap “Compare” on any card.</p>
+
+  <div class="tabs" role="group" aria-label="Drink type" id="kind">
+    <button class="chip" type="button" data-kind="whisky" aria-pressed="true">Whisky</button>
+    <button class="chip" type="button" data-kind="beer" aria-pressed="false">Beer</button>
+  </div>
+
+  <form class="filters" id="pickers" aria-label="Drinks to compare" onsubmit="return false">
+    {[1, 2, 3].map((n) => (
+      <div class="picker"><label for={`p${n}`}><span class="cmp-sw" data-s={n} aria-hidden="true"></span>Drink {n}{n === 3 && <span class="muted"> (optional)</span>}</label><select id={`p${n}`} data-slot={n - 1}></select></div>
+    ))}
+    <button class="btn sm ghost" type="button" id="clear">Clear</button>
+  </form>
+
+  <p id="empty" class="card muted">Pick at least two drinks above to compare them.</p>
+
+  <div id="result" hidden>
+    <div class="cmp-top">
+      <figure class="card cmp-chart">
+        <svg id="radar" viewBox="-160 -135 320 270" role="img" aria-labelledby="radar-t"><title id="radar-t">Flavour chart</title></svg>
+        <figcaption class="small muted" id="legend"></figcaption>
+      </figure>
+      <section class="card" aria-labelledby="diff-h">
+        <h2 id="diff-h" style="margin-top:0">At a glance</h2>
+        <ul id="diffs"></ul>
+        <p id="shared" class="small"></p>
+        <p id="twins" class="small muted" hidden></p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="next-h" style="margin-top:1rem">
+      <h2 id="next-h" style="margin-top:0">Which bottle next?</h2>
+      <p class="small muted">Picked from drinks you have not marked tasted. Tasted one of these already? Mark it on its card below and the picks move on.</p>
+      <ul class="cmp-next" id="next"></ul>
+    </section>
+
+    <h2>Side by side</h2>
+    <div class="cmp-scroll"><table id="table"></table></div>
+    <p class="small muted">Flavour scores are typical, 0 to 5, judged from tasting notes; batches and your own palate will vary. Beers score by their style, so two beers of the same style match on flavour; ABV and the brewery tell them apart.</p>
+  </div>
+
+  <style is:global>
+    :root { --s1: #8f5200; --s2: #1b5fb4; --s3: #3f6b22; }
+    :root[data-theme='dark'] { --s1: #f0b050; --s2: #8ab8ff; --s3: #9cd070; }
+    .cmp-sw { display: inline-block; width: .9em; height: .9em; border-radius: 50%; margin-right: .35em; vertical-align: -0.1em; }
+    .cmp-sw[data-s='1'] { background: var(--s1); }
+    .cmp-sw[data-s='2'] { background: var(--s2); }
+    .cmp-sw[data-s='3'] { background: var(--s3); }
+    .picker select { min-width: min(80vw, 17rem); }
+    .cmp-top { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 1rem; }
+    .cmp-chart { margin: 0; }
+    #radar { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
+    #legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: center; }
+    .cmp-next { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+    .cmp-next li { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem .9rem; background: var(--surface-2); }
+    .cmp-next strong { display: block; font-family: var(--serif); font-size: 1.1rem; }
+    .cmp-scroll { overflow-x: auto; }
+    #table th[scope='col'] { min-width: 12rem; }
+    #table th[scope='row'] { white-space: nowrap; font-weight: 600; }
+    .cmp-meter { display: flex; align-items: center; gap: .5rem; }
+    .cmp-meter span { flex: 0 0 6rem; height: .55rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .cmp-meter i { display: block; height: 100%; border-radius: 999px; }
+  </style>
+
+  <script>
+    import { bottles, topBeers, tierNames } from '../data/tasting';
+    import { beerStyles, retailers } from '../data/knowledge';
+    import { getState, bindXP, base } from '../lib/state';
+    import type { TasteKind } from '../lib/state';
+    import { items, axesFor, tasteControls, journalLink } from '../lib/taste';
+    import type { TasteItem } from '../lib/taste';
+    import { parseIds, differences, shared, identicalProfiles, nextPicks, axisWords, MAX_COMPARE } from '../lib/compare';
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    const dashes = ['', '7 4', '2 4'];
+    const axisLabel: Record<string, string> = { smoke: 'Smoke', fruit: 'Fruit', sweet: 'Sweet', spice: 'Spice', maritime: 'Coastal', body: 'Body', bitter: 'Bitter', malt: 'Malt', hopAroma: 'Hop aroma', sour: 'Sour', roast: 'Roast' };
+    const styleById = new Map(beerStyles.map((s) => [s.id, s]));
+    const bottleById = new Map(bottles.map((b) => [b.id, b]));
+    const beerById = new Map(topBeers.map((b) => [b.id, b]));
+    const rel = 'noopener noreferrer nofollow';
+
+    const params = new URLSearchParams(location.search);
+    let kind: TasteKind = params.get('k') === 'beer' ? 'beer' : 'whisky';
+    let ids = parseIds(params.get('ids'), new Set(items[kind].map((i) => i.id)));
+
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const svg = (tag: string, attrs: Record<string, string | number>) => {
+      const e = document.createElementNS(SVG, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      return e;
+    };
+    const selects = () => [...document.querySelectorAll<HTMLSelectElement>('#pickers select')];
+
+    /** Rebuild the pickers from `ids` (first load, kind switch, Clear, swap). Not on change: see onPick. */
+    function fillSelects() {
+      const sorted = [...items[kind]].sort((a, z) => a.name.localeCompare(z.name));
+      selects().forEach((s, slot) => {
+        s.replaceChildren(new Option(slot < 2 ? 'Choose…' : 'None', ''));
+        for (const i of sorted) s.append(new Option(i.name, i.id));
+        s.value = ids[slot] ?? '';
+      });
+      disableTaken();
+    }
+
+    /** A drink chosen in one picker is disabled in the others, so arrow keys skip it (no resetting). */
+    function disableTaken() {
+      const sel = selects();
+      sel.forEach((s) => {
+        const taken = new Set(sel.filter((o) => o !== s).map((o) => o.value).filter(Boolean));
+        for (const opt of s.options) opt.disabled = taken.has(opt.value);
+      });
+    }
+
+    function onPick() {
+      const seen = new Set<string>();
+      ids = selects().map((s) => s.value).filter((v) => v && !seen.has(v) && (seen.add(v), true));
+      disableTaken();
+      render();
+    }
+
+    function syncUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('k', kind);
+      if (ids.length) u.searchParams.set('ids', ids.join(','));
+      else u.searchParams.delete('ids');
+      history.replaceState(null, '', u);
+      // Share picks with the Tasting page's compare tray.
+      try {
+        const stored = JSON.parse(sessionStorage.getItem('dd:compare') ?? '{}');
+        sessionStorage.setItem('dd:compare', JSON.stringify({ ...(stored && typeof stored === 'object' ? stored : {}), [kind]: ids }));
+      } catch { /* storage unavailable */ }
+    }
+
+    function drawRadar(picked: TasteItem[], axes: readonly string[]) {
+      const r = 100;
+      const g = $('radar') as unknown as SVGSVGElement;
+      g.querySelectorAll(':scope > :not(title)').forEach((n) => n.remove());
+      const pt = (i: number, v: number) => {
+        const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+        return [Math.cos(a) * (r * v) / 5, Math.sin(a) * (r * v) / 5] as const;
+      };
+      for (let ring = 1; ring <= 5; ring++) {
+        g.append(svg('polygon', { points: axes.map((_, i) => pt(i, ring).join(',')).join(' '), fill: 'none', stroke: 'var(--line)', 'stroke-width': ring === 5 ? 1.5 : 1 }));
+      }
+      axes.forEach((k, i) => {
+        const [x, y] = pt(i, 5);
+        g.append(svg('line', { x1: 0, y1: 0, x2: x, y2: y, stroke: 'var(--line)' }));
+        const [lx, ly] = pt(i, 6.1);
+        const t = svg('text', { x: lx, y: ly + 4, 'text-anchor': Math.abs(lx) < 5 ? 'middle' : lx > 0 ? 'start' : 'end', 'font-size': 12, fill: 'var(--ink-soft)' });
+        t.textContent = axisLabel[k] ?? k;
+        g.append(t);
+      });
+      picked.forEach((p, s) => {
+        const pts = axes.map((k, i) => pt(i, p.profile[k] ?? 0));
+        const colour = `var(--s${s + 1})`;
+        g.append(svg('polygon', { points: pts.map((q) => q.join(',')).join(' '), fill: colour, 'fill-opacity': 0.12, stroke: colour, 'stroke-width': 2.5, 'stroke-dasharray': dashes[s] ?? '', 'stroke-linejoin': 'round' }));
+        for (const [x, y] of pts) g.append(svg('circle', { cx: x, cy: y, r: 3, fill: colour }));
+      });
+      const title = g.querySelector('title')!;
+      title.textContent = `Flavour chart: ${picked.map((p) => `${p.name} (${axes.map((k) => `${axisLabel[k]} ${p.profile[k] ?? 0}`).join(', ')})`).join('; ')}`;
+      const legend = $('legend');
+      legend.replaceChildren(...picked.map((p, s) => {
+        const span = el('span');
+        const sw = el('span', undefined, 'cmp-sw'); sw.dataset.s = String(s + 1); sw.setAttribute('aria-hidden', 'true');
+        span.append(sw, `${p.name}${dashes[s] ? (s === 1 ? ' (dashed)' : ' (dotted)') : ''}`);
+        return span;
+      }));
+    }
+
+    function details(p: TasteItem): [string, string | Node][] {
+      if (kind === 'whisky') {
+        const b = bottleById.get(p.id)!;
+        return [['Region', b.region], ['Cask', b.cask], ['Level', tierNames[b.tier]], ['What to notice', b.notice]];
+      }
+      const b = beerById.get(p.id)!;
+      const st = styleById.get(b.styleId);
+      return [
+        ['Brewery', `${b.brewery}${b.town ? `, ${b.town}` : ''}`],
+        ['Style', b.style],
+        ['ABV', b.abv !== null ? `${b.abv}%` : 'not listed'],
+        ['UK Top 50', `#${b.rank}`],
+        ['Level', tierNames[b.tier]],
+        ['Style notes', st ? st.description : ''],
+      ];
+    }
+
+    function shopLinks(p: TasteItem): Node {
+      const frag = el('span');
+      const shops = retailers.filter((r) => r.drinks.includes(kind));
+      const j = el('a', 'Log in journal'); j.href = journalLink(kind, p.name);
+      frag.append(j);
+      for (const s of shops) {
+        const a = el('a', s.name); a.href = s.search + encodeURIComponent(p.name); a.target = '_blank'; a.rel = rel;
+        a.append(el('span', ' (opens in a new tab)', 'sr'));
+        frag.append(' · ', a);
+      }
+      return frag;
+    }
+
+    function drawTable(picked: TasteItem[], axes: readonly string[]) {
+      const t = $('table');
+      t.replaceChildren();
+      const cap = el('caption', `Comparing ${picked.map((p) => p.name).join(', ')}`, 'sr');
+      const head = el('thead'); const hr = el('tr');
+      hr.append(el('td'));
+      picked.forEach((p, s) => {
+        const th = el('th'); th.scope = 'col';
+        const sw = el('span', undefined, 'cmp-sw'); sw.dataset.s = String(s + 1); sw.setAttribute('aria-hidden', 'true');
+        th.append(sw, p.name);
+        hr.append(th);
+      });
+      head.append(hr);
+      const body = el('tbody');
+      const row = (label: string, cells: (string | Node)[]) => {
+        const tr = el('tr'); const th = el('th', label); th.scope = 'row'; tr.append(th);
+        for (const c of cells) { const td = el('td'); td.append(c); tr.append(td); }
+        body.append(tr);
+      };
+      for (const k of axes) {
+        row(axisLabel[k] ?? k, picked.map((p, s) => {
+          const v = p.profile[k] ?? 0;
+          const m = el('div', undefined, 'cmp-meter');
+          const bar = el('span'); const fill = el('i'); fill.style.width = `${(v / 5) * 100}%`; fill.style.background = `var(--s${s + 1})`;
+          bar.append(fill); bar.setAttribute('aria-hidden', 'true');
+          m.append(bar, `${v}/5`);
+          return m;
+        }));
+      }
+      const info = picked.map(details);
+      info[0]!.forEach(([label], r) => row(label, info.map((d) => d[r]![1])));
+      row('Buy or log', picked.map(shopLinks));
+      row('Your passport', picked.map((p) => tasteControls(kind, p.id, p.name)));
+      t.append(cap, head, body);
+    }
+
+    function drawSummary(picked: TasteItem[], axes: readonly string[]) {
+      const ul = $('diffs');
+      const twins = identicalProfiles(picked, axes);
+      const diffs = differences(picked, axes);
+      ul.replaceChildren(...(diffs.length ? diffs : [twins ? 'Same flavour profile on paper.' : 'Close on every flavour: no gap of 2 or more. Try them side by side to find the small differences.']).map((d) => el('li', d)));
+      const common = shared(picked, axes);
+      $('shared').textContent = common.length ? `In common: plenty of ${common.join(', ')}.` : '';
+      const tw = $('twins');
+      tw.hidden = !twins;
+      if (twins) tw.textContent = kind === 'beer' ? 'These beers share a style, so their flavour scores match. Compare ABV and brewery below, or pick a beer of another style.' : 'These score the same on every flavour.';
+    }
+
+    function drawNext(picked: TasteItem[], axes: readonly string[]) {
+      const ul = $('next');
+      ul.replaceChildren();
+      const tasted = new Set(getState().tasted[kind]);
+      const picks = nextPicks(picked, items[kind], axes, tasted);
+      if (!picks.length) { ul.append(el('li', 'You have tasted everything else on the list. Impressive.')); return; }
+      for (const n of picks) {
+        const li = el('li');
+        li.append(el('span', n.reason, 'small muted'), el('strong', n.item.name), el('span', n.item.sub, 'small'));
+        const gap = n.from ? whyPicked(n.item, n.from, picked.filter((p) => p !== n.from), axes) : '';
+        if (gap) li.append(el('p', gap, 'small'));
+        const links = el('p', undefined, 'small');
+        const swap = el('a', 'Compare with this'); swap.href = '#';
+        swap.addEventListener('click', (e) => {
+          e.preventDefault();
+          ids = [...(n.from ? [n.from.id] : ids.slice(0, MAX_COMPARE - 1)), n.item.id].slice(0, MAX_COMPARE);
+          fillSelects(); render(); $('result').scrollIntoView({ behavior: 'smooth' });
+        });
+        const card = el('a', 'See card'); card.href = `${base('taste/')}#${kind === 'whisky' ? 'w' : 'b'}-${n.item.id}`;
+        links.append(swap, ' · ', card);
+        li.append(links);
+        ul.append(li);
+      }
+    }
+
+    /** One line on what the pick keeps from the favourite: its strongest shared axis. */
+    function whyPicked(item: TasteItem, fav: TasteItem, others: TasteItem[], axes: readonly string[]): string {
+      if (!others.length) return '';
+      const best = axes
+        .map((k) => ({ k, edge: Math.min(item.profile[k] ?? 0, fav.profile[k] ?? 0) - Math.max(...others.map((o) => o.profile[k] ?? 0)) }))
+        .sort((a, z) => z.edge - a.edge)[0];
+      return best && best.edge >= 1 ? `Keeps the ${axisWords[best.k]?.noun ?? best.k} you get in ${fav.name}.` : '';
+    }
+
+    function render() {
+      document.querySelectorAll<HTMLButtonElement>('#kind [data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+      syncUrl();
+      const picked = ids.map((id) => items[kind].find((i) => i.id === id)!).filter(Boolean);
+      const axes = axesFor(kind);
+      const ready = picked.length >= 2;
+      $('empty').hidden = ready;
+      $('result').hidden = !ready;
+      if (!ready) return;
+      drawRadar(picked, axes);
+      drawSummary(picked, axes);
+      drawNext(picked, axes);
+      drawTable(picked, axes);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('#kind [data-kind]').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.kind === kind) return;
+      kind = b.dataset.kind as TasteKind; ids = []; fillSelects(); render();
+    }));
+    $('pickers').addEventListener('change', onPick);
+    $('clear').addEventListener('click', () => { ids = []; fillSelects(); render(); });
+    // Marking a drink tasted changes the "next" picks.
+    window.addEventListener('dd:taste', () => { const picked = ids.map((id) => items[kind].find((i) => i.id === id)!).filter(Boolean); if (picked.length >= 2) drawNext(picked, axesFor(kind)); });
+    fillSelects();
+    render();
+    bindXP();
+  </script>
+</Layout>

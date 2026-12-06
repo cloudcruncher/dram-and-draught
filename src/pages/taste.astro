@@ -12,7 +12,7 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
 ---
 <Layout title="Tasting passport" current="taste" description="Stamp the drinks you taste, not just the places you visit: a starter whisky shelf and the UK Top 50 beers of 2026, with picks based on what you liked.">
   <h1>Tasting passport</h1>
-  <p class="lead muted">Visits go on the maps; <strong>drinks you taste go here</strong>. Mark a drink tasted (+10 XP), give it 👍 or 👎, and the “For you” picks learn what you like. New to it all? <a href={`${base}/start/`}>Start here</a> for guided paths.</p>
+  <p class="lead muted">Visits go on the maps; <strong>drinks you taste go here</strong>. Mark a drink tasted (+10 XP), give it 👍 or 👎, and the “For you” picks learn what you like. New to it all? <a href={`${base}/start/`}>Start here</a> for guided paths. Choosing your next bottle? Tap “Compare” on two or three cards, or open <a href={`${base}/compare/`}>Compare drinks</a>.</p>
 
   <section class="card" aria-labelledby="for-h">
     <h2 id="for-h" style="margin-top:0">For you</h2>
@@ -55,6 +55,7 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
             {whiskyShops.map((s, i) => (<>{i > 0 && ' · '}<a href={s.search + encodeURIComponent(b.name)} target="_blank" rel={rel}>{s.name}<span class="sr"> (opens in a new tab)</span></a></>))}
           </p>
           <span data-ctl data-label={b.name}></span>
+          <button class="chip cmp-toggle" type="button" data-compare aria-pressed="false" aria-label={`Compare: ${b.name}`}>Compare</button>
         </li>
       ))}
     </ul>
@@ -73,15 +74,30 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
             {beerShops.map((s, i) => (<>{i > 0 && ' · '}<a href={s.search + encodeURIComponent(`${b.brewery} ${b.name}`)} target="_blank" rel={rel}>{s.name}<span class="sr"> (opens in a new tab)</span></a></>))}
           </p>
           <span data-ctl data-label={`${b.brewery} ${b.name}`}></span>
+          <button class="chip cmp-toggle" type="button" data-compare aria-pressed="false" aria-label={`Compare: ${b.brewery} ${b.name}`}>Compare</button>
         </li>
       ))}
     </ol>
   </section>
 
+  <p class="sr" id="cmp-live" role="status" aria-live="polite"></p>
+  <div class="cmp-tray" id="cmp-tray" hidden role="region" aria-label="Compare tray">
+    <span id="cmp-names"></span>
+    <a class="btn sm" id="cmp-go" href="#">Compare</a>
+    <button class="btn sm ghost" type="button" id="cmp-clear">Clear</button>
+  </div>
+  <style>
+    .cmp-toggle { margin-left: .3rem; }
+    .cmp-tray { position: sticky; bottom: .75rem; z-index: 400; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; padding: .7rem 1rem; background: var(--surface); border: 2px solid var(--btn); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .cmp-tray[hidden] { display: none; }
+    #cmp-names { flex: 1 1 14rem; }
+  </style>
+
   <script>
-    import { getState, addXP, bindXP, wasAwarded } from '../lib/state';
+    import { getState, addXP, bindXP, wasAwarded, base } from '../lib/state';
     import type { TasteKind } from '../lib/state';
-    import { tasteControls, recsFromVerdicts, recsFromProfile, journalLink, findItem } from '../lib/taste';
+    import { tasteControls, recsFromVerdicts, recsFromProfile, journalLink, findItem, items } from '../lib/taste';
+    import { parseIds, MAX_COMPARE } from '../lib/compare';
     import { bottles, topBeers } from '../data/tasting';
     import type { Profile } from '../lib/recommend';
 
@@ -94,8 +110,63 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
     }
 
     let tab: TasteKind = location.hash.startsWith('#b-') ? 'beer' : 'whisky';
+
+    // Compare tray: up to MAX_COMPARE drinks of the current tab, kept for the session.
+    const CMP_KEY = 'dd:compare';
+    const cmp: Record<TasteKind, string[]> = (() => {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(CMP_KEY) ?? '{}');
+        return { whisky: parseIds((raw.whisky ?? []).join(','), new Set(items.whisky.map((i) => i.id))), beer: parseIds((raw.beer ?? []).join(','), new Set(items.beer.map((i) => i.id))) };
+      } catch { return { whisky: [], beer: [] }; }
+    })();
+    function paintCompare() {
+      try { sessionStorage.setItem(CMP_KEY, JSON.stringify(cmp)); } catch { /* private mode */ }
+      paintTray();
+    }
+    /** Announce only real changes, from a live region that is never hidden. */
+    function announce(text: string) {
+      const live = document.getElementById('cmp-live')!;
+      if (live.textContent !== text) live.textContent = text;
+    }
+    let dropped = '';
+    function paintTray() {
+      for (const c of cards) {
+        const on = cmp[c.dataset.kind as TasteKind].includes(c.dataset.id!);
+        const b = c.querySelector<HTMLButtonElement>('[data-compare]')!;
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? 'Comparing ✓' : 'Compare';
+      }
+      const sel = cmp[tab];
+      document.getElementById('cmp-tray')!.hidden = sel.length === 0;
+      const names = sel.map((id) => findItem(tab, id)?.name ?? id);
+      const msg = sel.length < 2
+        ? `${names[0]}: pick one or two more to compare.`
+        : `Comparing ${names.join(', ')}${sel.length < MAX_COMPARE ? ' (add one more if you like)' : ''}`;
+      document.getElementById('cmp-names')!.textContent = `${dropped ? `Swapped out ${dropped}. ` : ''}${msg}`;
+      const go = document.getElementById('cmp-go') as HTMLAnchorElement;
+      go.href = `${base('compare/')}?k=${tab}&ids=${sel.map(encodeURIComponent).join(',')}`;
+      go.hidden = sel.length < 2;
+    }
+    for (const c of cards) {
+      c.querySelector<HTMLButtonElement>('[data-compare]')!.addEventListener('click', () => {
+        const k = c.dataset.kind as TasteKind;
+        const id = c.dataset.id!;
+        const list = cmp[k];
+        dropped = '';
+        const name = findItem(k, id)?.name ?? id;
+        if (list.includes(id)) { list.splice(list.indexOf(id), 1); announce(`Removed ${name} from compare.`); }
+        else {
+          if (list.length >= MAX_COMPARE) dropped = findItem(k, list.shift()!)?.name ?? '';
+          list.push(id);
+          announce(`${dropped ? `Swapped out ${dropped}. ` : ''}Added ${name} to compare (${list.length} of ${MAX_COMPARE}).`);
+        }
+        paintCompare();
+      });
+    }
+    document.getElementById('cmp-clear')!.addEventListener('click', () => { cmp[tab] = []; dropped = ''; announce('Compare cleared.'); paintCompare(); });
     const f = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
     function paintList() {
+      paintCompare();
       document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
       document.getElementById('panel-whisky')!.hidden = tab !== 'whisky';
       document.getElementById('panel-beer')!.hidden = tab !== 'beer';

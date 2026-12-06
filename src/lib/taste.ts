@@ -141,7 +141,15 @@ export function tasteControls(
     down.setAttribute("aria-pressed", String(v === "down"));
   };
   paint();
-  window.addEventListener("dd:taste", paint);
+  // Pages that re-render (Compare) drop old controls: unhook once detached.
+  const onTaste = () => {
+    if (!box.isConnected) {
+      window.removeEventListener("dd:taste", onTaste);
+      return;
+    }
+    paint();
+  };
+  window.addEventListener("dd:taste", onTaste);
   box.append(tb, up, down);
   return box;
 }
