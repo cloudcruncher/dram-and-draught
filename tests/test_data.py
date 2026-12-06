@@ -98,3 +98,18 @@ def test_visitor_centres_floor():
 def test_game_data_has_distinct_founded_years():
     years = {r["founded"] for r in load("distilleries.json") if r["status"] == "active" and r["founded"]}
     assert len(years) >= 2
+
+
+def test_hand_checked_statuses_applied():
+    from build_data import KNOWN_ACTIVE, KNOWN_CLOSED
+
+    by_stem = {r["name"].lower(): r for r in load("distilleries.json")}
+    for stem in KNOWN_ACTIVE:
+        if stem in by_stem:
+            assert by_stem[stem]["status"] == "active", stem
+    for stem, year in KNOWN_CLOSED.items():
+        if stem in by_stem:
+            assert by_stem[stem]["status"] == "closed", stem
+            assert by_stem[stem]["closed"] == year, stem
+    for stem in ("fettercairn", "highland park", "tobermory", "glencadam", "royal lochnagar"):
+        assert stem in by_stem, stem

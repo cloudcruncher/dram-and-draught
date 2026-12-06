@@ -74,10 +74,22 @@ REGION_OVERRIDES = {
     "ardnamurchan": "Highland",
 }
 
-# Operating distilleries whose Wikidata item has no website, owner or modern founding date, so the
-# "lost" heuristic below would miss them. Checked by hand against producers' own sites, Dec 2026.
+# Operating distilleries the heuristic below would miss (no producer website, owner or modern founding
+# date), or revived ones whose Wikidata item still records the old closure. Overrides both. Checked by
+# hand against producers' own sites, Dec 2026.
 KNOWN_ACTIVE = {
+    "allt-a-bhainne", "auchroisk", "braeval", "dailuaine", "glen keith", "glen spey",
+    "glendullan", "miltonduff", "strathmill",
+    "annandale",  # revived 2014
     "balmenach", "glengyle",
+    "falkirk",  # opened 2020
+    "fettercairn",
+    "glencadam",
+    "highland park",
+    "invergordon",
+    "leven",  # Diageo, 2013
+    "royal lochnagar",
+    "tobermory",
     "cameronbridge",
     "girvan",
     "glenburgie",
@@ -90,6 +102,33 @@ KNOWN_ACTIVE = {
     "teaninich",
     "tormore",
     "tullibardine",
+}
+
+# Closures Wikidata does not record (no P576), year from the distillery's own history. Wins over the
+# heuristic, so a demolished distillery whose item still lists an owner is not shown as active.
+KNOWN_CLOSED = {
+    "banff": 1983,
+    "caledonian": 1988,
+    "cambus": 1993,
+    "caperdonich": 2002,
+    "coleburn": 1985,
+    "convalmore": 1985,
+    "dallas dhu": 1983,
+    "glen mhor": 1983,
+    "glenflagler": 1985,
+    "glenlochy": 1983,
+    "glenugie": 1983,
+    "glenury": 1983,
+    "hillside": 1985,
+    "inverleven": 1991,
+    "kinclaith": 1975,
+    "littlemill": 1994,
+    "lochside": 1992,
+    "millburn": 1985,
+    "north port": 1983,
+    "pittyvaich": 1993,
+    "port dundas": 2010,
+    "st magdalene": 1983,
 }
 
 
@@ -126,6 +165,15 @@ OFFLINE = os.environ.get("DD_OFFLINE") == "1"
 def pause(seconds: float) -> None:
     if not OFFLINE:
         time.sleep(seconds)
+
+
+# Enthusiast and history sites: a link to one says nothing about whether a distillery still runs.
+FAN_SITE_DOMAINS = ("whisky-distilleries.info", "whiskymania.ch", "whiskyfun.com", "whiskyguiden.se")
+
+
+def is_fan_site(url: str | None) -> bool:
+    host = (urllib.parse.urlparse(url).hostname or "").lower() if url else ""
+    return any(host == d or host.endswith("." + d) for d in FAN_SITE_DOMAINS)
 
 
 def safe_url(value: str | None) -> str | None:
@@ -322,12 +370,21 @@ def build_distilleries() -> list[dict]:
         t = visit_tags.get(d["id"], {})
         stem = d["name"].lower()
         d["region"] = region_of(d["name"], d["lat"], d["lon"])
+        # OSM often has the producer's website when Wikidata lacks it: merge first so the status sees it.
+        d["website"] = d["website"] or safe_url(t.get("website"))
         # Wikidata rarely records closure for 19th-century distilleries: treat one with no website, owner or
-        # founding after 1990 as lost unless it is on the hand-checked list.
-        modern = bool(d["website"] or d["owners"] or (d["founded"] or 0) >= 1990)
-        if d["closed"]:
+        # founding after 1990 as lost unless it is on a hand-checked list.
+        producer_site = d["website"] and not is_fan_site(d["website"])
+        modern = bool(producer_site or d["owners"] or (d["founded"] or 0) >= 1990)
+        if stem in KNOWN_CLOSED:
+            d["closed"] = d["closed"] or KNOWN_CLOSED[stem]
             d["status"] = "closed"
-        elif modern or stem in KNOWN_ACTIVE:
+        elif stem in KNOWN_ACTIVE:
+            d["closed"] = None
+            d["status"] = "active"
+        elif d["closed"]:
+            d["status"] = "closed"
+        elif modern:
             d["status"] = "active"
         else:
             d["status"] = "lost"
@@ -336,7 +393,6 @@ def build_distilleries() -> list[dict]:
             or t.get("visitor_centre") == "yes"
             or t.get("tour") == "yes"
         )
-        d["website"] = d["website"] or safe_url(t.get("website"))
         d["trails"] = (
             ["Malt Whisky Trail"]
             if any(stem.startswith(k) or stem == k for k in MALT_WHISKY_TRAIL)
