@@ -79,7 +79,7 @@ REGION_OVERRIDES = {
 # hand against producers' own sites, Dec 2026.
 KNOWN_ACTIVE = {
     "allt-a-bhainne", "auchroisk", "braeval", "dailuaine", "glen keith", "glen spey",
-    "glendullan", "miltonduff", "strathmill",
+    "glendullan", "miltonduff", "strathmill", "cardhu", "glen elgin",
     "annandale",  # revived 2014
     "balmenach", "glengyle",
     "falkirk",  # opened 2020
@@ -167,8 +167,86 @@ def pause(seconds: float) -> None:
         time.sleep(seconds)
 
 
-# Enthusiast and history sites: a link to one says nothing about whether a distillery still runs.
-FAN_SITE_DOMAINS = ("whisky-distilleries.info", "whiskymania.ch", "whiskyfun.com", "whiskyguiden.se")
+# Producer websites checked live with pipeline/check_urls.py, Dec 2026. Replaces the Wikidata/OSM link when
+# that is dead, a fan page, a moved domain, or missing; None drops a dead link with no official replacement.
+# edradour.co.uk lapsed and now redirects to an unrelated hotel site.
+MALTS = "https://www.malts.com/en-gb/distilleries/"
+WEBSITE_OVERRIDES: dict[str, str | None] = {
+    "aberfeldy": "https://www.aberfeldy.com/",
+    "abhainn dearg": "https://abhainndeargdistillery.co.uk/",
+    "ardnamurchan": "https://ardnamurchandistillery.com/",
+    "auchentoshan": "https://www.auchentoshan.com/",
+    "benriach": "https://www.benriachdistillery.com/",
+    "benromach": "https://www.benromach.com/",
+    "blair athol": MALTS + "blair-athol",
+    "bowmore": "https://www.bowmore.com/",
+    "brora": MALTS + "brora",
+    "caol ila": MALTS + "caol-ila",
+    "cardhu": MALTS + "cardhu",
+    "cragganmore": MALTS + "cragganmore",
+    "craigellachie": "https://www.craigellachie.com/",
+    "dalwhinnie": MALTS + "dalwhinnie",
+    "dornoch": "https://www.thompsonbrosdistillers.com/",
+    "dunphail": "https://www.dunphaildistillery.com/",
+    "edradour": "https://www.edradour.com/",
+    "falkirk": "https://www.falkirkdistillery.com/",
+    "glen garioch": "https://www.glengarioch.com/",
+    "glen elgin": None,  # only a retailer page
+    "glen grant": "https://www.theglengrant.com/",
+    "glen scotia": "https://www.glenscotia.com/",
+    "glenlochy": None,  # demolished 1991: no producer site
+    "glencadam": "https://www.glencadamwhisky.com/",
+    "glendronach": "https://www.glendronachdistillery.com/",
+    "glenfarclas": "https://glenfarclas.com/",
+    "glenfiddich": "https://www.glenfiddich.com/",
+    "glenkinchie": MALTS + "glenkinchie",
+    "isle of tiree": "https://www.isleoftireedistillery.com/",
+    "jackton": None,
+    "kininvie": None,
+    "knockdhu": "https://www.ancnoc.com/",
+    "lagavulin": MALTS + "lagavulin",
+    "lindores abbey": "https://www.lindoresabbeydistillery.com/",
+    "loch lomond": "https://www.lochlomondwhiskies.com/",
+    "mortlach": "https://www.malts.com/en/mortlach",
+    "oban": MALTS + "oban",
+    "port ellen": MALTS + "port-ellen",
+    "rosebank": "https://www.rosebank.com/",
+    "royal brackla": "https://www.royalbrackla.com/",
+    "royal lochnagar": MALTS + "royal-lochnagar",
+    "springbank": "https://www.springbank.scot/",
+    "strathisla": None,
+    "tamnavulin": "https://www.tamnavulinwhisky.com/",
+    "the speyside": "https://www.speywhisky.co.uk/",
+    "tormore": "https://tormore.com/",
+    "tullibardine": "https://www.tullibardine.com/",
+}
+
+# Brewery links (from OSM) found dead by check_urls.py, Dec 2026. Dropped by URL, so a corrected OSM tag wins.
+DEAD_BREWERY_LINKS = {
+    "https://www.boxcarbrewery.co.uk/",
+    "https://www.brickbrewery.co.uk/",
+    "https://www.hackneybrewery.com/",
+    "https://www.huskbrewing.com/",
+    "https://www.kompassion.co.uk/",
+    "https://mercatometropolitano.com/elephant-castle",
+    "https://mondobeerpizza.co.uk/",
+    "https://mondobeer.com/location/tap-house/",
+    "https://thedialldn.com/",
+    "https://www.crafted-social.co.uk/earl-of-camden",
+    "https://www.the-white-hart.co.uk/",
+}
+
+# Enthusiast, history and retailer sites: a link to one says nothing about whether a distillery still runs.
+FAN_SITE_DOMAINS = (
+    "whisky-distilleries.info",
+    "whiskymania.ch",
+    "whiskyfun.com",
+    "whiskyguiden.se",
+    "undiscoveredscotland.co.uk",
+    "royalmilewhiskies.com",
+    "scotchwhisky.net",
+    "scotlandwhisky.com",
+)
 
 
 def is_fan_site(url: str | None) -> bool:
@@ -388,6 +466,11 @@ def build_distilleries() -> list[dict]:
             d["status"] = "active"
         else:
             d["status"] = "lost"
+        # After the status: a curated link must not change whether a distillery counts as operating.
+        if stem in WEBSITE_OVERRIDES:
+            d["website"] = WEBSITE_OVERRIDES[stem]
+        elif is_fan_site(d["website"]):
+            d["website"] = None
         d["visitorCentre"] = bool(
             t.get("tourism") in {"attraction", "museum", "information"}
             or t.get("visitor_centre") == "yes"
@@ -409,6 +492,11 @@ def build_distilleries() -> list[dict]:
     out = list(merged.values())
     out.sort(key=lambda d: d["name"])
     return out
+
+
+def brewery_site(tags: dict) -> str | None:
+    url = safe_url(tags.get("website") or tags.get("contact:website"))
+    return None if url in DEAD_BREWERY_LINKS else url
 
 
 def build_breweries() -> list[dict]:
@@ -446,7 +534,7 @@ def build_breweries() -> list[dict]:
                 "kind": kind,
                 "district": district,
                 "street": clean_text(t.get("addr:street")),
-                "website": safe_url(t.get("website") or t.get("contact:website")),
+                "website": brewery_site(t),
                 "openingHours": clean_text(t.get("opening_hours")),
                 "beerMile": on_mile,
                 "realAle": t.get("real_ale") == "yes",

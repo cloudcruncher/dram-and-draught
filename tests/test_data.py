@@ -113,3 +113,13 @@ def test_hand_checked_statuses_applied():
             assert by_stem[stem]["closed"] == year, stem
     for stem in ("fettercairn", "highland park", "tobermory", "glencadam", "royal lochnagar"):
         assert stem in by_stem, stem
+
+
+def test_no_fan_or_dead_links():
+    from build_data import DEAD_BREWERY_LINKS, is_fan_site
+
+    for r in load("distilleries.json"):
+        assert not is_fan_site(r["website"]), r["name"]
+        assert "edradour.co.uk" not in (r["website"] or ""), r["name"]
+    for r in load("breweries.json"):
+        assert r["website"] not in DEAD_BREWERY_LINKS, r["name"]
