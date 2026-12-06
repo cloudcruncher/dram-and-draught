@@ -11,6 +11,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.3locksbeer.com/brewery-tour",
+  "brewDay": null,
   "slug": "3-locks-brewing-company"
  },
  {
@@ -25,21 +27,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "40ft-brewery"
- },
- {
-  "id": "osm-n7398105831",
-  "name": "Against The Grain",
-  "lat": 51.49764,
-  "lon": -0.07238,
-  "kind": "taproom",
-  "district": "SE16",
-  "street": "Enid Street",
-  "website": null,
-  "openingHours": "We-Th 18:00-22:00; Fr 17:00-22:00; Sa 12:00-22:00; Su 12:00-19:00",
-  "beerMile": true,
-  "realAle": false,
-  "slug": "against-the-grain"
  },
  {
   "id": "osm-n2801520394",
@@ -53,21 +43,9 @@
   "openingHours": "Fr 14:00-22:00; Sa 11:00-22:00; Su 13:00-19:00; We 17:00-21:00; Th 15:00-22:00",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "anspach-hobday"
- },
- {
-  "id": "osm-w591051705",
-  "name": "Antic Brewery",
-  "lat": 51.47292,
-  "lon": -0.09425,
-  "kind": "brewery",
-  "district": "SE5",
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "antic-brewery"
  },
  {
   "id": "osm-n12605423089",
@@ -81,21 +59,9 @@
   "openingHours": "Mo-Fr 16:00-22:00; Sa 14:00-22:00; Su 14:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "br3wery-craft-brewing-co"
- },
- {
-  "id": "osm-n8821717717",
-  "name": "Babel Beerhouse",
-  "lat": 51.53771,
-  "lon": -0.12586,
-  "kind": "taproom",
-  "district": "N1C",
-  "street": "Lewis Cubitt Walk",
-  "website": "https://www.babelbeerhouse.com/",
-  "openingHours": "Mo 12:00-22:00; Tu-Fr 12:00-23:00; Sa 12:00-24:00; Su 12:00-22:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "babel-beerhouse"
  },
  {
   "id": "osm-n6345003065",
@@ -105,10 +71,12 @@
   "kind": "taproom",
   "district": "SW11",
   "street": "Arches Lane",
-  "website": "https://batterseabrew.co.uk",
+  "website": "https://batterseabrew.co.uk/",
   "openingHours": "Mo-Th 12:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-23:00",
   "beerMile": false,
   "realAle": false,
+  "tours": "https://batterseabrew.co.uk/tours-tastings/",
+  "brewDay": null,
   "slug": "battersea-brewery"
  },
  {
@@ -123,6 +91,8 @@
   "openingHours": "Sa 12:00-21:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "battersea-brewery"
  },
  {
@@ -133,24 +103,12 @@
   "kind": "brewery",
   "district": null,
   "street": null,
-  "website": "https://www.beavertownbrewery.co.uk/",
+  "website": "https://www.beavertownbrewery.co.uk/tap-room/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
-  "slug": "beavertown-brewery"
- },
- {
-  "id": "osm-w741955712",
-  "name": "Beavertown Brewery",
-  "lat": 51.64536,
-  "lon": -0.03011,
-  "kind": "brewery",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "beavertown-brewery"
  },
  {
@@ -161,10 +119,12 @@
   "kind": "brewery",
   "district": null,
   "street": null,
-  "website": null,
+  "website": "https://bellevillebrewing.co.uk/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "belleville-brewing-co"
  },
  {
@@ -179,6 +139,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": true,
+  "tours": null,
+  "brewDay": null,
   "slug": "bexley-brewery"
  },
  {
@@ -193,6 +155,8 @@
   "openingHours": "Mo-We 08:00-22:00; Th 08:00-22:30; Fr-Sa 08:00-23:00; Su 08:00-20:00",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "bianca-road-brew-co"
  },
  {
@@ -207,6 +171,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "bird-house-brewery"
  },
  {
@@ -221,6 +187,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "blondies-brewery"
  },
  {
@@ -231,39 +199,13 @@
   "kind": "brewery",
   "district": "N17",
   "street": "West Road",
-  "website": "https://www.bohembrewery.com",
+  "website": "https://www.bohembrewery.com/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "bohem-brewery"
- },
- {
-  "id": "osm-n6849378456",
-  "name": "Boxcar Taproom & Brewery",
-  "lat": 51.52595,
-  "lon": -0.05615,
-  "kind": "taproom",
-  "district": "E2",
-  "street": "Birkbeck Street",
-  "website": null,
-  "openingHours": "Th, Fr 17:00-23:30; Sa 12:00-23:30",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "boxcar-taproom-brewery"
- },
- {
-  "id": "osm-n9962758030",
-  "name": "BrewDog",
-  "lat": 51.50218,
-  "lon": -0.11548,
-  "kind": "taproom",
-  "district": null,
-  "street": "The Sidings",
-  "website": "https://drink.brewdog.com/uk/brewdog-waterloo",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "brewdog"
  },
  {
   "id": "osm-w1018511173",
@@ -273,10 +215,12 @@
   "kind": "taproom",
   "district": null,
   "street": null,
-  "website": null,
+  "website": "https://brewhouseandkitchen.com/venue/highbury",
   "openingHours": "Mo-Th 11:00-23:00; Fr,Sa 11:00-00:00; Su 12:00-22:30",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": "https://brewhouseandkitchen.com/experiences/brewery-experience-day",
   "slug": "brewhouse-kitchen-highbury"
  },
  {
@@ -291,6 +235,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "brick-brewery"
  },
  {
@@ -305,21 +251,9 @@
   "openingHours": "Mo 17:00-21:00; Tu-Th 17:00-22:30; Fr 16:00-22:30; Sa 13:00-22:30; Su 13:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "brockley-brewery"
- },
- {
-  "id": "osm-n4285984291",
-  "name": "Camden Beer Hall",
-  "lat": 51.5468,
-  "lon": -0.14684,
-  "kind": "taproom",
-  "district": "NW5",
-  "street": "Wilkin Street Mews",
-  "website": "https://camdentownbrewery.com/pages/visit-us",
-  "openingHours": "Mo-Th,Su 12:00-22:00; Fr-Sa 12:00-23:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "camden-beer-hall"
  },
  {
   "id": "osm-w429848449",
@@ -333,20 +267,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": true,
-  "slug": "camden-town-brewery"
- },
- {
-  "id": "osm-w680100748",
-  "name": "Camden Town Brewery",
-  "lat": 51.64041,
-  "lon": -0.03181,
-  "kind": "brewery",
-  "district": "EN3",
-  "street": "Morson Road",
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
+  "tours": "https://camdentownbrewery.com/pages/brewery-tours",
+  "brewDay": null,
   "slug": "camden-town-brewery"
  },
  {
@@ -361,6 +283,8 @@
   "openingHours": "Th-Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "clarkshaws-brewery"
  },
  {
@@ -375,21 +299,9 @@
   "openingHours": "Mo 17:00-22:00; Tu-Th 15:00-22:00; Fr-Sa 13:00-22:00; Su 13:00-20:00",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "cloudwater"
- },
- {
-  "id": "osm-n9008509218",
-  "name": "Craft Beer Junction",
-  "lat": 51.49731,
-  "lon": -0.07171,
-  "kind": "taproom",
-  "district": "SE16",
-  "street": "Enid Street",
-  "website": null,
-  "openingHours": "We-Th 16:00-23:00; Fr 15:00-23:00; Sa 12:00-23:00; Su 12:00-22:00",
-  "beerMile": true,
-  "realAle": false,
-  "slug": "craft-beer-junction"
  },
  {
   "id": "osm-n2296112253",
@@ -403,6 +315,8 @@
   "openingHours": "Mo-Th,Su 12:00-23:00; Fr-Sa 12:00-01:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "crate-brewery-pizza"
  },
  {
@@ -417,6 +331,8 @@
   "openingHours": "Fr-Sa [1] 13:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "drop-project-brewing"
  },
  {
@@ -431,6 +347,8 @@
   "openingHours": "Mo-We off; Th,Fr 17:00-23:00; Sa 12:00-23:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "east-london-brewery"
  },
  {
@@ -445,21 +363,9 @@
   "openingHours": null,
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "enid-street-tavern"
- },
- {
-  "id": "osm-n7057846976",
-  "name": "Exale Brewing",
-  "lat": 51.59336,
-  "lon": -0.04149,
-  "kind": "brewery",
-  "district": "E17",
-  "street": "Blackhorse Lane",
-  "website": "https://www.exalebrewing.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "exale-brewing"
  },
  {
   "id": "osm-n7056928285",
@@ -469,39 +375,13 @@
   "kind": "taproom",
   "district": "E17",
   "street": "Blackhorse Lane",
-  "website": "https://exalebrew.co.uk/",
+  "website": "https://www.exale.uk/",
   "openingHours": "Th 16:00-23:00; Fr 16:00-02:00; Sa 12:00-02:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "exale-taproom"
- },
- {
-  "id": "osm-n5202423829",
-  "name": "Fabal Beerhall",
-  "lat": 51.49938,
-  "lon": -0.07474,
-  "kind": "taproom",
-  "district": "SE1",
-  "street": "Druid Street",
-  "website": null,
-  "openingHours": "Th-Fr 17:00-22:00; Sa 15:00-23:00",
-  "beerMile": true,
-  "realAle": false,
-  "slug": "fabal-beerhall"
- },
- {
-  "id": "osm-n4253153751",
-  "name": "Fourpure Brewing Co.",
-  "lat": 51.48909,
-  "lon": -0.05381,
-  "kind": "brewery",
-  "district": null,
-  "street": null,
-  "website": "https://www.fourpure.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "fourpure-brewing-co"
  },
  {
   "id": "osm-w24034913",
@@ -515,6 +395,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.fullersbrewery.co.uk/pages/brewery-tours",
+  "brewDay": null,
   "slug": "fuller-s-griffin-brewery"
  },
  {
@@ -529,21 +411,9 @@
   "openingHours": "We-Th 16:00-22:00; Fr 16:00-23:00; Sa 12:00-23:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "gipsy-hill-brewery-and-taproom"
- },
- {
-  "id": "osm-w551191105",
-  "name": "Gipsy Hill Brewing Company",
-  "lat": 51.42836,
-  "lon": -0.08952,
-  "kind": "brewery",
-  "district": "SE27",
-  "street": "Hamilton Road Industrial Estate",
-  "website": "http://www.gipsyhillbrewing.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "gipsy-hill-brewing-company"
  },
  {
   "id": "osm-n12166844022",
@@ -557,6 +427,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "gravity-well-brewing"
  },
  {
@@ -571,6 +443,8 @@
   "openingHours": "We-Th 16:00-22:00; Fr 16:00-24:00; Sa 12:00-24:00; Su 12:00-18:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "gravity-well-taproom"
  },
  {
@@ -585,6 +459,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "great-beyond-brewery"
  },
  {
@@ -599,6 +475,8 @@
   "openingHours": "Mo-Fr 16:00-23:59,00:00-11:30; Sa 12:00-23:30; Su 12:00-22:30",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "grosvenor-arms"
  },
  {
@@ -613,21 +491,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://opengatelondon.guinness.com/en/tours",
+  "brewDay": null,
   "slug": "guinness-open-gate-brewery-london"
- },
- {
-  "id": "osm-w1235590999",
-  "name": "Hackney Brewery",
-  "lat": 51.5959,
-  "lon": -0.04155,
-  "kind": "brewery",
-  "district": "E17",
-  "street": "Lockwood Way",
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "hackney-brewery"
  },
  {
   "id": "osm-n6900790806",
@@ -637,10 +503,12 @@
   "kind": "taproom",
   "district": "E8",
   "street": "Bohemia Place",
-  "website": "https://hackneychurchbrew.co",
+  "website": "https://hackneychurchbrew.co/",
   "openingHours": "Mo-Tu off; We-Th 17:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "hackney-church-brew-co"
  },
  {
@@ -655,6 +523,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "hammerton-brewery"
  },
  {
@@ -669,21 +539,9 @@
   "openingHours": "Fr 12:00-20:00; Sa 11:00-20:00; Su 12:00-18:00",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "hiver-taproom"
- },
- {
-  "id": "osm-w1298834057",
-  "name": "Hop Inn Micropub",
-  "lat": 51.56776,
-  "lon": 0.22024,
-  "kind": "taproom",
-  "district": "RM11",
-  "street": "North Street",
-  "website": "https://hopinnhornchurch.co.uk/",
-  "openingHours": "Tu,We 16:00-22:00; Su 12:00-21:00; Th,Fr 14:00-22:30; Sa 12:00-22:30",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "hop-inn-micropub"
  },
  {
   "id": "osm-w344529560",
@@ -697,6 +555,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "howling-hops-brewery"
  },
  {
@@ -711,6 +571,8 @@
   "openingHours": "Fr 17:00-23:00; Sa 13:00-20:00; Su 14:00-23:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "husk-brewery-taproom"
  },
  {
@@ -725,35 +587,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "inkspot-brewery"
- },
- {
-  "id": "osm-w596687021",
-  "name": "Kanpai",
-  "lat": 51.46963,
-  "lon": -0.06617,
-  "kind": "taproom",
-  "district": "SE15",
-  "street": "Copeland Road",
-  "website": "https://kanpai.london",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "kanpai"
- },
- {
-  "id": "osm-n9579395698",
-  "name": "Kompassion Kombucha",
-  "lat": 51.54382,
-  "lon": -0.02335,
-  "kind": "brewery",
-  "district": "E9",
-  "street": "Wallis Road",
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "kompassion-kombucha"
  },
  {
   "id": "osm-n3925313694",
@@ -767,6 +603,8 @@
   "openingHours": "Tu 17:00-22:00; We-Th 17:00-23:00; Fr 16:00-23:00; Sa 12:00-23:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": "https://www.londonbeerlab.com/beer-making-experiences",
   "slug": "london-beer-lab"
  },
  {
@@ -781,21 +619,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "london-beer-lab"
- },
- {
-  "id": "osm-w1026985201",
-  "name": "Mammoth Beer",
-  "lat": 51.54434,
-  "lon": -0.02119,
-  "kind": "brewery",
-  "district": "E15",
-  "street": "East Bay Lane",
-  "website": "https://www.mammothbeer.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "mammoth-beer"
  },
  {
   "id": "osm-n9980410170",
@@ -809,6 +635,8 @@
   "openingHours": null,
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": "https://www.mashpaddlebrewery.com/brewing-with-mash-paddle-brewery/",
   "slug": "mash-paddle-brewery"
  },
  {
@@ -819,10 +647,12 @@
   "kind": "brewery",
   "district": "SE16",
   "street": "Newington Causeway",
-  "website": null,
+  "website": "https://mercatometropolitano.com/",
   "openingHours": "Mo-We 12:00-23:00, Th 12:00-24:00, Fr 12:00-01:00, Sa 11:00-01:00, Su 11:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "mercato-metropolitano"
  },
  {
@@ -833,25 +663,13 @@
   "kind": "taproom",
   "district": "EC1R",
   "street": "Exmouth Market",
-  "website": "https://mikkeller.com/locations/mikkeller-brewpub-london",
+  "website": "https://www.mikkeller.com/locations/mikkeller-brewpub-london",
   "openingHours": "Mo-Th 12:00-22:30; Fr-Sa 12:00-23:30; Su 12:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "mikkeller-brewpub-london"
- },
- {
-  "id": "osm-n11077564219",
-  "name": "Mondo Beer + Pizza",
-  "lat": 51.50693,
-  "lon": -0.09261,
-  "kind": "taproom",
-  "district": "SE1",
-  "street": "Bank End",
-  "website": null,
-  "openingHours": "Tu-We 16:00-23:00; Th 12:00-23:00; Fr-Sa 12:00-00:00; Su 12:00-22:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "mondo-beer-pizza"
  },
  {
   "id": "osm-w478028238",
@@ -861,25 +679,13 @@
   "kind": "brewery",
   "district": "SW8",
   "street": "Stewarts Road",
-  "website": "http://www.mondobrewingcompany.com/",
+  "website": "https://www.mondobeer.com/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "mondo-brewing-company"
- },
- {
-  "id": "osm-n12595899238",
-  "name": "Mondo Tap",
-  "lat": 51.47467,
-  "lon": -0.14023,
-  "kind": "taproom",
-  "district": "SW8",
-  "street": "Stewarts Road",
-  "website": null,
-  "openingHours": "We-Fr 17:00-23:00; Sa 13:00-23:00; Su 14:00-22:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "mondo-tap"
  },
  {
   "id": "osm-w1108028658",
@@ -889,10 +695,12 @@
   "kind": "brewery",
   "district": "N10",
   "street": "Avenue Mews",
-  "website": "https://www.muswellhillbillybrewers.co.uk",
+  "website": "https://www.muswellhillbillybrewers.co.uk/",
   "openingHours": "Th 18:00-22:00; Fr 16:30-23:00; Sa 13:00-23:00; Su 13:00-18:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "muswell-hillbilly-brewers"
  },
  {
@@ -907,49 +715,9 @@
   "openingHours": "Fr 16:00-20:00;Sa 14:00-19:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "neckstamper-brewing"
- },
- {
-  "id": "osm-n9809504208",
-  "name": "ORA Brewing Company",
-  "lat": 51.59598,
-  "lon": -0.05753,
-  "kind": "brewery",
-  "district": "N17",
-  "street": "Rosebery Industrial Park",
-  "website": "https://orabeer.com",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "ora-brewing-company"
- },
- {
-  "id": "osm-n13461061541",
-  "name": "Old Brewer's Yard",
-  "lat": 51.51348,
-  "lon": -0.12491,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "old-brewer-s-yard"
- },
- {
-  "id": "osm-w342351899",
-  "name": "Orbit Beers Brewery",
-  "lat": 51.4852,
-  "lon": -0.09585,
-  "kind": "brewery",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "orbit-beers-brewery"
  },
  {
   "id": "osm-n3493582134",
@@ -963,21 +731,9 @@
   "openingHours": "We-Fr 16:00-22:30; Sa 12:00-00:00; Su 12:00-21:30",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "orbit-beers-brewery-tap-room"
- },
- {
-  "id": "osm-n11775056899",
-  "name": "Partican Brewing",
-  "lat": 51.49142,
-  "lon": -0.05765,
-  "kind": "brewery",
-  "district": "SE16",
-  "street": "Raymouth Road",
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "partican-brewing"
  },
  {
   "id": "osm-n9394927910",
@@ -991,6 +747,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "perivale-brewery"
  },
  {
@@ -1005,6 +763,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.designmynight.com/london/bars/walthamstow/pillars-brewery/pillars-brewery-tour-tasting-afternoon",
+  "brewDay": null,
   "slug": "pillars-brewery"
  },
  {
@@ -1019,6 +779,8 @@
   "openingHours": "Sa 09:00-17:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "pinnora-brewing"
  },
  {
@@ -1033,6 +795,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "portobello-brewing"
  },
  {
@@ -1047,21 +811,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "pressure-drop"
- },
- {
-  "id": "osm-n4090944751",
-  "name": "Pretty Decent",
-  "lat": 51.59192,
-  "lon": -0.04147,
-  "kind": "taproom",
-  "district": "E17",
-  "street": "Blackhorse Lane",
-  "website": null,
-  "openingHours": "Mo,Tu 12:00-18:00; We,Th 16:00-23:00; Fr,Sa 12:00-23:00; Su 12:00-20:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "pretty-decent"
  },
  {
   "id": "osm-n10727737705",
@@ -1075,6 +827,8 @@
   "openingHours": "Mo-Tu 12:00-18:00; We-Th 16:00-23:00; Fr-Sa 12:00-23:00; Su 12:00-20:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "pretty-decent-beer-co-london"
  },
  {
@@ -1089,6 +843,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "redemption-brewing-co"
  },
  {
@@ -1103,35 +859,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "saint-monday"
- },
- {
-  "id": "osm-n5843761645",
-  "name": "Salt Deptford",
-  "lat": 51.47805,
-  "lon": -0.0266,
-  "kind": "taproom",
-  "district": "SE8",
-  "street": "Market Yard",
-  "website": "https://www.saltbeerfactory.co.uk/",
-  "openingHours": "Mo-Th 16:00-23:00; Fr-Sa 12:00-23:00; Su 12:00-22:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "salt-deptford"
- },
- {
-  "id": "osm-w1182358157",
-  "name": "Sambrook's Brewery Taproom",
-  "lat": 51.45731,
-  "lon": -0.19256,
-  "kind": "taproom",
-  "district": "SW18",
-  "street": "Bellwether Lane",
-  "website": "https://www.sambrooksbrewery.co.uk",
-  "openingHours": "Tu-Su 12:00-23:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "sambrook-s-brewery-taproom"
  },
  {
   "id": "osm-w1032398455",
@@ -1145,6 +875,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.sambrooksbrewery.co.uk/pages/tours",
+  "brewDay": "https://www.sambrooksbrewery.co.uk/pages/tours#brewer-for-the-day",
   "slug": "sambrook-s-brewery"
  },
  {
@@ -1159,6 +891,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "signature-brew"
  },
  {
@@ -1173,6 +907,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://theoriginalsmallbeer.com/pages/taproom-brewery-tours",
+  "brewDay": null,
   "slug": "small-beer-brew-co"
  },
  {
@@ -1187,6 +923,8 @@
   "openingHours": "Mo-Th 17:00-22:00; Fr 12:00-23:00; Sa 12:00-23:00; Su 12:00-21:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "southey-brewery-and-tap-room"
  },
  {
@@ -1201,6 +939,8 @@
   "openingHours": "Tu,Th,Fr 17:00-22:00; Sa 12:00-18:30; We,Su,Mo off",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "southwark-brewing"
  },
  {
@@ -1215,6 +955,8 @@
   "openingHours": "Tu-Th 17:00-23:00; Fr 16:30-24:00; Sa 14:00-24:00; Su 15:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "supercute-brewhouse"
  },
  {
@@ -1225,10 +967,12 @@
   "kind": "taproom",
   "district": "E20",
   "street": "International Square",
-  "website": "http://www.tapeast.co.uk/",
+  "website": "https://www.tapeast.co.uk/",
   "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
   "beerMile": false,
   "realAle": true,
+  "tours": null,
+  "brewDay": null,
   "slug": "tap-east"
  },
  {
@@ -1239,10 +983,12 @@
   "kind": "taproom",
   "district": "SE1",
   "street": "Druid Street",
-  "website": "https://www.thebarrelproject.co.uk",
+  "website": "https://www.thebarrelproject.co.uk/",
   "openingHours": "We-Fr 16:00-23:00; Sa 11:00-23:00; Su 12:00-19:00",
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-barrel-project"
  },
  {
@@ -1257,21 +1003,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": true,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-bohemia"
- },
- {
-  "id": "osm-n8475949320",
-  "name": "The Craft Beer Rooms",
-  "lat": 51.37599,
-  "lon": 0.0102,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "the-craft-beer-rooms"
  },
  {
   "id": "osm-n5798900528",
@@ -1281,25 +1015,13 @@
   "kind": "taproom",
   "district": "SE10",
   "street": "Peninsula Square",
-  "website": null,
+  "website": "https://www.greenwichpeninsula.co.uk/whats-here/food-and-drink/the-dial",
   "openingHours": "Mo-We 12:00-23:00; Th 12:00-24:00; Fr 12:00-25:00; Sa 10:00-25:00; Su 10:00-24:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-dial"
- },
- {
-  "id": "osm-w451564160",
-  "name": "The Earl of Camden",
-  "lat": 51.53782,
-  "lon": -0.14452,
-  "kind": "taproom",
-  "district": "NW1",
-  "street": "Parkway",
-  "website": null,
-  "openingHours": "Mo-Th 11:00-23:00; Fr,Sa 11:00-24:00; Su 11:30-22:30",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "the-earl-of-camden"
  },
  {
   "id": "osm-w454553582",
@@ -1313,6 +1035,8 @@
   "openingHours": "Th,Fr 17:00-23:00; Sa 12:00-23:00; Su-We off",
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.designmynight.com/london/bars/hackney/the-five-points-brewing-company-mare-street-taproom/the-five-points-brewery-tours-and-tastings",
+  "brewDay": null,
   "slug": "the-five-points-brewery-taproom"
  },
  {
@@ -1323,10 +1047,12 @@
   "kind": "taproom",
   "district": null,
   "street": null,
-  "website": "https://www.thegoodnessbrew.co/",
+  "website": "https://thegoodnessbrew.co/pages/taproom",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-goodness-brewing-company"
  },
  {
@@ -1341,35 +1067,9 @@
   "openingHours": "Tu 16:00-22:30; We-Sa 12:00-22:30; Su 12:00-21:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-green-goddess"
- },
- {
-  "id": "osm-w275292695",
-  "name": "The Harrison",
-  "lat": 51.52755,
-  "lon": -0.12058,
-  "kind": "taproom",
-  "district": "WC1H",
-  "street": "Harrison Street",
-  "website": "https://harrisonbar.co.uk/",
-  "openingHours": "Mo-Su 12:00-23:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "the-harrison"
- },
- {
-  "id": "osm-n9394266492",
-  "name": "The Hoxton Hound",
-  "lat": 51.5308,
-  "lon": -0.07577,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "the-hoxton-hound"
  },
  {
   "id": "osm-n2058478123",
@@ -1383,21 +1083,9 @@
   "openingHours": null,
   "beerMile": true,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-kernel-brewery"
- },
- {
-  "id": "osm-w205143239",
-  "name": "The Lamb Brewery",
-  "lat": 51.49203,
-  "lon": -0.26239,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": true,
-  "slug": "the-lamb-brewery"
  },
  {
   "id": "osm-n9006872322",
@@ -1407,10 +1095,12 @@
   "kind": "taproom",
   "district": null,
   "street": "Almond Road",
-  "website": "https://www.threehillsbrewing.com/",
+  "website": "https://www.threehillsbrewing.com/visit-us1",
   "openingHours": "Tu 13:00-17:00; Th 17:00-23:00; Fr 16:00-23:00; Sa 13:00-23:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-outpost"
  },
  {
@@ -1425,6 +1115,8 @@
   "openingHours": "Mo-Sa 16:00-22:00; Su 13:00-17:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-owl-and-the-pussycat"
  },
  {
@@ -1439,49 +1131,9 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "the-park-brewery"
- },
- {
-  "id": "osm-n10803150329",
-  "name": "The Tranquil Tiger",
-  "lat": 51.49247,
-  "lon": -0.06538,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": null,
-  "openingHours": "Mo-Fr 12:00-23:00; Sa-Su 12:00-24:00",
-  "beerMile": true,
-  "realAle": false,
-  "slug": "the-tranquil-tiger"
- },
- {
-  "id": "osm-w142390004",
-  "name": "The White Hart",
-  "lat": 51.52022,
-  "lon": -0.05622,
-  "kind": "taproom",
-  "district": "E1",
-  "street": "Mile End Road",
-  "website": null,
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": true,
-  "slug": "the-white-hart"
- },
- {
-  "id": "osm-n7616166984",
-  "name": "Three Hounds",
-  "lat": 51.40852,
-  "lon": -0.03913,
-  "kind": "taproom",
-  "district": "BR3",
-  "street": "Beckenham Road",
-  "website": "https://www.threehoundsbeerco.com/",
-  "openingHours": "Mo-We 15:00-22:00; Th 14:00-22:00; Fr 09:00-18:00; Sa 12:00-22:00; Su 12:00-21:00",
-  "beerMile": false,
-  "realAle": false,
-  "slug": "three-hounds"
  },
  {
   "id": "osm-w612160020",
@@ -1491,10 +1143,12 @@
   "kind": "brewery",
   "district": "TW2",
   "street": "Mereway Road",
-  "website": "http://twickenham-fine-ales.co.uk/",
+  "website": "https://www.twickenham-fine-ales.co.uk/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.twickenham-fine-ales.co.uk/tour",
+  "brewDay": null,
   "slug": "twickenham-fine-ales"
  },
  {
@@ -1505,10 +1159,12 @@
   "kind": "taproom",
   "district": "N7",
   "street": "Tileyard Road",
-  "website": "https://twotribes.co.uk/",
+  "website": "https://www.twotribes.co.uk/",
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "two-tribes-brewery"
  },
  {
@@ -1523,21 +1179,9 @@
   "openingHours": "Th-Fr 18:00-23:00; Sa 12:00-23:00; Su 12:00-22:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "villages"
- },
- {
-  "id": "osm-n8261208596",
-  "name": "Weird Beard Brew Co",
-  "lat": 51.49964,
-  "lon": -0.33934,
-  "kind": "brewery",
-  "district": "W7",
-  "street": "Boston Business Park",
-  "website": "https://www.weirdbeardbrewco.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "weird-beard-brew-co"
  },
  {
   "id": "osm-n11545207226",
@@ -1551,21 +1195,9 @@
   "openingHours": "We, Fr 16:00-21:00; Sa 12:00-21:00; Su 14:00-21:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "werewolf-beer"
- },
- {
-  "id": "osm-w291698477",
-  "name": "Wild IS Earth Kombucha Microbrewery",
-  "lat": 51.55019,
-  "lon": -0.14111,
-  "kind": "taproom",
-  "district": null,
-  "street": "Kentish Town Road",
-  "website": "https://wildisearth.com/",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "slug": "wild-is-earth-kombucha-microbrewery"
  },
  {
   "id": "osm-w960205640",
@@ -1579,6 +1211,8 @@
   "openingHours": null,
   "beerMile": false,
   "realAle": false,
+  "tours": "https://www.designmynight.com/uk/whats-on/walks-tours/wimbledon-brewery-tour",
+  "brewDay": null,
   "slug": "wimbledon-brewery"
  },
  {
@@ -1589,10 +1223,12 @@
   "kind": "taproom",
   "district": "NW6",
   "street": "Lonsdale Road",
-  "website": "https://wolfpackbars.com/queens-park-bar/",
+  "website": "https://wolfpackbars.com/queens-park",
   "openingHours": "Tu-Fr 17:00-23:00; Sa 13:00-00:00; Su 13:00-23:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "wolfpack"
  },
  {
@@ -1603,10 +1239,12 @@
   "kind": "taproom",
   "district": "SE3",
   "street": "Montpelier Vale",
-  "website": "https://www.zerodegrees.co.uk/restaurants/blackheath/",
+  "website": "https://www.zerodegrees.co.uk/restaurants/zerodegrees-microbrewery-blackheath/",
   "openingHours": "Su-Th 12:00-24:00; Fr-Sa 12:00-25:00",
   "beerMile": false,
   "realAle": false,
+  "tours": null,
+  "brewDay": null,
   "slug": "zero-degrees"
  }
 ]

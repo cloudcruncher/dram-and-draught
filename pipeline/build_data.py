@@ -546,10 +546,19 @@ def brewery_site(tags: dict) -> str | None:
     return None if url in DEAD_BREWERY_LINKS else url
 
 
+# Hand-checked London venues (Dec 2026), keyed by OSM id: the weekly OSM refresh must not bring back
+# closed, moved, duplicate or non-beer rows, and it carries the verified tour / brew-day links.
+VENUE_CHECKS = json.loads(
+    (Path(__file__).resolve().parent / "london_venue_checks.json").read_text()
+)["venues"]
+DROP_VENUE_STATUSES = {"closed", "moved", "not_beer", "not_brewery", "not_public", "duplicate"}
+
+
 def build_breweries() -> list[dict]:
     print("OSM: London breweries")
     seen = set()
     out = []
+    found = set()
     for e in overpass(LONDON_QUERY, "london_breweries"):
         t = e.get("tags", {})
         name = t.get("name")
@@ -558,6 +567,11 @@ def build_breweries() -> list[dict]:
         lat = e.get("lat") or e.get("center", {}).get("lat")
         lon = e.get("lon") or e.get("center", {}).get("lon")
         if lat is None or lon is None:
+            continue
+        vid = f"osm-{e['type'][0]}{e['id']}"
+        found.add(vid)
+        check = VENUE_CHECKS.get(vid, {})
+        if check.get("status") in DROP_VENUE_STATUSES:
             continue
         key = (name.lower(), round(lat, 3), round(lon, 3))
         if key in seen:
@@ -574,20 +588,28 @@ def build_breweries() -> list[dict]:
         on_mile = 51.492 <= lat <= 51.504 and -0.085 <= lon <= -0.055
         out.append(
             {
-                "id": f"osm-{e['type'][0]}{e['id']}",
+                "id": vid,
                 "name": clean_text(name),
                 "lat": round(lat, 5),
                 "lon": round(lon, 5),
                 "kind": kind,
                 "district": district,
                 "street": clean_text(t.get("addr:street")),
-                "website": brewery_site(t),
+                "website": safe_url(check["website"]) if check.get("website") else brewery_site(t),
                 "openingHours": clean_text(t.get("opening_hours")),
                 "beerMile": on_mile,
                 "realAle": t.get("real_ale") == "yes",
+                "tours": safe_url(check.get("tours")),
+                "brewDay": safe_url(check.get("brewDay")),
                 "slug": slug(name),
             }
         )
+    # An OSM remap gives a venue a new id: its hand check then stops applying, so say so in the CI log.
+    for vid in sorted(set(VENUE_CHECKS) - found):
+        print(f"  warning: checked venue {vid} ({VENUE_CHECKS[vid]['name']}) is no longer in OSM")
+    unchecked = [d["name"] for d in out if d["id"] not in VENUE_CHECKS]
+    if unchecked:
+        print(f"  note: {len(unchecked)} London venues not hand-checked yet: {', '.join(unchecked)}")
     out.sort(key=lambda d: d["name"])
     return out
 

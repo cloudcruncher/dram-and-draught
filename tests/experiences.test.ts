@@ -20,3 +20,9 @@ test('every url is https and every entry has valid fields', () => {
     assert.ok(e.name && e.where && e.summary, `${e.id} text`);
   }
 });
+
+test('London has brewery tours and brew-your-own days', () => {
+  const london = experiences.filter((e) => e.area === 'London');
+  assert.ok(london.filter((e) => e.type === 'Brewery tour').length >= 8);
+  assert.ok(london.filter((e) => e.type === 'Brew day').length >= 4);
+});

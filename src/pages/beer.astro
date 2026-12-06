@@ -4,8 +4,8 @@ import { safeJson } from '../lib/safeJson';
 import { beerStyles } from '../data/knowledge';
 import breweries from '../../public/data/breweries.json';
 const districts = [...new Set(breweries.map((x) => x.district).filter((x): x is string => !!x))].sort();
-const slim = breweries.map(({ id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle }) => ({
-  id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle,
+const slim = breweries.map(({ id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay }) => ({
+  id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay,
 }));
 const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
 const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${unit}`;
@@ -21,6 +21,8 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
     <div><label for="f-district">District</label><select id="f-district"><option value="">All</option>{districts.map((d) => <option>{d}</option>)}</select></div>
     <label class="chk" for="f-mile"><input type="checkbox" id="f-mile" /> Bermondsey Beer Mile</label>
     <label class="chk" for="f-ale"><input type="checkbox" id="f-ale" /> Real ale</label>
+    <label class="chk" for="f-tours"><input type="checkbox" id="f-tours" /> Brewery tours</label>
+    <label class="chk" for="f-brew"><input type="checkbox" id="f-brew" /> Brew your own</label>
     <label class="chk" for="f-todo"><input type="checkbox" id="f-todo" /> Not yet stamped</label>
   </form>
   <p class="small muted" id="count" role="status" aria-live="polite"></p>
@@ -63,7 +65,7 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
   <script>
     import { makeMap, L, tip } from '../lib/map';
     import { isStamped, stamp, getState, bindXP, addXP, isHttpUrl } from '../lib/state';
-    interface B { id: string; name: string; lat: number; lon: number; kind: string; district: string | null; street: string | null; website: string | null; openingHours: string | null; beerMile: boolean; realAle: boolean }
+    interface B { id: string; name: string; lat: number; lon: number; kind: string; district: string | null; street: string | null; website: string | null; openingHours: string | null; beerMile: boolean; realAle: boolean; tours: string | null; brewDay: string | null }
     const data = JSON.parse(document.getElementById('b-data')!.textContent!) as B[];
     const map = makeMap(document.getElementById('map')!, [51.505, -0.09], 11);
     const layer = L.layerGroup().addTo(map);
@@ -84,7 +86,13 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
       p.textContent = [b.kind === 'taproom' ? 'Taproom' : 'Brewery', b.district, b.street, b.beerMile ? 'Beer Mile' : '', b.realAle ? 'Real ale' : ''].filter(Boolean).join(' · ');
       el.append(p);
       if (b.openingHours) { const o = document.createElement('div'); o.className = 'small'; o.textContent = `Hours: ${b.openingHours}`; el.append(o); }
-      if (isHttpUrl(b.website)) { const a = document.createElement('a'); a.href = b.website; a.textContent = 'Website'; a.target = '_blank'; a.rel = 'noopener noreferrer'; el.append(a); }
+      const links = document.createElement('div');
+      for (const [url, label] of [[b.website, 'Website'], [b.tours, 'Brewery tour'], [b.brewDay, 'Brew your own']] as const) {
+        if (!isHttpUrl(url)) continue;
+        if (links.childElementCount) links.append(' · ');
+        const a = document.createElement('a'); a.href = url; a.textContent = label; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a);
+      }
+      if (links.childElementCount) el.append(links);
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn sm'; btn.style.display = 'block'; btn.style.marginTop = '.4rem';
       btn.textContent = stamped(b.id) ? 'Stamped ✓' : 'Stamp passport'; btn.disabled = stamped(b.id);
       btn.addEventListener('click', () => { doStamp(b); btn.textContent = 'Stamped ✓'; btn.disabled = true; });
@@ -101,6 +109,7 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
         (!f('f-kind').value || b.kind === f('f-kind').value) &&
         (!f('f-district').value || b.district === f('f-district').value) &&
         (!f('f-mile').checked || b.beerMile) && (!f('f-ale').checked || b.realAle) &&
+        (!f('f-tours').checked || !!b.tours) && (!f('f-brew').checked || !!b.brewDay) &&
         (!f('f-todo').checked || !stamped(b.id)));
     };
 

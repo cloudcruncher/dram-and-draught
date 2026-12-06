@@ -5,7 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from build_data import KNOWN_VISITOR_CENTRES, in_scotland, region_of  # noqa: E402
+from build_data import (  # noqa: E402
+    DROP_VENUE_STATUSES,
+    KNOWN_VISITOR_CENTRES,
+    VENUE_CHECKS,
+    in_scotland,
+    region_of,
+)
 
 DATA = ROOT / "public" / "data"
 REGIONS = {"Speyside", "Highland", "Lowland", "Islay", "Islands", "Campbeltown"}
@@ -130,3 +136,27 @@ def test_no_fan_or_dead_links():
         assert "edradour.co.uk" not in (r["website"] or ""), r["name"]
     for r in load("breweries.json"):
         assert r["website"] not in DEAD_BREWERY_LINKS, r["name"]
+
+
+def test_london_venue_checks_applied():
+    rows = load("breweries.json")
+    ids = {r["id"] for r in rows}
+    dropped = {k for k, v in VENUE_CHECKS.items() if v["status"] in DROP_VENUE_STATUSES}
+    assert not ids & dropped
+    for r in rows:
+        check = VENUE_CHECKS.get(r["id"], {})
+        assert r["tours"] == check.get("tours") and r["brewDay"] == check.get("brewDay"), r["name"]
+        if check.get("website"):
+            assert r["website"] == check["website"], r["name"]
+
+
+def test_london_venue_checks_file():
+    # Checks the hand-made file itself, not live OSM rows, so a remap in OSM cannot fail the weekly refresh.
+    for k, v in VENUE_CHECKS.items():
+        assert v["status"] in DROP_VENUE_STATUSES | {"open", "unknown"}, k
+        if v["status"] == "duplicate":
+            assert VENUE_CHECKS.get(v["duplicateOf"], {}).get("status") == "open", k
+        for field in ("website", "tours", "brewDay"):
+            assert v.get(field) is None or v[field].startswith("https://"), (k, field)
+    assert sum(bool(v.get("tours")) for v in VENUE_CHECKS.values()) >= 10
+    assert sum(bool(v.get("brewDay")) for v in VENUE_CHECKS.values()) >= 3

@@ -1,0 +1,684 @@
+{
+ "checked": "2026-12-06",
+ "note": "Hand-checked London venues (by OSM id). build_breweries drops closed/moved/not_beer/not_brewery/duplicate rows and applies website/tours/brewDay.",
+ "venues": {
+  "osm-n10077766402": {
+   "name": "Belleville Brewing Co.",
+   "status": "open",
+   "website": "https://bellevillebrewing.co.uk/",
+   "evidence": "Official site (c) 2014-2026; brewery + taproom Jaggard Way SW12; tours/tastings by email request per listings"
+  },
+  "osm-n10280308628": {
+   "name": "Zero Degrees",
+   "status": "open",
+   "website": "https://www.zerodegrees.co.uk/restaurants/zerodegrees-microbrewery-blackheath/",
+   "evidence": "Official page live; microbrewery restaurant, 2026 hours listed (https://www.enjoyroyalgreenwich.org.uk/food-and-drink/zerodegrees-microbrewery-restaurant-p1399671)"
+  },
+  "osm-n10727737705": {
+   "name": "Pretty Decent - Beer Co London",
+   "status": "open",
+   "website": "https://prettydecentbeer.co/",
+   "evidence": "Site bot-blocked (403); Unit 10 Uplands Business Park brewery+taproom opened Dec 2022 (Waltham Forest Echo, CAMRA); no tours found"
+  },
+  "osm-n10803150329": {
+   "name": "The Tranquil Tiger",
+   "status": "not_brewery",
+   "evidence": "No source found for any venue of this name in Bermondsey/Southwark"
+  },
+  "osm-n10960884534": {
+   "name": "Bird House Brewery",
+   "status": "open",
+   "website": "https://birdhousebrewing.com/",
+   "evidence": "Official site loads, Christmas 2026 and events listed (Herne Hill brewery/taproom)"
+  },
+  "osm-n11007684249": {
+   "name": "Enid Street Tavern",
+   "status": "open",
+   "evidence": "CAMRA: Enid Street Tavern is Bianca Road second bar, sells Enid Street beers brewed by Bianca Road. https://camra.org.uk/pubs/enid-street-tavern-bermondsey-east-197203"
+  },
+  "osm-n11020498904": {
+   "name": "Husk Brewery & Taproom",
+   "status": "open",
+   "evidence": "CAMRA/Pubology: taproom Silvertown Way E16; brewing moved to Factory Rd Silvertown 2023. Listed huskbrewing.com gives Wix 404 (rejected). https://camra.org.uk/pubs/197010"
+  },
+  "osm-n11045432726": {
+   "name": "3 Locks Brewing Company",
+   "status": "open",
+   "website": "https://www.3locksbeer.com/",
+   "tours": "https://www.3locksbeer.com/brewery-tour",
+   "evidence": "Official site: taproom + 1.5h brewery tour with 6 tastings, Camden Market (fetched 200)"
+  },
+  "osm-n11077564219": {
+   "name": "Mondo Beer + Pizza",
+   "status": "closed",
+   "evidence": "CAMRA now lists 196954 as Quill wine bar, noting former Mondo beer bar, unclear if beer served (https://camra.org.uk/pubs/quill-london-196954); opened 2023 as Mondo x Joe Public pizza taproom"
+  },
+  "osm-n11089170006": {
+   "name": "Supercute Brewhouse",
+   "status": "open",
+   "website": "https://supercute.london/",
+   "evidence": "Official site live (Supercute Brewery in Brixton); CAMRA: taproom open Wed-Sun at Coldharbour Works; no tours/brew day found"
+  },
+  "osm-n11128539820": {
+   "name": "Great Beyond Brewery",
+   "status": "open",
+   "website": "https://greatbeyond.beer/",
+   "evidence": "Official site loads, Christmas gift bags and table booking; brewery+taproom Hoxton"
+  },
+  "osm-n11545207226": {
+   "name": "Werewolf Beer",
+   "status": "open",
+   "website": "https://www.werewolfbeer.com/",
+   "evidence": "Official site live; London Drinker March 2026 feature; events page lists brewery tours among events (no dedicated tour page)"
+  },
+  "osm-n11748601917": {
+   "name": "London Beer Lab",
+   "status": "open",
+   "evidence": "Belinda Rd Arch 283 is London Beer Lab production brewery (separate site from Nursery Rd; Beerhive taproom Saturdays). https://camra.org.uk/brewery/16594"
+  },
+  "osm-n11775056899": {
+   "name": "Partican Brewing",
+   "status": "moved",
+   "movedTo": "Thorpe Langton / Market Harborough, Leicestershire (shares Langton Brewery)",
+   "evidence": "Partizan left Bermondsey in 2023, taproom closed March 2023 (https://desdemoor.co.uk/?p=6689; https://breweryhistory.com/wiki/index.php/Partizan_Brewing_Ltd)"
+  },
+  "osm-n12154500676": {
+   "name": "Drop Project Brewing",
+   "status": "open",
+   "website": "https://www.drop-project.co.uk/taproom",
+   "evidence": "Official taproom page lists opening dates through Dec 2026 (Mitcham/Sutton border CR4)"
+  },
+  "osm-n12166844022": {
+   "name": "Gravity Well Brewing",
+   "status": "open",
+   "website": "https://www.gravitywellbrewing.co.uk/",
+   "evidence": "Gravity Well production brewery, Tottenham (CAMRA: moved 2023); official site bot-blocked from curl but WebFetch-style fetch returned 200 with taproom/private hire nav"
+  },
+  "osm-n12595899238": {
+   "name": "Mondo Tap",
+   "status": "duplicate",
+   "duplicateOf": "osm-w478028238",
+   "evidence": "Taproom of Mondo Brewing, same site/Stewarts Road"
+  },
+  "osm-n12605423089": {
+   "name": "BR3WERY Craft Brewing Co.",
+   "status": "open",
+   "website": "https://www.br3wery.com/new-index",
+   "evidence": "Official site loads (Beckenham craft beer); no closure found"
+  },
+  "osm-n12616619501": {
+   "name": "Redemption Brewing Co.",
+   "status": "open",
+   "website": "https://redemptionbrewing.co.uk/",
+   "evidence": "Site bot-blocked (403); match-day taproom, Compass West Estate N17 per CAMRA; no tours found"
+  },
+  "osm-n12960684301": {
+   "name": "Southey Brewery and Tap Room",
+   "status": "open",
+   "website": "https://www.southeybeershop.com/pages/taproom-jack",
+   "evidence": "Site bot-blocked (403); CAMRA: Southey Brewery Taproom, 21 Southey St Penge, open daily since June 2023; no tours found"
+  },
+  "osm-n13461061541": {
+   "name": "Old Brewer's Yard",
+   "status": "duplicate",
+   "website": "https://opengatelondon.guinness.com/en/old-brewers-yard",
+   "evidence": "Old Brewer's Yard is the courtyard bar of Guinness Open Gate Brewery London, Covent Garden (opened end 2025, on-site brewery); official site has Tours (Open Gate Experience tour, Guinness masterclass). Not a duplicate of any row Same Covent Garden site as Guinness Open Gate: folded into that row.",
+   "duplicateOf": "osm-w485638354"
+  },
+  "osm-n14231910450": {
+   "name": "Bohem Brewery",
+   "status": "open",
+   "website": "https://www.bohembrewery.com/",
+   "evidence": "Official site loads (Bohem Brewery, Bohemian lagers, Tottenham)"
+  },
+  "osm-n2058478123": {
+   "name": "The Kernel Brewery",
+   "status": "open",
+   "website": "https://www.thekernelbrewery.com/",
+   "evidence": "Official site live; brewery in Arch 11 Dockley Rd, taproom now 132 Spa Road (opened Aug 2024, CAMRA 198043); no tours found"
+  },
+  "osm-n2252043085": {
+   "name": "Pillars Brewery",
+   "status": "open",
+   "website": "https://www.pillarsbrewery.com/",
+   "tours": "https://www.designmynight.com/london/bars/walthamstow/pillars-brewery/pillars-brewery-tour-tasting-afternoon",
+   "evidence": "Official site bot-blocked (403). Ticketed Saturday tour & tasting listing on DesignMyNight (200, 2026 dates; currency of dates not verified)"
+  },
+  "osm-n2296112253": {
+   "name": "Crate Brewery & Pizza",
+   "status": "open",
+   "website": "https://www.cratebrewery.com/",
+   "evidence": "CRATE site lists Hackney Wick and Wood Wharf; Desdemoor: brewing stopped 2020, beers brewed elsewhere, brewpub still a bar/pizzeria; Canary Wharf bar opened Nov 2025"
+  },
+  "osm-n2341125350": {
+   "name": "The Bohemia",
+   "status": "open",
+   "website": "https://www.thebohemia.co.uk/",
+   "evidence": "Official site: \"proud home of the London Brewing Company... brew award-winning beer on-site\", North Finchley; has Brewery page; no tours verified"
+  },
+  "osm-n2801520394": {
+   "name": "Anspach & Hobday",
+   "status": "open",
+   "website": "https://www.anspachandhobday.com/",
+   "evidence": "Official site loads (age gate); no closure found; no tours page found"
+  },
+  "osm-n3493582134": {
+   "name": "Orbit Beers Brewery Tap Room",
+   "status": "open",
+   "website": "https://orbitbeers.com/pages/taproom",
+   "evidence": "orbitbeers.com bot-blocked (Cloudflare 403) on known official domain; CAMRA/Nudge list taproom Wed-Sun, Fielding St SE17; no tours found"
+  },
+  "osm-n3925313694": {
+   "name": "London Beer Lab",
+   "status": "open",
+   "website": "https://www.londonbeerlab.com/",
+   "brewDay": "https://www.londonbeerlab.com/beer-making-experiences",
+   "evidence": "Official site: Nursery Rd nano-brewery/taproom with beer-making experiences and workshops (fetched 200)"
+  },
+  "osm-n4090944751": {
+   "name": "Pretty Decent",
+   "status": "duplicate",
+   "duplicateOf": "osm-n10727737705",
+   "evidence": "Taproom of Pretty Decent Blackhorse Lane brewery, same unit"
+  },
+  "osm-n4253153751": {
+   "name": "Fourpure Brewing Co.",
+   "status": "closed",
+   "evidence": "Fourpure Bermondsey brewery and taproom closed Aug-Sept 2024, brewing moved to Magic Rock; administration Oct 2024. https://www.morningadvertiser.co.uk/Article/2024/10/04/craft-brewer-fourpure-enters-administration (listed fourpure.com now redirects to unrelated barkers-bakery.co.uk: rejected)"
+  },
+  "osm-n4285984291": {
+   "name": "Camden Beer Hall",
+   "status": "duplicate",
+   "duplicateOf": "osm-w429848449",
+   "website": "https://camdentownbrewery.com/pages/visit-us",
+   "evidence": "Same address (Wilkin St Mews) and website as Camden Town Brewery row; Beer Hall is the brewery taproom"
+  },
+  "osm-n4470034364": {
+   "name": "Southwark Brewing",
+   "status": "open",
+   "website": "https://www.southwarkbrewing.co.uk/",
+   "evidence": "Official site live; CAMRA lists taproom Tue/Thu/Fri/Sat; only third-party walking tours (Des de Moor / UK Brewery Tours) start there, not own tours"
+  },
+  "osm-n4813283891": {
+   "name": "Hiver Taproom",
+   "status": "open",
+   "website": "https://hiverbeers.com/pages/taproom",
+   "evidence": "Hiver taproom Stanworth St (brewed in Sussex; taproom is brewery own); domain bot-blocked (403). Beer-mile tastings only, no brewery tours. https://camra.org.uk/pubs/159700"
+  },
+  "osm-n5018609833": {
+   "name": "Clarkshaws Brewery",
+   "status": "open",
+   "website": "https://www.clarkshaws.co.uk/",
+   "evidence": "Official site loads (Clarkshaws, Brixton); no closure notice"
+  },
+  "osm-n5202423829": {
+   "name": "Fabal Beerhall",
+   "status": "not_brewery",
+   "evidence": "CAMRA/Southwark licence: Fabal Beerhall is a lager bar run by Hiver Beers (beer brewed in Sussex). https://camra.org.uk/pubs/fabal-beerhall-london-159699"
+  },
+  "osm-n5798900528": {
+   "name": "The Dial",
+   "status": "open",
+   "website": "https://www.greenwichpeninsula.co.uk/whats-here/food-and-drink/the-dial",
+   "evidence": "The Dial - Home of Meantime, Peninsula Square: pub with 6hl microbrewery, opened autumn 2025 (https://greenwichwire.co.uk/2025/05/09/meantime-microbrewery-greenwich-peninsula-square-the-dial/); official page loads"
+  },
+  "osm-n5843761645": {
+   "name": "Salt Deptford",
+   "status": "not_brewery",
+   "evidence": "SALT ceased brewing in London May 2023; Deptford Market Yard is a SALT Craft + Pizza bar (https://desdemoor.co.uk/?p=6453); site bot-blocked 403"
+  },
+  "osm-n6345003065": {
+   "name": "Battersea Brewery",
+   "status": "open",
+   "website": "https://batterseabrew.co.uk/",
+   "tours": "https://batterseabrew.co.uk/tours-tastings/",
+   "evidence": "Official site: tap room, Brewery Tours & Tastings page (fetched 200)"
+  },
+  "osm-n6795775062": {
+   "name": "Battersea Brewery",
+   "status": "open",
+   "website": "https://batterseabrew.co.uk/",
+   "evidence": "CAMRA/Desdemoor: Bermondsey Almond Rd arch reopened Aug 2023 as Battersea Brewery venue (weekend taproom); separate site from Arches Lane. https://desdemoor.co.uk/battersea-brewery/"
+  },
+  "osm-n6849378456": {
+   "name": "Boxcar Taproom & Brewery",
+   "status": "closed",
+   "evidence": "CAMRA: Boxcar ceased brewing Feb 2023 and lost the Birkbeck St site; Umbrella Cider House moved into the taproom Aug 2024. https://camra.org.uk/pubs/umbrella-cider-house-bethnal-green-154908"
+  },
+  "osm-n6900790806": {
+   "name": "Hackney Church Brew Co",
+   "status": "open",
+   "website": "https://hackneychurchbrew.co/",
+   "evidence": "Official site loads; Arch 17 taproom Hackney; brewery tours page says \"Coming soon\""
+  },
+  "osm-n6939589391": {
+   "name": "Pressure Drop",
+   "status": "open",
+   "website": "https://pressuredropbrewing.co.uk/pages/taproom",
+   "evidence": "Site bot-blocked (403); CAMRA lists taproom Fri-Sun, Tottenham Hale; no tours found"
+  },
+  "osm-n7040675187": {
+   "name": "Neckstamper Brewing",
+   "status": "open",
+   "website": "https://neckstamper.com/",
+   "evidence": "Official site live; CAMRA/London Drinker list limited-hours taproom (Fri/Sat), Staffa Road E10"
+  },
+  "osm-n7056928285": {
+   "name": "Exale Taproom",
+   "status": "open",
+   "website": "https://www.exale.uk/",
+   "evidence": "Official site \"EXALE Brewing and Taproom in Walthamstow\" loads; Christmas 2026 bookings"
+  },
+  "osm-n7057846976": {
+   "name": "Exale Brewing",
+   "status": "duplicate",
+   "duplicateOf": "osm-n7056928285",
+   "website": "https://www.exale.uk/",
+   "evidence": "Same Exale site (Blackhorse Lane); exale.uk/exalebrew.co.uk serve the combined brewery and taproom site"
+  },
+  "osm-n7398105829": {
+   "name": "The Barrel Project",
+   "status": "open",
+   "website": "https://www.thebarrelproject.co.uk/",
+   "evidence": "Official site live; taproom/blendery for London Beer Factory, Druid St; no tours found"
+  },
+  "osm-n7398105831": {
+   "name": "Against The Grain",
+   "status": "not_beer",
+   "evidence": "CAMRA/Pubology: Against the Grain is a cidery and taproom at 76 Enid St (moved from SW17 July 2025); no cask/beer listed. https://camra.org.uk/pubs/against-the-grain-bermondsey-east-199276"
+  },
+  "osm-n7616166984": {
+   "name": "Three Hounds",
+   "status": "not_brewery",
+   "evidence": "Beer cafe/bottle shop at 57 Beckenham Rd; house beers brewed at Drop Project (https://camra.org.uk/pubs/128297)"
+  },
+  "osm-n7803925157": {
+   "name": "Bexley Brewery",
+   "status": "open",
+   "website": "https://bexleybrewery.co.uk/",
+   "evidence": "Official site loads (age gate); no closure notice"
+  },
+  "osm-n8261208596": {
+   "name": "Weird Beard Brew Co",
+   "status": "closed",
+   "evidence": "Hanwell brewery closed early 2022, brand sold to Doghouse Brewery (Darwen) (https://desdemoor.co.uk/weird-beard-brew-co/); official site says working on a new location (https://www.weirdbeardbrewco.com/)"
+  },
+  "osm-n8263743019": {
+   "name": "The Goodness Brewing Company",
+   "status": "open",
+   "website": "https://thegoodnessbrew.co/pages/taproom",
+   "evidence": "Taproom page 200 (Clarendon Yard, Wood Green); London Drinker Jan 2026 article on the brewery; 2024 note that estate redevelopment may force a move"
+  },
+  "osm-n8355222754": {
+   "name": "Gravity Well Taproom",
+   "status": "open",
+   "website": "https://www.gravitywellbrewing.co.uk/",
+   "evidence": "Gravity Well taproom Arch 155 Midland Rd Leyton (Time Out, CAMRA); official site loads"
+  },
+  "osm-n8475949320": {
+   "name": "The Craft Beer Rooms",
+   "status": "not_brewery",
+   "evidence": "Craft Beer Rooms was a bar in Hayes BR2, now Crafty Bok, no longer trading under that name (https://camra.org.uk/pubs/craft-beer-rooms-hayes-128292); never a brewery"
+  },
+  "osm-n8707334318": {
+   "name": "The Owl and the Pussycat",
+   "status": "open",
+   "evidence": "West Ealing micropub/brewpub, brewing revived small scale June 2023 (https://desdemoor.co.uk/ealing-brewing/); CAMRA hours listed; no official website found"
+  },
+  "osm-n8821717717": {
+   "name": "Babel Beerhouse",
+   "status": "closed",
+   "website": "https://www.babelbeerhouse.com/",
+   "evidence": "Official site banner: \"BABEL BEERHOUSE is now closed\"; CAMRA Apr 2026 notes no longer brewing on site"
+  },
+  "osm-n8952518733": {
+   "name": "Small Beer Brew Co.",
+   "status": "open",
+   "website": "https://theoriginalsmallbeer.com/",
+   "tours": "https://theoriginalsmallbeer.com/pages/taproom-brewery-tours",
+   "evidence": "Homepage bot-blocked (403); taproom-brewery-tours page 200 (\"Bermondsey Brewery Tour\"); taproom open Saturdays per brewery FAQ"
+  },
+  "osm-n9006872322": {
+   "name": "The Outpost",
+   "status": "open",
+   "website": "https://www.threehillsbrewing.com/visit-us1",
+   "evidence": "Official visit page: The Outpost, Arch 7 Almond Road, Thu-Sun hours, 20 taps; no tours page found"
+  },
+  "osm-n9008497216": {
+   "name": "Cloudwater",
+   "status": "open",
+   "website": "https://cloudwaterbrew.co/",
+   "evidence": "Cloudwater site nav lists London Enid St Taproom (fetched 200); tours listed are Manchester"
+  },
+  "osm-n9008509217": {
+   "name": "Bianca Road Brew Co.",
+   "status": "open",
+   "website": "https://biancaroad.com/",
+   "evidence": "Bianca Road: London Drinker Jul 2026 reports MBO and growth; CAMRA: Enid St arches 82-84, front brewery area not public. Official domain bot-blocked (403)"
+  },
+  "osm-n9008509218": {
+   "name": "Craft Beer Junction",
+   "status": "not_brewery",
+   "evidence": "CAMRA: Craft Beer Junction is a craft beer bar at 86 Enid St (opened 2021), no brewing. https://camra.org.uk/pubs/craft-beer-junction-bermondsey-east-194450"
+  },
+  "osm-n9026571820": {
+   "name": "Villages",
+   "status": "open",
+   "website": "https://villagesbrewery.com/",
+   "evidence": "Site bot-blocked (403); 2026 listing hours Mon-Sun at Resolution Way; no tours found"
+  },
+  "osm-n9316184134": {
+   "name": "Grosvenor Arms",
+   "status": "open",
+   "website": "https://www.thegrosvenorarmsbrixton.com/",
+   "evidence": "Official site: \"local brewpub with 25 taps\", Sidney Rd Brixton (pub; brewing claim from own site, unverified elsewhere)"
+  },
+  "osm-n9394266492": {
+   "name": "The Hoxton Hound",
+   "status": "not_brewery",
+   "evidence": "Former Brewhouse & Kitchen Hoxton Hound; CAMRA: rebranded March 2025 when the brewhouse closed (https://camra.org.uk/pubs/hoxton-hound-bethnal-green-154700)"
+  },
+  "osm-n9394927910": {
+   "name": "Perivale Brewery",
+   "status": "open",
+   "website": "https://www.perivale.beer/",
+   "evidence": "Official site live with events; taproom at Horsenden Farm, Fri-Sun per CAMRA; no tours found"
+  },
+  "osm-n9394928620": {
+   "name": "Two Tribes Brewery",
+   "status": "open",
+   "website": "https://www.twotribes.co.uk/",
+   "evidence": "Official site live; Pubology/Square Meal list Campfire Taproom open; no closure found; seasonal winter closures of kitchen only"
+  },
+  "osm-n9394939303": {
+   "name": "Portobello Brewing",
+   "status": "open",
+   "website": "https://www.portobellobrewing.com/",
+   "evidence": "Site bot-blocked (403); CAMRA lists brewery Mitre Way W10; no tours/taproom info found"
+  },
+  "osm-n9394953792": {
+   "name": "The Park Brewery",
+   "status": "open",
+   "website": "https://www.theparkbrewery.com/",
+   "evidence": "Official site live; CAMRA: Park Brewery taproom, Unit 7 Hampden Rd Kingston; no regular tours found"
+  },
+  "osm-n9579395698": {
+   "name": "Kompassion Kombucha",
+   "status": "not_beer",
+   "evidence": "Kompassion is a kombucha producer (Londonist; hygiene record Wallis Rd 2019). https://londonist.com/london/best-of-london/what-to-drink-when-youre-not-drinking-the-best-zero-alcohol-london-brands"
+  },
+  "osm-n9809504208": {
+   "name": "ORA Brewing Company",
+   "status": "closed",
+   "evidence": "CAMRA: ORA announced it would cease brewing and operations at end Nov 2024, taproom closed (https://camra.org.uk/pubs/ora-brewing-taproom-london-124572); orabeer.com now redirects to a parked /lander page"
+  },
+  "osm-n9891375140": {
+   "name": "The Green Goddess",
+   "status": "unknown",
+   "website": "https://www.thegreengoddess.pub/",
+   "evidence": "Blackheath pub built around planned Common Rioters microbrewery; Jan 2025 review says on-site brewery not yet realised (https://www.pubsgalore.co.uk/); site self-describes as brewpub; not confirmed brewing"
+  },
+  "osm-n9962758030": {
+   "name": "BrewDog",
+   "status": "not_brewery",
+   "website": "https://drink.brewdog.com/uk/brewdog-waterloo",
+   "evidence": "BrewDog bar (BrewDog brews in Aberdeenshire). Time Out Mar 2026: Waterloo among sites kept by Tilray after 38 closures (sources conflict). https://www.timeout.com/uk/news/brewdog-is-closing-38-bars-across-the-uk-full-list-of-locations-shutting-030326"
+  },
+  "osm-n9980410170": {
+   "name": "Mash Paddle Brewery",
+   "status": "open",
+   "website": "https://www.mashpaddlebrewery.com/",
+   "brewDay": "https://www.mashpaddlebrewery.com/brewing-with-mash-paddle-brewery/",
+   "evidence": "Official site loads; taproom Enid St, brewing experiences for groups of 1-6 (4-5 hours)"
+  },
+  "osm-w1006732886": {
+   "name": "40ft Brewery",
+   "status": "open",
+   "website": "https://40ftbrewery.com/",
+   "evidence": "Official domain bot-blocked (403 challenge); CAMRA notes 40FT took over Hackney Brewery High Hill tap, Walthamstow 2025; no closure found"
+  },
+  "osm-w1013543384": {
+   "name": "Blondies Brewery",
+   "status": "unknown",
+   "evidence": "CAMRA lists opening hours; Time Out Apr 2025: licensing review after noise complaints, no closure confirmed; FSA inspection Jul 2025. https://www.timeout.com/london/news/east-london-favourite-blondies-brewery-could-be-forced-to-close-after-noise-complaints-041425"
+  },
+  "osm-w1018511173": {
+   "name": "Brewhouse & Kitchen Highbury",
+   "status": "open",
+   "website": "https://brewhouseandkitchen.com/venue/highbury",
+   "brewDay": "https://brewhouseandkitchen.com/experiences/brewery-experience-day",
+   "evidence": "Official venue page loads: Highbury brewpub with Brewery Experience Day"
+  },
+  "osm-w1026985201": {
+   "name": "Mammoth Beer",
+   "status": "closed",
+   "evidence": "Mammoth closed its brewery Nov 2024 and taproom weeks later (Desdemoor). https://desdemoor.co.uk/mammoth-beer/"
+  },
+  "osm-w1032398455": {
+   "name": "Sambrook’s Brewery",
+   "status": "open",
+   "website": "https://www.sambrooksbrewery.co.uk",
+   "tours": "https://www.sambrooksbrewery.co.uk/pages/tours",
+   "brewDay": "https://www.sambrooksbrewery.co.uk/pages/tours#brewer-for-the-day",
+   "evidence": "Homepage bot-blocked (403) but /pages/tours returns 200 listing Heritage Centre tours, Tasting & Tour Experience and Brewer For The Day; address is Ram Quarter, Wandsworth"
+  },
+  "osm-w1108028658": {
+   "name": "Muswell Hillbilly Brewers",
+   "status": "open",
+   "website": "https://www.muswellhillbillybrewers.co.uk/",
+   "evidence": "Official site live with beers/events/the-brewery pages; CAMRA lists taproom Thu-Sun, 14 Avenue Mews. CAMRA brewery page links a \"Brewery Tour\" but no verified page"
+  },
+  "osm-w1182358157": {
+   "name": "Sambrook's Brewery Taproom",
+   "status": "duplicate",
+   "duplicateOf": "osm-w1032398455",
+   "evidence": "Sambrook's taproom on same site (Ram Quarter, Wandsworth)"
+  },
+  "osm-w1235590999": {
+   "name": "Hackney Brewery",
+   "status": "closed",
+   "evidence": "Hackney Brewery closed its Walthamstow (High Hill) tap March/April 2025 amid council dispute. https://londondrinker.camra.org.uk/wordpress/index.php/2025/05/27/goodbye-to-hackney-brewery/"
+  },
+  "osm-w1245783602": {
+   "name": "Gipsy Hill Brewery and Taproom",
+   "status": "open",
+   "website": "https://gipsyhillbrew.com/bar/the-taproom",
+   "evidence": "Official taproom page loads (200); Gipsy Hill SE27. Tours: DesignMyNight listing linked from gipsyhillbrew.com homepage. https://gipsyhillbrew.com/bar/the-taproom"
+  },
+  "osm-w1298834057": {
+   "name": "Hop Inn Micropub",
+   "status": "not_brewery",
+   "website": "https://www.hopinnhornchurch.com/",
+   "evidence": "Micropub with guest cask ales/cider (CAMRA), no on-site brewing. https://camra.org.uk/pubs/hop-inn-hornchurch-163987"
+  },
+  "osm-w1360397272": {
+   "name": "Tap East",
+   "status": "open",
+   "website": "https://www.tapeast.co.uk/",
+   "evidence": "Official site live; CAMRA 2025 award listing; no closure found"
+  },
+  "osm-w1388540195": {
+   "name": "Signature Brew",
+   "status": "open",
+   "website": "https://www.signaturebrew.co.uk/",
+   "evidence": "AAA Brewery Tours page 200 (incl. Christmas tours); one search snippet said tours may be paused so confirm availability. No brew day found"
+  },
+  "osm-w142390004": {
+   "name": "The White Hart",
+   "status": "not_brewery",
+   "evidence": "White Hart Whitechapel: One Mile End brewery moved to Tottenham; pub is McMullens since 2022 (https://camra.org.uk/pubs/white-hart-london-155008)"
+  },
+  "osm-w205143239": {
+   "name": "The Lamb Brewery",
+   "status": "not_brewery",
+   "evidence": "Chiswick pub; microbrewery sold Oct 2013, now ordinary pub (https://desdemoor.co.uk/lamb-w4/; https://brentfordandchiswicklhs.org.uk/?p=6659)"
+  },
+  "osm-w205600627": {
+   "name": "Brockley Brewery",
+   "status": "open",
+   "website": "https://www.brockleybrewery.co.uk/",
+   "evidence": "Official site loads: Harcourt Rd and Hither Green taprooms; CAMRA: brewing at Harcourt Rd stopped Sept 2024, production at Hither Green. Brew classes only seen in 2018 blog, no live page"
+  },
+  "osm-w24034913": {
+   "name": "Fuller's (Griffin Brewery)",
+   "status": "open",
+   "website": "https://www.fullersbrewery.co.uk/",
+   "tours": "https://www.fullersbrewery.co.uk/pages/brewery-tours",
+   "evidence": "Fuller's Griffin Brewery, Chiswick; official brewery-tours page fetched 200"
+  },
+  "osm-w275292695": {
+   "name": "The Harrison",
+   "status": "not_brewery",
+   "evidence": "Hotel/gastropub serving other brewers (https://camra.org.uk/pubs/harrison-pub-london-125470)"
+  },
+  "osm-w288810940": {
+   "name": "Beavertown Brewery",
+   "status": "open",
+   "website": "https://www.beavertownbrewery.co.uk/tap-room/",
+   "evidence": "Beavertown venues page lists Taproom at Mill Mead Rd N17 (bot-blocked 403 on homepage but venues page fetched 200); CAMRA 2024 listed as closed long term (conflict)"
+  },
+  "osm-w291698477": {
+   "name": "Wild IS Earth Kombucha Microbrewery",
+   "status": "not_beer",
+   "evidence": "Kombucha microbrewery and botanical bar, Kentish Town (https://wildisearth.com/)"
+  },
+  "osm-w293285859": {
+   "name": "Saint Monday",
+   "status": "open",
+   "website": "https://www.saintmondaybrewery.uk/",
+   "evidence": "Official site live with opening hours; tour listing on DesignMyNight (200) is a 2024 event so may be dated"
+  },
+  "osm-w342351899": {
+   "name": "Orbit Beers Brewery",
+   "status": "duplicate",
+   "duplicateOf": "osm-n3493582134",
+   "evidence": "Orbit brewery arches across Fielding St from the taproom; same venue"
+  },
+  "osm-w344529560": {
+   "name": "Howling Hops Brewery",
+   "status": "open",
+   "website": "https://www.howlinghops.co.uk/",
+   "evidence": "Official site loads (Howling Hops Brewery & Tank Bar, Tank Bar page); no closure found"
+  },
+  "osm-w412076101": {
+   "name": "East London Brewery",
+   "status": "open",
+   "website": "https://www.eastlondonbrewing.com/",
+   "evidence": "Walthamstow Echo Apr 2025: ELB agreed units on Lockwood Way; CAMRA: taproom soft-launched May 2026. Domain bot-blocked (403). https://walthamforestecho.co.uk/2025/04/04/east-london-brewing-co-to-open-blackhorse-road-taproom/"
+  },
+  "osm-w429848449": {
+   "name": "Camden Town Brewery",
+   "status": "open",
+   "website": "https://camdentownbrewery.com/pages/visit-us",
+   "tours": "https://camdentownbrewery.com/pages/brewery-tours",
+   "evidence": "Camden Town Brewery Kentish Town brewery + beer hall; official brewery-tours page fetched 200 (bot challenge on some pages); VisitLondon lists tours Sun-Fri. https://www.visitlondon.com/things-to-do/place/49244323-camden-town-brewery-tasting-and-tour"
+  },
+  "osm-w430437501": {
+   "name": "Inkspot Brewery",
+   "status": "open",
+   "website": "https://www.theinkspotbrewery.com/",
+   "evidence": "Official site loads (Inkspot, Streatham Rookery, brewing since 2018)"
+  },
+  "osm-w451564160": {
+   "name": "The Earl of Camden",
+   "status": "not_brewery",
+   "evidence": "Stonegate pub, no brewing (https://camra.org.uk/pubs/earl-of-camden-london-125201)"
+  },
+  "osm-w454553582": {
+   "name": "The Five Points Brewery & Taproom",
+   "status": "open",
+   "website": "https://fivepointsbrewing.co.uk/pubs/mare-street-taproom/",
+   "tours": "https://www.designmynight.com/london/bars/hackney/the-five-points-brewing-company-mare-street-taproom/the-five-points-brewery-tours-and-tastings",
+   "evidence": "Official site bot-blocked (403); brewery tour & tasting listing on DesignMyNight (200, redirects to taproom-and-courtyard slug)"
+  },
+  "osm-w458113481": {
+   "name": "Brick Brewery",
+   "status": "open",
+   "evidence": "Brick taproom still trading 2025 (Desdemoor) but brewery in administration 2023 and brewing moved to Black Sheep, Yorkshire; no longer brews in London. https://breweryhistory.com/wiki/index.php/Brick_Brewery"
+  },
+  "osm-w478028238": {
+   "name": "Mondo Brewing Company",
+   "status": "open",
+   "website": "https://www.mondobeer.com/",
+   "evidence": "Official site has Taproom page; Battersea brewery+taproom (https://www.mondobeer.com/); CAMRA lists taproom Wed-Sat"
+  },
+  "osm-w485638354": {
+   "name": "Guinness Open Gate Brewery London",
+   "status": "open",
+   "website": "https://opengatelondon.guinness.com/en",
+   "tours": "https://opengatelondon.guinness.com/en/tours",
+   "evidence": "Official site: Guinness Open Gate Brewery Covent Garden with tours and experiences (fetched 200)"
+  },
+  "osm-w491823997": {
+   "name": "Mercato Metropolitano",
+   "status": "unknown",
+   "website": "https://mercatometropolitano.com/",
+   "evidence": "German Kraft Brewery (Mercato Elephant & Castle) announced final summer 2026 before site closes (https://beertoday.co.uk/2026/03/17/german-kraft-brewery-0326/); Mercato site still lists E&C (https://mercatometropolitano.com/locations/); actual closure not confirmed"
+  },
+  "osm-w551191105": {
+   "name": "Gipsy Hill Brewing Company",
+   "status": "duplicate",
+   "duplicateOf": "osm-w1245783602",
+   "website": "https://gipsyhillbrew.com/",
+   "evidence": "Same site as Gipsy Hill taproom row (Hamilton Rd SE27); brewery homepage https://gipsyhillbrew.com/"
+  },
+  "osm-w558371976": {
+   "name": "Hammerton Brewery",
+   "status": "open",
+   "evidence": "CAMRA listing updated Aug 2025: taproom Thu-Sun; no closure found; no official site found. https://camra.org.uk/pubs/hammerton-brewery-taproom-barnsbury-124600"
+  },
+  "osm-w591051705": {
+   "name": "Antic Brewery",
+   "status": "not_brewery",
+   "evidence": "No evidence of any Antic Brewery in Peckham/Camberwell; Antic is a pub company. https://londonist.com/london/drink/11-of-the-best-antic-pubs-in-london"
+  },
+  "osm-w596687021": {
+   "name": "Kanpai",
+   "status": "not_beer",
+   "website": "https://kanpai.london/",
+   "evidence": "Kanpai London Craft Sake Brewery; sake tastings and brewing experiences (fetched 200)"
+  },
+  "osm-w612160020": {
+   "name": "Twickenham Fine Ales",
+   "status": "open",
+   "website": "https://www.twickenham-fine-ales.co.uk/",
+   "tours": "https://www.twickenham-fine-ales.co.uk/tour",
+   "evidence": "Official site live; /tour page 200, \"Come on a brewery tour - find out how beer is made\""
+  },
+  "osm-w65658313": {
+   "name": "Wolfpack",
+   "status": "open",
+   "website": "https://wolfpackbars.com/queens-park",
+   "evidence": "Official site live; Queens Park bar/taproom (CAMRA: keg-only own lager plus guests); whether it brews on site not verified"
+  },
+  "osm-w680100748": {
+   "name": "Camden Town Brewery",
+   "status": "not_public",
+   "evidence": "Camden Town production brewery, Navigation Park, Morson Rd, Enfield (AB InBev); not a public venue. https://desdemoor.co.uk/?p=6359"
+  },
+  "osm-w741955712": {
+   "name": "Beavertown Brewery",
+   "status": "not_public",
+   "evidence": "Beavertown production brewery, Enfield (registered office Ponders End); not a public venue, separate from Tottenham Hale taproom. https://www.beavertownbrewery.co.uk/tap-room/"
+  },
+  "osm-w810816356": {
+   "name": "Pinnora Brewing",
+   "status": "open",
+   "website": "https://pinnorabrewing.com",
+   "evidence": "Site bot-blocked (403); brewery at Pinner HA5 (not Ruislip), production only, \"no visitors\" per Des de Moor (https://desdemoor.co.uk/tag/pinnora); no taproom/tours"
+  },
+  "osm-w960205640": {
+   "name": "Wimbledon Brewery",
+   "status": "open",
+   "website": "https://www.wimbledonbrewery.com/",
+   "tours": "https://www.designmynight.com/uk/whats-on/walks-tours/wimbledon-brewery-tour",
+   "evidence": "Official site bot-blocked (403); Wimbledon Brewery Tour listing 200 with dates from Feb 2027; taproom Sat/Fri-Sun"
+  },
+  "osm-w99379796": {
+   "name": "Mikkeller Brewpub London",
+   "status": "open",
+   "website": "https://www.mikkeller.com/locations/mikkeller-brewpub-london",
+   "evidence": "Official Mikkeller locations page lists Brewpub London, 37-39 Exmouth Market, with taps and booking links; no tours/brew day page found"
+  }
+ }
+}
