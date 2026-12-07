@@ -4,8 +4,8 @@ import { safeJson } from '../lib/safeJson';
 import { beerStyles } from '../data/knowledge';
 import breweries from '../../public/data/breweries.json';
 const districts = [...new Set(breweries.map((x) => x.district).filter((x): x is string => !!x))].sort();
-const slim = breweries.map(({ id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay }) => ({
-  id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay,
+const slim = breweries.map(({ id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay, image }) => ({
+  id, name, lat, lon, kind, district, street, website, openingHours, beerMile, realAle, tours, brewDay, image,
 }));
 const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
 const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${unit}`;
@@ -65,7 +65,8 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
   <script>
     import { makeMap, L, tip } from '../lib/map';
     import { isStamped, stamp, getState, bindXP, addXP, isHttpUrl } from '../lib/state';
-    interface B { id: string; name: string; lat: number; lon: number; kind: string; district: string | null; street: string | null; website: string | null; openingHours: string | null; beerMile: boolean; realAle: boolean; tours: string | null; brewDay: string | null }
+    import { photoFigure, type Photo } from '../lib/photo';
+    interface B { id: string; name: string; lat: number; lon: number; kind: string; district: string | null; street: string | null; website: string | null; openingHours: string | null; beerMile: boolean; realAle: boolean; tours: string | null; brewDay: string | null; image: Photo | null }
     const data = JSON.parse(document.getElementById('b-data')!.textContent!) as B[];
     const map = makeMap(document.getElementById('map')!, [51.505, -0.09], 11);
     const layer = L.layerGroup().addTo(map);
@@ -81,6 +82,8 @@ const rng = (r: readonly [number, number], unit = '') => `${r[0]}–${r[1]}${uni
 
     const popup = (b: B): HTMLElement => {
       const el = document.createElement('div');
+      const fig = photoFigure(b.image, b.name);
+      if (fig) el.append(fig);
       const h = document.createElement('strong'); h.textContent = b.name; el.append(h);
       const p = document.createElement('div');
       p.textContent = [b.kind === 'taproom' ? 'Taproom' : 'Brewery', b.district, b.street, b.beerMile ? 'Beer Mile' : '', b.realAle ? 'Real ale' : ''].filter(Boolean).join(' · ');

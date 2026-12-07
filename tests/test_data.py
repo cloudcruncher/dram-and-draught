@@ -9,6 +9,9 @@ from build_data import (  # noqa: E402
     DROP_VENUE_STATUSES,
     KNOWN_VISITOR_CENTRES,
     VENUE_CHECKS,
+    commons_file,
+    commons_image,
+    is_free_licence,
     in_scotland,
     region_of,
 )
@@ -172,3 +175,64 @@ def test_overpass_rejects_partial_mirror_answer(tmp_path, monkeypatch):
     monkeypatch.setattr(build_data, "get_json", lambda url, body: next(answers))
     assert len(build_data.overpass("q", "x")) == 98  # 80 rejected as partial, next mirror's 98 accepted
     assert len(json.loads((tmp_path / "x.json").read_text())["elements"]) == 98
+
+
+IMAGE_HOSTS = ("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")
+
+
+def test_images_are_free_credited_commons_files():
+    rows = load("distilleries.json") + load("breweries.json")
+    images = [r["image"] for r in rows if r.get("image")]
+    assert len(images) >= 100, "Commons lookup lost most photos: check the pipeline log"
+    for i in images:
+        assert i["src"].startswith(IMAGE_HOSTS) and "utm_" not in i["src"]
+        assert i["page"].startswith("https://commons.wikimedia.org/wiki/File:")
+        assert i["credit"] and "<" not in i["credit"]
+        assert is_free_licence(i["licence"]), i["licence"]
+        assert i["credit"] != "Wikimedia Commons contributor"
+        assert i["width"] and i["height"]
+    assert any(s["name"].startswith("Wikimedia Commons") for s in load("meta.json")["sources"])
+
+
+def test_commons_file_names():
+    assert commons_file("http://commons.wikimedia.org/wiki/Special:FilePath/Talisker%20Distillery.jpg") == "Talisker Distillery.jpg"
+    assert commons_file("File:43a_Vanbrugh_Park_London.jpg") == "43a Vanbrugh Park London.jpg"
+    assert commons_file("https://orbitbeers.com/pages/taproom") is None
+    assert commons_file("File:Diagram.svg") is None
+    assert commons_file(None) is None
+    assert commons_file("https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X_y.jpg/800px-X_y.jpg") == "X y.jpg"
+    assert commons_file("https://upload.wikimedia.org/wikipedia/en/a/ab/Local.jpg") is None
+    assert commons_file("https://evilwikimedia.org/wiki/File:X.jpg") is None
+
+
+def _info(licence, artist="<a href='x'>Anne</a> Burgess", host="thumb.wikimedia.org"):
+    return {
+        "thumburl": f"https://{host}/a/500px-X.jpg?utm_source=commons.wikimedia.org&utm_content=thumbnail",
+        "thumbwidth": 500, "thumbheight": 375,
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:X.jpg",
+        "extmetadata": {"LicenseShortName": {"value": licence}, "Artist": {"value": artist}},
+    }
+
+
+def test_commons_image_keeps_only_free_licences():
+    img = commons_image(_info("CC BY-SA 2.0"))
+    assert img["credit"] == "Anne Burgess" and img["src"].endswith("500px-X.jpg")
+    assert commons_image(_info("CC BY-SA 3.0 de")) and commons_image(_info("Public domain"))
+    assert commons_image(_info("CC0"))["credit"] == "Anne Burgess"
+    # GFDL needs its full text shipped with the image; fair use and unknown licences are not free to reuse.
+    for bad in ("GFDL", "Fair use", "", "CC BY-NC 2.0", "CC BY-ND 4.0", "CC BY NC", "CC BY-SA NC",
+                "cc by nd", "CC BY-SA 4.0 nc", "CC BY 2.0 notforcommercialuse", "PD fair use", "pd non-free"):
+        assert commons_image(_info(bad)) is None, bad
+    assert commons_image(_info("CC BY 4.0", host="evil.example")) is None
+
+
+def test_commons_image_credit_rules():
+    info = _info("CC BY-SA 3.0", artist="")
+    info["extmetadata"]["AttributionRequired"] = {"value": "true"}
+    assert commons_image(info) is None, "no invented credit when attribution is required"
+    info["extmetadata"]["Attribution"] = {"value": "Photo &#169; Jos&eacute; <b>Ruiz</b>"}
+    assert commons_image(info)["credit"] == "Photo © José Ruiz"
+    pd = _info("Public domain", artist="")
+    assert commons_image(pd)["credit"] == "Wikimedia Commons"
+    info["extmetadata"]["LicenseUrl"] = {"value": "https://example.com/terms"}
+    assert commons_image(info)["licenceUrl"] is None

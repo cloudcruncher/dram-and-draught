@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06",
+ "built": "2026-12-07",
  "counts": {
   "distilleries": 222,
   "breweries": 78
@@ -16,6 +16,12 @@
    "licence": "ODbL 1.0",
    "url": "https://www.openstreetmap.org/copyright",
    "used_for": "London breweries and taprooms; distillery visitor-centre tags"
+  },
+  {
+   "name": "Wikimedia Commons contributors",
+   "licence": "Free licences, credited per image",
+   "url": "https://commons.wikimedia.org/",
+   "used_for": "Distillery and brewery photos; author and licence shown with each photo"
   }
  ],
  "notes": "Whisky regions are derived from location with a few named overrides; a brewery listed in OpenStreetMap may have closed. Prices are never scraped: shop links open retailer searches."

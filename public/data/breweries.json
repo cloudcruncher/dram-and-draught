@@ -13,7 +13,8 @@
   "realAle": false,
   "tours": "https://www.3locksbeer.com/brewery-tour",
   "brewDay": null,
-  "slug": "3-locks-brewing-company"
+  "slug": "3-locks-brewing-company",
+  "image": null
  },
  {
   "id": "osm-w1006732886",
@@ -29,7 +30,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "40ft-brewery"
+  "slug": "40ft-brewery",
+  "image": null
  },
  {
   "id": "osm-n2801520394",
@@ -45,7 +47,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "anspach-hobday"
+  "slug": "anspach-hobday",
+  "image": null
  },
  {
   "id": "osm-n12605423089",
@@ -61,7 +64,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "br3wery-craft-brewing-co"
+  "slug": "br3wery-craft-brewing-co",
+  "image": null
  },
  {
   "id": "osm-n6345003065",
@@ -77,7 +81,8 @@
   "realAle": false,
   "tours": "https://batterseabrew.co.uk/tours-tastings/",
   "brewDay": null,
-  "slug": "battersea-brewery"
+  "slug": "battersea-brewery",
+  "image": null
  },
  {
   "id": "osm-n6795775062",
@@ -93,7 +98,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "battersea-brewery"
+  "slug": "battersea-brewery",
+  "image": null
  },
  {
   "id": "osm-w288810940",
@@ -109,7 +115,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "beavertown-brewery"
+  "slug": "beavertown-brewery",
+  "image": null
  },
  {
   "id": "osm-n10077766402",
@@ -125,7 +132,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "belleville-brewing-co"
+  "slug": "belleville-brewing-co",
+  "image": null
  },
  {
   "id": "osm-n7803925157",
@@ -141,7 +149,8 @@
   "realAle": true,
   "tours": null,
   "brewDay": null,
-  "slug": "bexley-brewery"
+  "slug": "bexley-brewery",
+  "image": null
  },
  {
   "id": "osm-n9008509217",
@@ -157,7 +166,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "bianca-road-brew-co"
+  "slug": "bianca-road-brew-co",
+  "image": null
  },
  {
   "id": "osm-n10960884534",
@@ -173,7 +183,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "bird-house-brewery"
+  "slug": "bird-house-brewery",
+  "image": null
  },
  {
   "id": "osm-w1013543384",
@@ -189,7 +200,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "blondies-brewery"
+  "slug": "blondies-brewery",
+  "image": null
  },
  {
   "id": "osm-n14231910450",
@@ -205,7 +217,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "bohem-brewery"
+  "slug": "bohem-brewery",
+  "image": null
  },
  {
   "id": "osm-w1018511173",
@@ -221,7 +234,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": "https://brewhouseandkitchen.com/experiences/brewery-experience-day",
-  "slug": "brewhouse-kitchen-highbury"
+  "slug": "brewhouse-kitchen-highbury",
+  "image": null
  },
  {
   "id": "osm-w458113481",
@@ -237,7 +251,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "brick-brewery"
+  "slug": "brick-brewery",
+  "image": null
  },
  {
   "id": "osm-w205600627",
@@ -253,7 +268,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "brockley-brewery"
+  "slug": "brockley-brewery",
+  "image": null
  },
  {
   "id": "osm-w429848449",
@@ -269,7 +285,8 @@
   "realAle": true,
   "tours": "https://camdentownbrewery.com/pages/brewery-tours",
   "brewDay": null,
-  "slug": "camden-town-brewery"
+  "slug": "camden-town-brewery",
+  "image": null
  },
  {
   "id": "osm-n5018609833",
@@ -285,7 +302,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "clarkshaws-brewery"
+  "slug": "clarkshaws-brewery",
+  "image": null
  },
  {
   "id": "osm-n9008497216",
@@ -301,7 +319,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "cloudwater"
+  "slug": "cloudwater",
+  "image": null
  },
  {
   "id": "osm-n2296112253",
@@ -317,7 +336,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "crate-brewery-pizza"
+  "slug": "crate-brewery-pizza",
+  "image": null
  },
  {
   "id": "osm-n12154500676",
@@ -333,7 +353,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "drop-project-brewing"
+  "slug": "drop-project-brewing",
+  "image": null
  },
  {
   "id": "osm-w412076101",
@@ -349,7 +370,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "east-london-brewery"
+  "slug": "east-london-brewery",
+  "image": null
  },
  {
   "id": "osm-n11007684249",
@@ -365,7 +387,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "enid-street-tavern"
+  "slug": "enid-street-tavern",
+  "image": null
  },
  {
   "id": "osm-n7056928285",
@@ -381,7 +404,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "exale-taproom"
+  "slug": "exale-taproom",
+  "image": null
  },
  {
   "id": "osm-w24034913",
@@ -397,7 +421,16 @@
   "realAle": false,
   "tours": "https://www.fullersbrewery.co.uk/pages/brewery-tours",
   "brewDay": null,
-  "slug": "fuller-s-griffin-brewery"
+  "slug": "fuller-s-griffin-brewery",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/20210711_Griffin_Brewery_old_buildings.jpg/500px-20210711_Griffin_Brewery_old_buildings.jpg",
+   "width": 500,
+   "height": 218,
+   "page": "https://commons.wikimedia.org/wiki/File:20210711_Griffin_Brewery_old_buildings.jpg",
+   "credit": "Ian Alexander",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "osm-w1245783602",
@@ -413,7 +446,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "gipsy-hill-brewery-and-taproom"
+  "slug": "gipsy-hill-brewery-and-taproom",
+  "image": null
  },
  {
   "id": "osm-n12166844022",
@@ -429,7 +463,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "gravity-well-brewing"
+  "slug": "gravity-well-brewing",
+  "image": null
  },
  {
   "id": "osm-n8355222754",
@@ -445,7 +480,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "gravity-well-taproom"
+  "slug": "gravity-well-taproom",
+  "image": null
  },
  {
   "id": "osm-n11128539820",
@@ -461,7 +497,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "great-beyond-brewery"
+  "slug": "great-beyond-brewery",
+  "image": null
  },
  {
   "id": "osm-n9316184134",
@@ -477,7 +514,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "grosvenor-arms"
+  "slug": "grosvenor-arms",
+  "image": null
  },
  {
   "id": "osm-w485638354",
@@ -493,7 +531,8 @@
   "realAle": false,
   "tours": "https://opengatelondon.guinness.com/en/tours",
   "brewDay": null,
-  "slug": "guinness-open-gate-brewery-london"
+  "slug": "guinness-open-gate-brewery-london",
+  "image": null
  },
  {
   "id": "osm-n6900790806",
@@ -509,7 +548,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "hackney-church-brew-co"
+  "slug": "hackney-church-brew-co",
+  "image": null
  },
  {
   "id": "osm-w558371976",
@@ -525,7 +565,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "hammerton-brewery"
+  "slug": "hammerton-brewery",
+  "image": null
  },
  {
   "id": "osm-n4813283891",
@@ -541,7 +582,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "hiver-taproom"
+  "slug": "hiver-taproom",
+  "image": null
  },
  {
   "id": "osm-w344529560",
@@ -557,7 +599,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "howling-hops-brewery"
+  "slug": "howling-hops-brewery",
+  "image": null
  },
  {
   "id": "osm-n11020498904",
@@ -573,7 +616,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "husk-brewery-taproom"
+  "slug": "husk-brewery-taproom",
+  "image": null
  },
  {
   "id": "osm-w430437501",
@@ -589,7 +633,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "inkspot-brewery"
+  "slug": "inkspot-brewery",
+  "image": null
  },
  {
   "id": "osm-n3925313694",
@@ -605,7 +650,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": "https://www.londonbeerlab.com/beer-making-experiences",
-  "slug": "london-beer-lab"
+  "slug": "london-beer-lab",
+  "image": null
  },
  {
   "id": "osm-n11748601917",
@@ -621,7 +667,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "london-beer-lab"
+  "slug": "london-beer-lab",
+  "image": null
  },
  {
   "id": "osm-n9980410170",
@@ -637,7 +684,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": "https://www.mashpaddlebrewery.com/brewing-with-mash-paddle-brewery/",
-  "slug": "mash-paddle-brewery"
+  "slug": "mash-paddle-brewery",
+  "image": null
  },
  {
   "id": "osm-w491823997",
@@ -653,7 +701,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "mercato-metropolitano"
+  "slug": "mercato-metropolitano",
+  "image": null
  },
  {
   "id": "osm-w99379796",
@@ -669,7 +718,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "mikkeller-brewpub-london"
+  "slug": "mikkeller-brewpub-london",
+  "image": null
  },
  {
   "id": "osm-w478028238",
@@ -685,7 +735,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "mondo-brewing-company"
+  "slug": "mondo-brewing-company",
+  "image": null
  },
  {
   "id": "osm-w1108028658",
@@ -701,7 +752,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "muswell-hillbilly-brewers"
+  "slug": "muswell-hillbilly-brewers",
+  "image": null
  },
  {
   "id": "osm-n7040675187",
@@ -717,7 +769,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "neckstamper-brewing"
+  "slug": "neckstamper-brewing",
+  "image": null
  },
  {
   "id": "osm-n3493582134",
@@ -733,7 +786,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "orbit-beers-brewery-tap-room"
+  "slug": "orbit-beers-brewery-tap-room",
+  "image": null
  },
  {
   "id": "osm-n9394927910",
@@ -749,7 +803,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "perivale-brewery"
+  "slug": "perivale-brewery",
+  "image": null
  },
  {
   "id": "osm-n2252043085",
@@ -765,7 +820,8 @@
   "realAle": false,
   "tours": "https://www.designmynight.com/london/bars/walthamstow/pillars-brewery/pillars-brewery-tour-tasting-afternoon",
   "brewDay": null,
-  "slug": "pillars-brewery"
+  "slug": "pillars-brewery",
+  "image": null
  },
  {
   "id": "osm-w810816356",
@@ -781,7 +837,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "pinnora-brewing"
+  "slug": "pinnora-brewing",
+  "image": null
  },
  {
   "id": "osm-n9394939303",
@@ -797,7 +854,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "portobello-brewing"
+  "slug": "portobello-brewing",
+  "image": null
  },
  {
   "id": "osm-n6939589391",
@@ -813,7 +871,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "pressure-drop"
+  "slug": "pressure-drop",
+  "image": null
  },
  {
   "id": "osm-n10727737705",
@@ -829,7 +888,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "pretty-decent-beer-co-london"
+  "slug": "pretty-decent-beer-co-london",
+  "image": null
  },
  {
   "id": "osm-n12616619501",
@@ -845,7 +905,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "redemption-brewing-co"
+  "slug": "redemption-brewing-co",
+  "image": null
  },
  {
   "id": "osm-w293285859",
@@ -861,7 +922,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "saint-monday"
+  "slug": "saint-monday",
+  "image": null
  },
  {
   "id": "osm-w1032398455",
@@ -877,7 +939,8 @@
   "realAle": false,
   "tours": "https://www.sambrooksbrewery.co.uk/pages/tours",
   "brewDay": "https://www.sambrooksbrewery.co.uk/pages/tours#brewer-for-the-day",
-  "slug": "sambrook-s-brewery"
+  "slug": "sambrook-s-brewery",
+  "image": null
  },
  {
   "id": "osm-w1388540195",
@@ -893,7 +956,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "signature-brew"
+  "slug": "signature-brew",
+  "image": null
  },
  {
   "id": "osm-n8952518733",
@@ -909,7 +973,8 @@
   "realAle": false,
   "tours": "https://theoriginalsmallbeer.com/pages/taproom-brewery-tours",
   "brewDay": null,
-  "slug": "small-beer-brew-co"
+  "slug": "small-beer-brew-co",
+  "image": null
  },
  {
   "id": "osm-n12960684301",
@@ -925,7 +990,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "southey-brewery-and-tap-room"
+  "slug": "southey-brewery-and-tap-room",
+  "image": null
  },
  {
   "id": "osm-n4470034364",
@@ -941,7 +1007,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "southwark-brewing"
+  "slug": "southwark-brewing",
+  "image": null
  },
  {
   "id": "osm-n11089170006",
@@ -957,7 +1024,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "supercute-brewhouse"
+  "slug": "supercute-brewhouse",
+  "image": null
  },
  {
   "id": "osm-w1360397272",
@@ -973,7 +1041,8 @@
   "realAle": true,
   "tours": null,
   "brewDay": null,
-  "slug": "tap-east"
+  "slug": "tap-east",
+  "image": null
  },
  {
   "id": "osm-n7398105829",
@@ -989,7 +1058,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-barrel-project"
+  "slug": "the-barrel-project",
+  "image": null
  },
  {
   "id": "osm-n2341125350",
@@ -1005,7 +1075,8 @@
   "realAle": true,
   "tours": null,
   "brewDay": null,
-  "slug": "the-bohemia"
+  "slug": "the-bohemia",
+  "image": null
  },
  {
   "id": "osm-n5798900528",
@@ -1021,7 +1092,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-dial"
+  "slug": "the-dial",
+  "image": null
  },
  {
   "id": "osm-w454553582",
@@ -1037,7 +1109,8 @@
   "realAle": false,
   "tours": "https://www.designmynight.com/london/bars/hackney/the-five-points-brewing-company-mare-street-taproom/the-five-points-brewery-tours-and-tastings",
   "brewDay": null,
-  "slug": "the-five-points-brewery-taproom"
+  "slug": "the-five-points-brewery-taproom",
+  "image": null
  },
  {
   "id": "osm-n8263743019",
@@ -1053,7 +1126,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-goodness-brewing-company"
+  "slug": "the-goodness-brewing-company",
+  "image": null
  },
  {
   "id": "osm-n9891375140",
@@ -1069,7 +1143,16 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-green-goddess"
+  "slug": "the-green-goddess",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/43a_Vanbrugh_Park_London.jpg/500px-43a_Vanbrugh_Park_London.jpg",
+   "width": 500,
+   "height": 441,
+   "page": "https://commons.wikimedia.org/wiki/File:43a_Vanbrugh_Park_London.jpg",
+   "credit": "Ricardalovesmonuments",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "osm-n2058478123",
@@ -1085,7 +1168,16 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-kernel-brewery"
+  "slug": "the-kernel-brewery",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/The_Kernel_Imperial_Brown_Stout.jpg/500px-The_Kernel_Imperial_Brown_Stout.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Kernel_Imperial_Brown_Stout.jpg",
+   "credit": "Dennis van Zuijlekom",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "osm-n9006872322",
@@ -1101,7 +1193,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-outpost"
+  "slug": "the-outpost",
+  "image": null
  },
  {
   "id": "osm-n8707334318",
@@ -1117,7 +1210,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-owl-and-the-pussycat"
+  "slug": "the-owl-and-the-pussycat",
+  "image": null
  },
  {
   "id": "osm-n9394953792",
@@ -1133,7 +1227,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "the-park-brewery"
+  "slug": "the-park-brewery",
+  "image": null
  },
  {
   "id": "osm-w612160020",
@@ -1149,7 +1244,8 @@
   "realAle": false,
   "tours": "https://www.twickenham-fine-ales.co.uk/tour",
   "brewDay": null,
-  "slug": "twickenham-fine-ales"
+  "slug": "twickenham-fine-ales",
+  "image": null
  },
  {
   "id": "osm-n9394928620",
@@ -1165,7 +1261,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "two-tribes-brewery"
+  "slug": "two-tribes-brewery",
+  "image": null
  },
  {
   "id": "osm-n9026571820",
@@ -1181,7 +1278,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "villages"
+  "slug": "villages",
+  "image": null
  },
  {
   "id": "osm-n11545207226",
@@ -1197,7 +1295,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "werewolf-beer"
+  "slug": "werewolf-beer",
+  "image": null
  },
  {
   "id": "osm-w960205640",
@@ -1213,7 +1312,8 @@
   "realAle": false,
   "tours": "https://www.designmynight.com/uk/whats-on/walks-tours/wimbledon-brewery-tour",
   "brewDay": null,
-  "slug": "wimbledon-brewery"
+  "slug": "wimbledon-brewery",
+  "image": null
  },
  {
   "id": "osm-w65658313",
@@ -1229,7 +1329,8 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "wolfpack"
+  "slug": "wolfpack",
+  "image": null
  },
  {
   "id": "osm-n10280308628",
@@ -1245,6 +1346,7 @@
   "realAle": false,
   "tours": null,
   "brewDay": null,
-  "slug": "zero-degrees"
+  "slug": "zero-degrees",
+  "image": null
  }
 ]

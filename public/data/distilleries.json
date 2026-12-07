@@ -13,7 +13,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "8-doors"
+  "slug": "8-doors",
+  "image": null
  },
  {
   "id": "Q306439",
@@ -29,7 +30,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "abbeyhill"
+  "slug": "abbeyhill",
+  "image": null
  },
  {
   "id": "Q131314113",
@@ -47,7 +49,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "aberargie"
+  "slug": "aberargie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Morrison_Distillery%2C_Aberargie_-_geograph.org.uk_-_7099187.jpg/500px-Morrison_Distillery%2C_Aberargie_-_geograph.org.uk_-_7099187.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Morrison_Distillery,_Aberargie_-_geograph.org.uk_-_7099187.jpg",
+   "credit": "Morrison Distillery, Aberargie by Richard Webb",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q319559",
@@ -65,7 +76,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "aberfeldy"
+  "slug": "aberfeldy",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Aberfeldy-2.jpg/500px-Aberfeldy-2.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Aberfeldy-2.jpg",
+   "credit": "user:Garrit",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q319639",
@@ -83,7 +103,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "aberlour"
+  "slug": "aberlour",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Aberlour_Distillery_2.JPG/500px-Aberlour_Distillery_2.JPG",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Aberlour_Distillery_2.JPG",
+   "credit": "my friend, Y. Kohno",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q976761",
@@ -99,7 +128,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "abhainn-dearg"
+  "slug": "abhainn-dearg",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_Abhainn_Dearg_Distillery_-_geograph.org.uk_-_1522759.jpg/500px-The_Abhainn_Dearg_Distillery_-_geograph.org.uk_-_1522759.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Abhainn_Dearg_Distillery_-_geograph.org.uk_-_1522759.jpg",
+   "credit": "Tom Richardson",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q4682070",
@@ -115,7 +153,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "adelphi-whisky"
+  "slug": "adelphi-whisky",
+  "image": null
  },
  {
   "id": "Q116776688",
@@ -131,7 +170,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ailsa-bay"
+  "slug": "ailsa-bay",
+  "image": null
  },
  {
   "id": "Q2640213",
@@ -147,7 +187,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "albyn"
+  "slug": "albyn",
+  "image": null
  },
  {
   "id": "Q1483783",
@@ -163,7 +204,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "alloa"
+  "slug": "alloa",
+  "image": null
  },
  {
   "id": "Q280576",
@@ -179,7 +221,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "allt-a-bhainne"
+  "slug": "allt-a-bhainne",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Allt-a-Bhainne_Distillery.jpg/500px-Allt-a-Bhainne_Distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Allt-a-Bhainne_Distillery.jpg",
+   "credit": "Ingo Wölbern",
+   "licence": "Public domain",
+   "licenceUrl": null
+  }
  },
  {
   "id": "Q564499",
@@ -195,7 +246,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "annandale"
+  "slug": "annandale",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Annandale_Distillery%2C_Annan%2C_Dumfries_%26_Galloway._View_from_the_main_road.jpg/500px-Annandale_Distillery%2C_Annan%2C_Dumfries_%26_Galloway._View_from_the_main_road.jpg",
+   "width": 500,
+   "height": 240,
+   "page": "https://commons.wikimedia.org/wiki/File:Annandale_Distillery,_Annan,_Dumfries_%26_Galloway._View_from_the_main_road.jpg",
+   "credit": "Rosser1954",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q110897663",
@@ -211,7 +271,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "arbikie"
+  "slug": "arbikie",
+  "image": null
  },
  {
   "id": "Q274",
@@ -229,7 +290,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "ardbeg"
+  "slug": "ardbeg",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Ardbeg_whiskybrennerei_islay_schottland_16.06.2007.JPG/500px-Ardbeg_whiskybrennerei_islay_schottland_16.06.2007.JPG",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ardbeg_whiskybrennerei_islay_schottland_16.06.2007.JPG",
+   "credit": "Rappilio",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q639631",
@@ -245,7 +315,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ardmore"
+  "slug": "ardmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ardmore_Distillery_-_geograph.org.uk_-_1275892.jpg/500px-Ardmore_Distillery_-_geograph.org.uk_-_1275892.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Ardmore_Distillery_-_geograph.org.uk_-_1275892.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q108702716",
@@ -261,7 +340,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "ardnahoe"
+  "slug": "ardnahoe",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ardnahoe_distillery_-_geograph.org.uk_-_6134780.jpg/500px-Ardnahoe_distillery_-_geograph.org.uk_-_6134780.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ardnahoe_distillery_-_geograph.org.uk_-_6134780.jpg",
+   "credit": "Ardnahoe distillery by Andrew Abbott",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q31159057",
@@ -277,7 +365,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ardnamurchan"
+  "slug": "ardnamurchan",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ardnamurchan_Distillery_-_established_2013_-_geograph.org.uk_-_5330534.jpg/500px-Ardnamurchan_Distillery_-_established_2013_-_geograph.org.uk_-_5330534.jpg",
+   "width": 500,
+   "height": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Ardnamurchan_Distillery_-_established_2013_-_geograph.org.uk_-_5330534.jpg",
+   "credit": "Ardnamurchan Distillery - established 2013 by Peter Moore",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q126526022",
@@ -293,7 +390,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ardross"
+  "slug": "ardross",
+  "image": null
  },
  {
   "id": "Q652573",
@@ -309,7 +407,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "argyll-whisky-distiller"
+  "slug": "argyll-whisky-distiller",
+  "image": null
  },
  {
   "id": "Q699163",
@@ -325,7 +424,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "arran"
+  "slug": "arran",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Arran_Distillery%2C_Lochranza_%2C_Isle_of_Arran.jpg/500px-Arran_Distillery%2C_Lochranza_%2C_Isle_of_Arran.jpg",
+   "width": 500,
+   "height": 344,
+   "page": "https://commons.wikimedia.org/wiki/File:Arran_Distillery,_Lochranza_,_Isle_of_Arran.jpg",
+   "credit": "paul birrell",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q758604",
@@ -343,7 +451,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "auchentoshan"
+  "slug": "auchentoshan",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Auchentoshan_distillery_-_geograph.org.uk_-_416504.jpg/500px-Auchentoshan_distillery_-_geograph.org.uk_-_416504.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Auchentoshan_distillery_-_geograph.org.uk_-_416504.jpg",
+   "credit": "Chris Gunns",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q110962166",
@@ -359,7 +476,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchinblae"
+  "slug": "auchinblae",
+  "image": null
  },
  {
   "id": "Q758615",
@@ -375,7 +493,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchnagie"
+  "slug": "auchnagie",
+  "image": null
  },
  {
   "id": "Q758617",
@@ -391,7 +510,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchorachan"
+  "slug": "auchorachan",
+  "image": null
  },
  {
   "id": "Q758618",
@@ -407,7 +527,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchroisk"
+  "slug": "auchroisk",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Auchroisk_Distillery.jpg/500px-Auchroisk_Distillery.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Auchroisk_Distillery.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q758621",
@@ -423,7 +552,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchtermuchty"
+  "slug": "auchtermuchty",
+  "image": null
  },
  {
   "id": "Q758626",
@@ -439,7 +569,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "auchtertool"
+  "slug": "auchtertool",
+  "image": null
  },
  {
   "id": "Q4821838",
@@ -457,7 +588,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "aultmore"
+  "slug": "aultmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Aultmore_Distillery_-_geograph.org.uk_-_1361885.jpg/500px-Aultmore_Distillery_-_geograph.org.uk_-_1361885.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Aultmore_Distillery_-_geograph.org.uk_-_1361885.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q804683",
@@ -473,7 +613,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "balblair"
+  "slug": "balblair",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Balblair.jpeg/500px-Balblair.jpeg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Balblair.jpeg",
+   "credit": "K. Schwebke",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  }
  },
  {
   "id": "Q805176",
@@ -489,7 +638,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ballechin"
+  "slug": "ballechin",
+  "image": null
  },
  {
   "id": "Q805469",
@@ -505,7 +655,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "balmenach"
+  "slug": "balmenach",
+  "image": null
  },
  {
   "id": "Q805853",
@@ -523,7 +674,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "balvenie"
+  "slug": "balvenie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Balvenie.jpg/500px-Balvenie.jpg",
+   "width": 500,
+   "height": 600,
+   "page": "https://commons.wikimedia.org/wiki/File:Balvenie.jpg",
+   "credit": "The original uploader was Cls With Attitude at English Wikipedia . ( Original text: en:User:Cls With Attitude )",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q982572",
@@ -539,7 +699,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "banff"
+  "slug": "banff",
+  "image": null
  },
  {
   "id": "Q806797",
@@ -555,7 +716,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "bankier"
+  "slug": "bankier",
+  "image": null
  },
  {
   "id": "Q816571",
@@ -573,7 +735,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "ben-nevis"
+  "slug": "ben-nevis",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Distillerie_Ben_Nevis.JPG/500px-Distillerie_Ben_Nevis.JPG",
+   "width": 500,
+   "height": 374,
+   "page": "https://commons.wikimedia.org/wiki/File:Distillerie_Ben_Nevis.JPG",
+   "credit": "Jousset",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q4886733",
@@ -589,7 +760,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "ben-wyvis"
+  "slug": "ben-wyvis",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ben_Wyvis_distillery_Alfred_Barnard.jpg/500px-Ben_Wyvis_distillery_Alfred_Barnard.jpg",
+   "width": 500,
+   "height": 369,
+   "page": "https://commons.wikimedia.org/wiki/File:Ben_Wyvis_distillery_Alfred_Barnard.jpg",
+   "credit": "Alfred Barnard (1837-1918)",
+   "licence": "Public domain",
+   "licenceUrl": null
+  }
  },
  {
   "id": "Q818147",
@@ -607,7 +787,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "benriach"
+  "slug": "benriach",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/BenRiach_Distillery_near_Elgin_-_geograph.org.uk_-_101015.jpg/500px-BenRiach_Distillery_near_Elgin_-_geograph.org.uk_-_101015.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:BenRiach_Distillery_near_Elgin_-_geograph.org.uk_-_101015.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q817801",
@@ -623,7 +812,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "benmore"
+  "slug": "benmore",
+  "image": null
  },
  {
   "id": "Q818145",
@@ -641,7 +831,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "benrinnes"
+  "slug": "benrinnes",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg/500px-Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Benrinnes_Distillery_-_geograph.org.uk_-_1070557.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q265437",
@@ -661,7 +860,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "benromach"
+  "slug": "benromach",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Benromach_distillery.jpg/500px-Benromach_distillery.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Benromach_distillery.jpg",
+   "credit": "The original uploader was Cls With Attitude at English Wikipedia . ( Original text: en:User:Cls With Attitude )",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q634538",
@@ -677,7 +885,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "bladnoch"
+  "slug": "bladnoch",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bladnoch_Distillery_-_geograph.org.uk_-_244136.jpg/500px-Bladnoch_Distillery_-_geograph.org.uk_-_244136.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Bladnoch_Distillery_-_geograph.org.uk_-_244136.jpg",
+   "credit": "Jonathan Wilkins",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q881152",
@@ -695,7 +912,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "blair-athol"
+  "slug": "blair-athol",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Blair_Athol_Distillery_-_geograph.org.uk_-_777286.jpg/500px-Blair_Athol_Distillery_-_geograph.org.uk_-_777286.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Blair_Athol_Distillery_-_geograph.org.uk_-_777286.jpg",
+   "credit": "Kenneth Allen",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q892022",
@@ -711,7 +937,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "bon-accord"
+  "slug": "bon-accord",
+  "image": null
  },
  {
   "id": "Q51905",
@@ -729,7 +956,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "bowmore"
+  "slug": "bowmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Morrison_Bowmore%2C_Islay.jpg/500px-Morrison_Bowmore%2C_Islay.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Morrison_Bowmore,_Islay.jpg",
+   "credit": "Mick Garatt",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q896414",
@@ -745,7 +981,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "bo-ness"
+  "slug": "bo-ness",
+  "image": null
  },
  {
   "id": "Q897183",
@@ -761,7 +998,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "braeval"
+  "slug": "braeval",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Braeval_Distillery_-_geograph.org.uk_-_2287000.jpg/500px-Braeval_Distillery_-_geograph.org.uk_-_2287000.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Braeval_Distillery_-_geograph.org.uk_-_2287000.jpg",
+   "credit": "Braeval Distillery by Dorothy Carse",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q744308",
@@ -779,7 +1025,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "brora"
+  "slug": "brora",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Brora_Distillery%2C_Clyne%2C_Highland.jpg/500px-Brora_Distillery%2C_Clyne%2C_Highland.jpg",
+   "width": 500,
+   "height": 295,
+   "page": "https://commons.wikimedia.org/wiki/File:Brora_Distillery,_Clyne,_Highland.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q51908",
@@ -795,7 +1050,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "bruichladdich"
+  "slug": "bruichladdich",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Distilleryview2.jpg/500px-Distilleryview2.jpg",
+   "width": 500,
+   "height": 296,
+   "page": "https://commons.wikimedia.org/wiki/File:Distilleryview2.jpg",
+   "credit": "Laddie09",
+   "licence": "Public domain",
+   "licenceUrl": null
+  }
  },
  {
   "id": "Q51910",
@@ -811,7 +1075,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "bunnahabhain"
+  "slug": "bunnahabhain",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bunnahabhain_Destillery.jpg/500px-Bunnahabhain_Destillery.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Bunnahabhain_Destillery.jpg",
+   "credit": "Eberhard Kaiser",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q1016822",
@@ -827,7 +1100,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "burnside"
+  "slug": "burnside",
+  "image": null
  },
  {
   "id": "Q1026576",
@@ -843,7 +1117,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "caledonian"
+  "slug": "caledonian",
+  "image": null
  },
  {
   "id": "Q1028371",
@@ -859,7 +1134,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "cambus"
+  "slug": "cambus",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bottle%2C_whiskey_%28AM_2014.24.39-2%29.jpg/500px-Bottle%2C_whiskey_%28AM_2014.24.39-2%29.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Bottle,_whiskey_(AM_2014.24.39-2).jpg",
+   "credit": "Auckland Museum",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
  },
  {
   "id": "Q1028809",
@@ -875,7 +1159,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "cameronbridge"
+  "slug": "cameronbridge",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Cameron_Bridge_Distillery_-_geograph.org.uk_-_96523.jpg/500px-Cameron_Bridge_Distillery_-_geograph.org.uk_-_96523.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Cameron_Bridge_Distillery_-_geograph.org.uk_-_96523.jpg",
+   "credit": "James Allan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1029621",
@@ -891,7 +1184,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "camlachie"
+  "slug": "camlachie",
+  "image": null
  },
  {
   "id": "Q1030634",
@@ -907,7 +1201,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "campbeltown"
+  "slug": "campbeltown",
+  "image": null
  },
  {
   "id": "Q1033569",
@@ -923,7 +1218,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "canonmills"
+  "slug": "canonmills",
+  "image": null
  },
  {
   "id": "Q51913",
@@ -941,7 +1237,8 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "caol-ila"
+  "slug": "caol-ila",
+  "image": null
  },
  {
   "id": "Q982998",
@@ -957,7 +1254,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "caperdonich"
+  "slug": "caperdonich",
+  "image": null
  },
  {
   "id": "Q893272",
@@ -975,7 +1273,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "cardhu"
+  "slug": "cardhu",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Cardhu.jpg/500px-Cardhu.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Cardhu.jpg",
+   "credit": "en:User:Cls With Attitude",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q1045394",
@@ -991,7 +1298,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "carsebridge"
+  "slug": "carsebridge",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Carsebridge%2C_Alloa_-_geograph.org.uk_-_79773.jpg/500px-Carsebridge%2C_Alloa_-_geograph.org.uk_-_79773.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Carsebridge,_Alloa_-_geograph.org.uk_-_79773.jpg",
+   "credit": "Kirsty Smith",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1103747",
@@ -1007,7 +1323,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "clydesdale"
+  "slug": "clydesdale",
+  "image": null
  },
  {
   "id": "Q108719335",
@@ -1023,7 +1340,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "clydeside"
+  "slug": "clydeside",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/The_Queen%27s_Dock_Pumping_House%2C_River_Clyde%2C_Glasgow%2C_Scotland.jpg/500px-The_Queen%27s_Dock_Pumping_House%2C_River_Clyde%2C_Glasgow%2C_Scotland.jpg",
+   "width": 500,
+   "height": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Queen%27s_Dock_Pumping_House,_River_Clyde,_Glasgow,_Scotland.jpg",
+   "credit": "Rosser1954",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q124932",
@@ -1041,7 +1367,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "clynelish"
+  "slug": "clynelish",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Clynelish_Distillery._-_panoramio.jpg/500px-Clynelish_Distillery._-_panoramio.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Clynelish_Distillery._-_panoramio.jpg",
+   "credit": "Alan Jamieson",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q1108023",
@@ -1057,7 +1392,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "coleburn"
+  "slug": "coleburn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Coleburn_Distillery_-_geograph.org.uk_-_59526.jpg/500px-Coleburn_Distillery_-_geograph.org.uk_-_59526.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Coleburn_Distillery_-_geograph.org.uk_-_59526.jpg",
+   "credit": "C A Millar",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1129333",
@@ -1073,7 +1417,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "convalmore"
+  "slug": "convalmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Convalmore_Distillery%2C_Dufftown._-_geograph.org.uk_-_162578.jpg/500px-Convalmore_Distillery%2C_Dufftown._-_geograph.org.uk_-_162578.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Convalmore_Distillery,_Dufftown._-_geograph.org.uk_-_162578.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q893266",
@@ -1089,7 +1442,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "cragganmore"
+  "slug": "cragganmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Cragganmore_Distillery_-_geograph.org.uk_-_1070541.jpg/500px-Cragganmore_Distillery_-_geograph.org.uk_-_1070541.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Cragganmore_Distillery_-_geograph.org.uk_-_1070541.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1138727",
@@ -1107,7 +1469,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "craigellachie"
+  "slug": "craigellachie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Craigellachie_Distillery_-_geograph.org.uk_-_3457835.jpg/500px-Craigellachie_Distillery_-_geograph.org.uk_-_3457835.jpg",
+   "width": 500,
+   "height": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:Craigellachie_Distillery_-_geograph.org.uk_-_3457835.jpg",
+   "credit": "Craigellachie Distillery by Peter Moore",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q3011845",
@@ -1123,7 +1494,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "daftmill"
+  "slug": "daftmill",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Daftmill_Gebaeude.JPG/500px-Daftmill_Gebaeude.JPG",
+   "width": 500,
+   "height": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Daftmill_Gebaeude.JPG",
+   "credit": "Lhinrich at German Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q258976",
@@ -1139,7 +1519,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dailuaine"
+  "slug": "dailuaine",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Dailuaine_Distillery_-_geograph.org.uk_-_6578.jpg/500px-Dailuaine_Distillery_-_geograph.org.uk_-_6578.jpg",
+   "width": 500,
+   "height": 256,
+   "page": "https://commons.wikimedia.org/wiki/File:Dailuaine_Distillery_-_geograph.org.uk_-_6578.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1157792",
@@ -1155,7 +1544,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dalaruan"
+  "slug": "dalaruan",
+  "image": null
  },
  {
   "id": "Q1157940",
@@ -1171,7 +1561,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dalintober"
+  "slug": "dalintober",
+  "image": null
  },
  {
   "id": "Q1157995",
@@ -1189,7 +1580,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "dallas-dhu"
+  "slug": "dallas-dhu",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dallas_Dhu_Distillery_-_geograph.org.uk_-_1275480.jpg/500px-Dallas_Dhu_Distillery_-_geograph.org.uk_-_1275480.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Dallas_Dhu_Distillery_-_geograph.org.uk_-_1275480.jpg",
+   "credit": "JThomas",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q893151",
@@ -1205,7 +1605,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "dalmore"
+  "slug": "dalmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Scotland_Alness_Dalmore_Distillery.jpg/500px-Scotland_Alness_Dalmore_Distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Scotland_Alness_Dalmore_Distillery.jpg",
+   "credit": "Wojsyl",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q25621852",
@@ -1221,7 +1630,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dalmunach"
+  "slug": "dalmunach",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Delmunach_Distillery_-_geograph.org.uk_-_6337317.jpg/500px-Delmunach_Distillery_-_geograph.org.uk_-_6337317.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Delmunach_Distillery_-_geograph.org.uk_-_6337317.jpg",
+   "credit": "Delmunach Distillery by Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q773797",
@@ -1239,7 +1657,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "dalwhinnie"
+  "slug": "dalwhinnie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Dalwhinnie_Distillery%2C_Dalwhinnie.jpg/500px-Dalwhinnie_Distillery%2C_Dalwhinnie.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Dalwhinnie_Distillery,_Dalwhinnie.jpg",
+   "credit": "Paul Store",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q5246792",
@@ -1255,7 +1682,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "deanston"
+  "slug": "deanston",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Deanston_Distillery_-_Doune%2C_Stirling%2C_Great_Britain.jpg/500px-Deanston_Distillery_-_Doune%2C_Stirling%2C_Great_Britain.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Deanston_Distillery_-_Doune,_Stirling,_Great_Britain.jpg",
+   "credit": "Eileen Henderson",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1206631",
@@ -1271,7 +1707,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "devanha"
+  "slug": "devanha",
+  "image": null
  },
  {
   "id": "Q133093312",
@@ -1287,7 +1724,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dornoch"
+  "slug": "dornoch",
+  "image": null
  },
  {
   "id": "Q1263993",
@@ -1305,7 +1743,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dufftown"
+  "slug": "dufftown",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Dufftown_distillery.jpg/500px-Dufftown_distillery.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Dufftown_distillery.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q181714",
@@ -1321,7 +1768,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dumbarton"
+  "slug": "dumbarton",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Dumbarton_distillery.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Dumbarton_distillery.jpg",
+   "credit": "Eddie Mackinnon",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1536262",
@@ -1337,7 +1793,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dundashill"
+  "slug": "dundashill",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Dundashill_distillery_Alfred_Barnard.jpg/500px-Dundashill_distillery_Alfred_Barnard.jpg",
+   "width": 500,
+   "height": 360,
+   "page": "https://commons.wikimedia.org/wiki/File:Dundashill_distillery_Alfred_Barnard.jpg",
+   "credit": "Alfred Barnard (1837-1918)",
+   "licence": "Public domain",
+   "licenceUrl": null
+  }
  },
  {
   "id": "Q138002430",
@@ -1353,7 +1818,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "dunphail"
+  "slug": "dunphail",
+  "image": null
  },
  {
   "id": "Q1284697",
@@ -1369,7 +1835,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "edinburgh-whisky"
+  "slug": "edinburgh-whisky",
+  "image": null
  },
  {
   "id": "Q982705",
@@ -1385,7 +1852,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "edradour"
+  "slug": "edradour",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Destillerie_Edradour_Eingang_2451x1633.jpg/500px-Destillerie_Edradour_Eingang_2451x1633.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Destillerie_Edradour_Eingang_2451x1633.jpg",
+   "credit": "Edradour 06:40, 9 September 2007 (UTC)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q124540297",
@@ -1401,7 +1877,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "falkirk"
+  "slug": "falkirk",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Falkirk_Distillery%2C_Grangemouth%2C_Scotland.jpg",
+   "width": 500,
+   "height": 160,
+   "page": "https://commons.wikimedia.org/wiki/File:Falkirk_Distillery,_Grangemouth,_Scotland.jpg",
+   "credit": "Falkirk Distillery Company by JThomas",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q967985",
@@ -1417,7 +1902,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "fettercairn"
+  "slug": "fettercairn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%27Old_Fettercairn%27_distillery_-_geograph.org.uk_-_258418.jpg/500px-%27Old_Fettercairn%27_distillery_-_geograph.org.uk_-_258418.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%27Old_Fettercairn%27_distillery_-_geograph.org.uk_-_258418.jpg",
+   "credit": "Stanley Howe",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q138266294",
@@ -1433,7 +1927,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "galloway"
+  "slug": "galloway",
+  "image": null
  },
  {
   "id": "Q1515113",
@@ -1449,7 +1944,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "gerston"
+  "slug": "gerston",
+  "image": null
  },
  {
   "id": "Q1527141",
@@ -1465,7 +1961,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "girvan"
+  "slug": "girvan",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Grant%27s_Distillery%2C_Girvan_-_geograph.org.uk_-_262939.jpg/500px-Grant%27s_Distillery%2C_Girvan_-_geograph.org.uk_-_262939.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Grant%27s_Distillery,_Girvan_-_geograph.org.uk_-_262939.jpg",
+   "credit": "Oliver Dixon",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1253728",
@@ -1481,7 +1986,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-albyn"
+  "slug": "glen-albyn",
+  "image": null
  },
  {
   "id": "Q138037",
@@ -1497,7 +2003,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-elgin"
+  "slug": "glen-elgin",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Glen_Elgin_Distillery_-_geograph.org.uk_-_1190708.jpg/500px-Glen_Elgin_Distillery_-_geograph.org.uk_-_1190708.jpg",
+   "width": 500,
+   "height": 308,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Elgin_Distillery_-_geograph.org.uk_-_1190708.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982670",
@@ -1513,7 +2028,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-garioch"
+  "slug": "glen-garioch",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Glen_Garioch_Distillery_-_geograph.org.uk_-_701231.jpg/500px-Glen_Garioch_Distillery_-_geograph.org.uk_-_701231.jpg",
+   "width": 500,
+   "height": 344,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Garioch_Distillery_-_geograph.org.uk_-_701231.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982683",
@@ -1523,8 +2047,8 @@
   "founded": 1840,
   "closed": null,
   "owners": [
-   "Pernod Ricard",
-   "Campari Group"
+   "Campari Group",
+   "Pernod Ricard"
   ],
   "website": "https://www.theglengrant.com/",
   "wikipedia": "https://en.wikipedia.org/wiki/Glen_Grant_distillery",
@@ -1534,7 +2058,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "glen-grant"
+  "slug": "glen-grant",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GlenGrant2.jpg/500px-GlenGrant2.jpg",
+   "width": 500,
+   "height": 312,
+   "page": "https://commons.wikimedia.org/wiki/File:GlenGrant2.jpg",
+   "credit": "S8z11",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q1461648",
@@ -1550,7 +2083,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-keith"
+  "slug": "glen-keith",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Glen_Keith_Distillery_-_geograph.org.uk_-_768510.jpg/500px-Glen_Keith_Distillery_-_geograph.org.uk_-_768510.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Keith_Distillery_-_geograph.org.uk_-_768510.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1530815",
@@ -1566,7 +2108,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-mhor"
+  "slug": "glen-mhor",
+  "image": null
  },
  {
   "id": "Q982841",
@@ -1584,7 +2127,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "glen-moray"
+  "slug": "glen-moray",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Glen_Moray_Distillery.JPG/500px-Glen_Moray_Distillery.JPG",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Moray_Distillery.JPG",
+   "credit": "Zenit",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q982663",
@@ -1600,7 +2152,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-ord"
+  "slug": "glen-ord",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/SkladovaniSkotskeWhisky.jpg/500px-SkladovaniSkotskeWhisky.jpg",
+   "width": 500,
+   "height": 376,
+   "page": "https://commons.wikimedia.org/wiki/File:SkladovaniSkotskeWhisky.jpg",
+   "credit": "StaraBlazkova at Czech Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q741360",
@@ -1616,7 +2177,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glen-scotia"
+  "slug": "glen-scotia",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Glen_Scotia_Distillery%2C_Campbeltown.jpg/500px-Glen_Scotia_Distillery%2C_Campbeltown.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Scotia_Distillery,_Campbeltown.jpg",
+   "credit": "Lirazelf",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q637058",
@@ -1632,7 +2202,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glen-spey"
+  "slug": "glen-spey",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Glen_Spey_Distillery_-_geograph.org.uk_-_885814.jpg/500px-Glen_Spey_Distillery_-_geograph.org.uk_-_885814.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glen_Spey_Distillery_-_geograph.org.uk_-_885814.jpg",
+   "credit": "Colin Smith",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1530871",
@@ -1648,7 +2227,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenaden"
+  "slug": "glenaden",
+  "image": null
  },
  {
   "id": "Q185904",
@@ -1664,7 +2244,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenallachie"
+  "slug": "glenallachie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg/500px-Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenallachie_Distillery_-_geograph.org.uk_-_741359.jpg",
+   "credit": "Nicholas Mutton",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q771766",
@@ -1680,7 +2269,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenburgie"
+  "slug": "glenburgie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Glenburgie.jpg/500px-Glenburgie.jpg",
+   "width": 500,
+   "height": 297,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenburgie.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q248641",
@@ -1696,7 +2294,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glencadam"
+  "slug": "glencadam",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Glencadam_Distillery_-_geograph.org.uk_-_779592.jpg/500px-Glencadam_Distillery_-_geograph.org.uk_-_779592.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glencadam_Distillery_-_geograph.org.uk_-_779592.jpg",
+   "credit": "TB",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q240163",
@@ -1712,7 +2319,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glendronach"
+  "slug": "glendronach",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Glendronach_Distillery_Reflections._-_geograph.org.uk_-_165129.jpg/500px-Glendronach_Distillery_Reflections._-_geograph.org.uk_-_165129.jpg",
+   "width": 500,
+   "height": 340,
+   "page": "https://commons.wikimedia.org/wiki/File:Glendronach_Distillery_Reflections._-_geograph.org.uk_-_165129.jpg",
+   "credit": "Colin Smith",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q283103",
@@ -1728,7 +2344,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glendullan"
+  "slug": "glendullan",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Glendullan_Distillery.jpg/500px-Glendullan_Distillery.jpg",
+   "width": 500,
+   "height": 319,
+   "page": "https://commons.wikimedia.org/wiki/File:Glendullan_Distillery.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q652203",
@@ -1744,7 +2369,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glenfarclas"
+  "slug": "glenfarclas",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Glenfarclas_Visitor_Centre.jpg/500px-Glenfarclas_Visitor_Centre.jpg",
+   "width": 500,
+   "height": 500,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenfarclas_Visitor_Centre.jpg",
+   "credit": "Lungfish83 at English Wikipedia",
+   "licence": "Public domain",
+   "licenceUrl": null
+  }
  },
  {
   "id": "Q911587",
@@ -1764,7 +2398,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "glenfiddich"
+  "slug": "glenfiddich",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Glenfiddich_Distillery.jpg/500px-Glenfiddich_Distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenfiddich_Distillery.jpg",
+   "credit": "my friend, Y. Kohno",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q982746",
@@ -1780,7 +2423,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenflagler"
+  "slug": "glenflagler",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Inver_House_Distillery_-_geograph.org.uk_-_199139.jpg/500px-Inver_House_Distillery_-_geograph.org.uk_-_199139.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Inver_House_Distillery_-_geograph.org.uk_-_199139.jpg",
+   "credit": "Alan Stewart",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1530987",
@@ -1796,7 +2448,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenfoyle"
+  "slug": "glenfoyle",
+  "image": null
  },
  {
   "id": "Q1530988",
@@ -1812,7 +2465,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glengilp"
+  "slug": "glengilp",
+  "image": null
  },
  {
   "id": "Q1530998",
@@ -1828,7 +2482,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenglassaugh"
+  "slug": "glenglassaugh",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Glenglassaugh_Distillery.jpg/500px-Glenglassaugh_Distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenglassaugh_Distillery.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982852",
@@ -1846,7 +2509,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glengoyne"
+  "slug": "glengoyne",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Glengoyne_Distillery.JPG/500px-Glengoyne_Distillery.JPG",
+   "width": 500,
+   "height": 372,
+   "page": "https://commons.wikimedia.org/wiki/File:Glengoyne_Distillery.JPG",
+   "credit": "Me haridas",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q827815",
@@ -1862,7 +2534,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glengyle"
+  "slug": "glengyle",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Glengyle_Distillery_%289860470604%29.jpg/500px-Glengyle_Distillery_%289860470604%29.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glengyle_Distillery_(9860470604).jpg",
+   "credit": "sebastian.b.",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": "Q1531004",
@@ -1878,7 +2559,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "gleniffer"
+  "slug": "gleniffer",
+  "image": null
  },
  {
   "id": "Q982834",
@@ -1894,7 +2576,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glenkinchie"
+  "slug": "glenkinchie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Glenkinchie_Distillery1.jpg/500px-Glenkinchie_Distillery1.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenkinchie_Distillery1.jpg",
+   "credit": "Cls With Attitude",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q1262909",
@@ -1910,7 +2601,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenlochy"
+  "slug": "glenlochy",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/The_Distillery_-_geograph.org.uk_-_2681150.jpg/500px-The_Distillery_-_geograph.org.uk_-_2681150.jpg",
+   "width": 500,
+   "height": 336,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Distillery_-_geograph.org.uk_-_2681150.jpg",
+   "credit": "The Distillery by N Chadwick",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1531018",
@@ -1928,7 +2628,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenlossie"
+  "slug": "glenlossie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Glenlossie_Distillery_-_geograph.org.uk_-_1133196.jpg/500px-Glenlossie_Distillery_-_geograph.org.uk_-_1133196.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenlossie_Distillery_-_geograph.org.uk_-_1133196.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1531021",
@@ -1944,7 +2653,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenmavis"
+  "slug": "glenmavis",
+  "image": null
  },
  {
   "id": "Q157974",
@@ -1962,7 +2672,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glenmorangie"
+  "slug": "glenmorangie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Glenmorangie_Distillery.jpg/500px-Glenmorangie_Distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenmorangie_Distillery.jpg",
+   "credit": "Jack Shainsky from Jerusalem, Israel",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": "Q1531144",
@@ -1978,7 +2697,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenochil"
+  "slug": "glenochil",
+  "image": null
  },
  {
   "id": "Q1531164",
@@ -1994,7 +2714,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenside"
+  "slug": "glenside",
+  "image": null
  },
  {
   "id": "Q1531167",
@@ -2010,7 +2731,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glentarras"
+  "slug": "glentarras",
+  "image": null
  },
  {
   "id": "Q1531170",
@@ -2028,7 +2750,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glentauchers"
+  "slug": "glentauchers",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Glentauchers_Distillery_-_geograph.org.uk_-_7021.jpg/500px-Glentauchers_Distillery_-_geograph.org.uk_-_7021.jpg",
+   "width": 500,
+   "height": 312,
+   "page": "https://commons.wikimedia.org/wiki/File:Glentauchers_Distillery_-_geograph.org.uk_-_7021.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982994",
@@ -2046,7 +2777,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "glenturret"
+  "slug": "glenturret",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Distillery_Glen_Turret_-_geograph.org.uk_-_452931.jpg/500px-Distillery_Glen_Turret_-_geograph.org.uk_-_452931.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Distillery_Glen_Turret_-_geograph.org.uk_-_452931.jpg",
+   "credit": "rob bishop",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q668828",
@@ -2062,7 +2802,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenugie"
+  "slug": "glenugie",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Glenugie_distillery.jpg/500px-Glenugie_distillery.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenugie_distillery.jpg",
+   "credit": "Africa23",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q982630",
@@ -2078,7 +2827,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "glenury"
+  "slug": "glenury",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Glenury_distillery_preserved_chimney_base_4.jpg/500px-Glenury_distillery_preserved_chimney_base_4.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Glenury_distillery_preserved_chimney_base_4.jpg",
+   "credit": "NemesisAT",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q5584773",
@@ -2094,7 +2852,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "gordon-macphail"
+  "slug": "gordon-macphail",
+  "image": null
  },
  {
   "id": "Q1543040",
@@ -2110,7 +2869,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "grandtully"
+  "slug": "grandtully",
+  "image": null
  },
  {
   "id": "Q2411721",
@@ -2126,7 +2886,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "grange-distillery-burntisland"
+  "slug": "grange-distillery-burntisland",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Old_Distillery_Warehouse_-_geograph.org.uk_-_5420291.jpg/500px-Old_Distillery_Warehouse_-_geograph.org.uk_-_5420291.jpg",
+   "width": 500,
+   "height": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Distillery_Warehouse_-_geograph.org.uk_-_5420291.jpg",
+   "credit": "Old Distillery Warehouse by Robert Struthers",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1282038",
@@ -2142,7 +2911,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "greenock"
+  "slug": "greenock",
+  "image": null
  },
  {
   "id": "Q1473847",
@@ -2158,7 +2928,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "hazelburn"
+  "slug": "hazelburn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Hazelburn_Aged8y.jpg/500px-Hazelburn_Aged8y.jpg",
+   "width": 500,
+   "height": 710,
+   "page": "https://commons.wikimedia.org/wiki/File:Hazelburn_Aged8y.jpg",
+   "credit": "Unknown author Unknown author",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q982844",
@@ -2174,7 +2953,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "highland-park"
+  "slug": "highland-park",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Shetland_-_panoramio_%2841%29.jpg/500px-Shetland_-_panoramio_%2841%29.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Shetland_-_panoramio_(41).jpg",
+   "credit": "Matthias Nowak",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q1530971",
@@ -2190,7 +2978,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "hillside"
+  "slug": "hillside",
+  "image": null
  },
  {
   "id": "Q120108000",
@@ -2206,7 +2995,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "holyrood"
+  "slug": "holyrood",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Holyrood_Distillery_%28geograph_6418456%29.jpg/500px-Holyrood_Distillery_%28geograph_6418456%29.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Holyrood_Distillery_(geograph_6418456).jpg",
+   "credit": "Richard Webb",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1660281",
@@ -2222,7 +3020,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "imperial"
+  "slug": "imperial",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Imperial_Distillery_-_geograph.org.uk_-_6977.jpg/500px-Imperial_Distillery_-_geograph.org.uk_-_6977.jpg",
+   "width": 500,
+   "height": 346,
+   "page": "https://commons.wikimedia.org/wiki/File:Imperial_Distillery_-_geograph.org.uk_-_6977.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982658",
@@ -2238,7 +3045,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "inchgower"
+  "slug": "inchgower",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Inchgower_Distillery_-_geograph.org.uk_-_1133237.jpg/500px-Inchgower_Distillery_-_geograph.org.uk_-_1133237.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Inchgower_Distillery_-_geograph.org.uk_-_1133237.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1671709",
@@ -2254,7 +3070,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "invergordon"
+  "slug": "invergordon",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Whisky_barrels.jpg/500px-Whisky_barrels.jpg",
+   "width": 500,
+   "height": 320,
+   "page": "https://commons.wikimedia.org/wiki/File:Whisky_barrels.jpg",
+   "credit": "John Haslam",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": "Q1671712",
@@ -2270,7 +3095,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "inverleven"
+  "slug": "inverleven",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/River_Leven_at_Dumbarton_-_geograph.org.uk_-_366291.jpg/500px-River_Leven_at_Dumbarton_-_geograph.org.uk_-_366291.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:River_Leven_at_Dumbarton_-_geograph.org.uk_-_366291.jpg",
+   "credit": "Eddie Mackinnon",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1674014",
@@ -2286,7 +3120,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "isla"
+  "slug": "isla",
+  "image": null
  },
  {
   "id": "Q138139718",
@@ -2302,7 +3137,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "isle-of-tiree"
+  "slug": "isle-of-tiree",
+  "image": null
  },
  {
   "id": "Q137884342",
@@ -2318,7 +3154,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "jackton"
+  "slug": "jackton",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/RAER%27s_Unique_Copper_Stills_at_Jackton_Distillery%2C_East_Kilbride.jpg/500px-RAER%27s_Unique_Copper_Stills_at_Jackton_Distillery%2C_East_Kilbride.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:RAER%27s_Unique_Copper_Stills_at_Jackton_Distillery,_East_Kilbride.jpg",
+   "credit": "WhiskyLass",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q502268",
@@ -2336,7 +3181,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "johnnie-walker"
+  "slug": "johnnie-walker",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Johnnie_Walker_Red_Label.jpg/500px-Johnnie_Walker_Red_Label.jpg",
+   "width": 500,
+   "height": 714,
+   "page": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Red_Label.jpg",
+   "credit": "kallerna",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q49646",
@@ -2352,7 +3206,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "jura"
+  "slug": "jura",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Jura_Single_Malt_Whisky_10_years_old.jpg/500px-Jura_Single_Malt_Whisky_10_years_old.jpg",
+   "width": 500,
+   "height": 1044,
+   "page": "https://commons.wikimedia.org/wiki/File:Jura_Single_Malt_Whisky_10_years_old.jpg",
+   "credit": "Look Sharp!",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q42847695",
@@ -2368,7 +3231,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kennetpans"
+  "slug": "kennetpans",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Ruin%2C_Kennet_Pans_%28geograph_3106273%29.jpg/500px-Ruin%2C_Kennet_Pans_%28geograph_3106273%29.jpg",
+   "width": 500,
+   "height": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Ruin,_Kennet_Pans_(geograph_3106273).jpg",
+   "credit": "Richard Webb",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1741225",
@@ -2384,7 +3256,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kilbagie"
+  "slug": "kilbagie",
+  "image": null
  },
  {
   "id": "Q277",
@@ -2400,7 +3273,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "kilchoman"
+  "slug": "kilchoman",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Kilchoman_Distillery_on_Islay%2C_Scotland.jpg/500px-Kilchoman_Distillery_on_Islay%2C_Scotland.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kilchoman_Distillery_on_Islay,_Scotland.jpg",
+   "credit": "David Hallett",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q1741699",
@@ -2416,7 +3298,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kinclaith"
+  "slug": "kinclaith",
+  "image": null
  },
  {
   "id": "Q67080307",
@@ -2432,7 +3315,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kingsbarns"
+  "slug": "kingsbarns",
+  "image": null
  },
  {
   "id": "Q982652",
@@ -2448,7 +3332,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kininvie"
+  "slug": "kininvie",
+  "image": null
  },
  {
   "id": "Q1742213",
@@ -2464,7 +3349,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kinloch"
+  "slug": "kinloch",
+  "image": null
  },
  {
   "id": "Q1742298",
@@ -2480,7 +3366,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kintyre"
+  "slug": "kintyre",
+  "image": null
  },
  {
   "id": "Q1743516",
@@ -2496,7 +3383,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "kirkliston"
+  "slug": "kirkliston",
+  "image": null
  },
  {
   "id": "Q982812",
@@ -2514,7 +3402,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "knockando"
+  "slug": "knockando",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Knockando_Distillery_-_geograph.org.uk_-_539251.jpg/500px-Knockando_Distillery_-_geograph.org.uk_-_539251.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Knockando_Distillery_-_geograph.org.uk_-_539251.jpg",
+   "credit": "Bob Jones",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982649",
@@ -2532,7 +3429,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "knockdhu"
+  "slug": "knockdhu",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Knockdhu_Distillery_-_geograph.org.uk_-_419040.jpg/500px-Knockdhu_Distillery_-_geograph.org.uk_-_419040.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Knockdhu_Distillery_-_geograph.org.uk_-_419040.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q280",
@@ -2550,7 +3456,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "lagavulin"
+  "slug": "lagavulin",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Lagavulin_Destillery.jpg/500px-Lagavulin_Destillery.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Lagavulin_Destillery.jpg",
+   "credit": "Eberhard Kaiser",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": "Q1805280",
@@ -2566,7 +3481,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "langholm"
+  "slug": "langholm",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/The_Langholm_Distillery_-_geograph.org.uk_-_4020258.jpg/500px-The_Langholm_Distillery_-_geograph.org.uk_-_4020258.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Langholm_Distillery_-_geograph.org.uk_-_4020258.jpg",
+   "credit": "The Langholm Distillery by John Chroston",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q51888",
@@ -2584,7 +3508,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "laphroaig"
+  "slug": "laphroaig",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Laphroaig_Distillery_-_panoramio_%284%29.jpg/500px-Laphroaig_Distillery_-_panoramio_%284%29.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Laphroaig_Distillery_-_panoramio_(4).jpg",
+   "credit": "Bjarne Henning Kvaal…",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q123399053",
@@ -2600,7 +3533,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "leven"
+  "slug": "leven",
+  "image": null
  },
  {
   "id": "Q116692697",
@@ -2616,7 +3550,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "lindores-abbey"
+  "slug": "lindores-abbey",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Lindores_Abbey_Distillery_Stillroom.png/500px-Lindores_Abbey_Distillery_Stillroom.png",
+   "width": 500,
+   "height": 309,
+   "page": "https://commons.wikimedia.org/wiki/File:Lindores_Abbey_Distillery_Stillroom.png",
+   "credit": "DehraSw",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q983029",
@@ -2634,7 +3577,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "linkwood"
+  "slug": "linkwood",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Linkwood_Distillery%2CElgin._-_geograph.org.uk_-_101062.jpg/500px-Linkwood_Distillery%2CElgin._-_geograph.org.uk_-_101062.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Linkwood_Distillery,Elgin._-_geograph.org.uk_-_101062.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1034033",
@@ -2650,7 +3602,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "littlemill"
+  "slug": "littlemill",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Littlemill_distillery%2C_2012.jpg/500px-Littlemill_distillery%2C_2012.jpg",
+   "width": 500,
+   "height": 388,
+   "page": "https://commons.wikimedia.org/wiki/File:Littlemill_distillery,_2012.jpg",
+   "credit": "John Lowe",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q982871",
@@ -2666,7 +3627,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "loch-lomond"
+  "slug": "loch-lomond",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Loch_Lomond_Distillery_%28geograph_2143371%29.jpg/500px-Loch_Lomond_Distillery_%28geograph_2143371%29.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Loch_Lomond_Distillery_(geograph_2143371).jpg",
+   "credit": "Lairich Rig",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1867327",
@@ -2682,7 +3652,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "lochend"
+  "slug": "lochend",
+  "image": null
  },
  {
   "id": "Q1867352",
@@ -2698,7 +3669,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "lochhead"
+  "slug": "lochhead",
+  "image": null
  },
  {
   "id": "Q1680089",
@@ -2714,7 +3686,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "lochrin"
+  "slug": "lochrin",
+  "image": null
  },
  {
   "id": "Q1867420",
@@ -2730,7 +3703,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "lochruan"
+  "slug": "lochruan",
+  "image": null
  },
  {
   "id": "Q982583",
@@ -2746,7 +3720,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "lochside"
+  "slug": "lochside",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Lochside_Distillery%2C_Montrose.jpg/500px-Lochside_Distillery%2C_Montrose.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Lochside_Distillery,_Montrose.jpg",
+   "credit": "Colin Smith",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q15242812",
@@ -2764,7 +3747,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "longmorn"
+  "slug": "longmorn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Longmorn_Distillery_near_Elgin_-_geograph.org.uk_-_100999.jpg/500px-Longmorn_Distillery_near_Elgin_-_geograph.org.uk_-_100999.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Longmorn_Distillery_near_Elgin_-_geograph.org.uk_-_100999.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1869577",
@@ -2780,7 +3772,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "longrow"
+  "slug": "longrow",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Springbank_Distillery%2C_Campbeltown.jpg/500px-Springbank_Distillery%2C_Campbeltown.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Springbank_Distillery,_Campbeltown.jpg",
+   "credit": "Lirazelf",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q200987",
@@ -2798,7 +3799,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "macduff"
+  "slug": "macduff",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Macduff_Distillery_-_geograph.org.uk_-_1762731.jpg/500px-Macduff_Distillery_-_geograph.org.uk_-_1762731.jpg",
+   "width": 500,
+   "height": 338,
+   "page": "https://commons.wikimedia.org/wiki/File:Macduff_Distillery_-_geograph.org.uk_-_1762731.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q362391",
@@ -2816,7 +3826,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "mannochmore"
+  "slug": "mannochmore",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Mannochmore_Distillery_-_geograph.org.uk_-_366878.jpg",
+   "width": 500,
+   "height": 713,
+   "page": "https://commons.wikimedia.org/wiki/File:Mannochmore_Distillery_-_geograph.org.uk_-_366878.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1775735",
@@ -2832,7 +3851,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "meadowburn"
+  "slug": "meadowburn",
+  "image": null
  },
  {
   "id": "Q6858656",
@@ -2848,7 +3868,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "millburn"
+  "slug": "millburn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/The_Auld_Distillery%2C_Inverness_%28geograph_2707027%29.jpg/500px-The_Auld_Distillery%2C_Inverness_%28geograph_2707027%29.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Auld_Distillery,_Inverness_(geograph_2707027).jpg",
+   "credit": "Richard Dorrell",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1526981",
@@ -2864,7 +3893,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "miltonduff"
+  "slug": "miltonduff",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Miltonduff_Distillery_-_geograph.org.uk_-_1514823.jpg/500px-Miltonduff_Distillery_-_geograph.org.uk_-_1514823.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Miltonduff_Distillery_-_geograph.org.uk_-_1514823.jpg",
+   "credit": "Ann Harrison",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q501320",
@@ -2882,7 +3920,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "mortlach"
+  "slug": "mortlach",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mortlach_Distillery%2C_Dufftown._-_geograph.org.uk_-_162573.jpg/500px-Mortlach_Distillery%2C_Dufftown._-_geograph.org.uk_-_162573.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Mortlach_Distillery,_Dufftown._-_geograph.org.uk_-_162573.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q108862263",
@@ -2898,7 +3945,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "nc-nean"
+  "slug": "nc-nean",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Nc%E2%80%99nean_Distillery_in_Drimnin_die_Brennblasen.jpg/500px-Nc%E2%80%99nean_Distillery_in_Drimnin_die_Brennblasen.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Nc%E2%80%99nean_Distillery_in_Drimnin_die_Brennblasen.jpg",
+   "credit": "Michael Kramer",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q1432194",
@@ -2914,7 +3970,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "north-british"
+  "slug": "north-british",
+  "image": null
  },
  {
   "id": "Q948597",
@@ -2930,7 +3987,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "north-port"
+  "slug": "north-port",
+  "image": null
  },
  {
   "id": "Q982708",
@@ -2948,7 +4006,8 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "oban"
+  "slug": "oban",
+  "image": null
  },
  {
   "id": "Q2013933",
@@ -2964,7 +4023,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "octomore"
+  "slug": "octomore",
+  "image": null
  },
  {
   "id": "Q845140",
@@ -2980,7 +4040,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "old-pulteney"
+  "slug": "old-pulteney",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Pulteney_Distillery.jpeg/500px-Pulteney_Distillery.jpeg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Pulteney_Distillery.jpeg",
+   "credit": "K. Schwebke at de.wikipedia",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  }
  },
  {
   "id": "Q112594",
@@ -2996,7 +4065,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "parkmore"
+  "slug": "parkmore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Parkmore_Distillery%2C_Dufftown_-_geograph.org.uk_-_162719.jpg/500px-Parkmore_Distillery%2C_Dufftown_-_geograph.org.uk_-_162719.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Parkmore_Distillery,_Dufftown_-_geograph.org.uk_-_162719.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982979",
@@ -3012,7 +4090,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "pittyvaich"
+  "slug": "pittyvaich",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pittyvaich_Distillery%2C_Dufftown._-_geograph.org.uk_-_162562.jpg/500px-Pittyvaich_Distillery%2C_Dufftown._-_geograph.org.uk_-_162562.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Pittyvaich_Distillery,_Dufftown._-_geograph.org.uk_-_162562.jpg",
+   "credit": "Christopher Gillan",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q2102144",
@@ -3028,7 +4115,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "pollo"
+  "slug": "pollo",
+  "image": null
  },
  {
   "id": "Q51918",
@@ -3044,7 +4132,16 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "port-charlotte"
+  "slug": "port-charlotte",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Port_Charlotte_distillery_warehouses_-_geograph.org.uk_-_597083.jpg/500px-Port_Charlotte_distillery_warehouses_-_geograph.org.uk_-_597083.jpg",
+   "width": 500,
+   "height": 326,
+   "page": "https://commons.wikimedia.org/wiki/File:Port_Charlotte_distillery_warehouses_-_geograph.org.uk_-_597083.jpg",
+   "credit": "John Hughes",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q137945862",
@@ -3060,7 +4157,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "port-dundas"
+  "slug": "port-dundas",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Speirs_Wharf_flats.jpg/500px-Speirs_Wharf_flats.jpg",
+   "width": 500,
+   "height": 373,
+   "page": "https://commons.wikimedia.org/wiki/File:Speirs_Wharf_flats.jpg",
+   "credit": "Bjmullan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q203404",
@@ -3078,7 +4184,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "port-ellen"
+  "slug": "port-ellen",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Port_Ellen_Distillery-Canthusus.jpg/500px-Port_Ellen_Distillery-Canthusus.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Port_Ellen_Distillery-Canthusus.jpg",
+   "credit": "Canthusus at the English-language Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q1573880",
@@ -3094,7 +4209,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "provanmill"
+  "slug": "provanmill",
+  "image": null
  },
  {
   "id": "Q2151975",
@@ -3110,7 +4226,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "rieclachan"
+  "slug": "rieclachan",
+  "image": null
  },
  {
   "id": "Q388012",
@@ -3126,7 +4243,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "rosebank"
+  "slug": "rosebank",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rosebank_Distillery%2C_Camelon_Road%2C_and_stills.jpg/500px-Rosebank_Distillery%2C_Camelon_Road%2C_and_stills.jpg",
+   "width": 500,
+   "height": 231,
+   "page": "https://commons.wikimedia.org/wiki/File:Rosebank_Distillery,_Camelon_Road,_and_stills.jpg",
+   "credit": "Kirsty S. Ross / Cc-by-4.0",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
  },
  {
   "id": "Q3442457",
@@ -3142,7 +4268,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "roseisle"
+  "slug": "roseisle",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Roseisle_Distillery_%28geograph_1324249%29.jpg/500px-Roseisle_Distillery_%28geograph_1324249%29.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Roseisle_Distillery_(geograph_1324249).jpg",
+   "credit": "Kirsty Smith",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q448423",
@@ -3160,7 +4295,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "royal-brackla"
+  "slug": "royal-brackla",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Royal_Brackla_Distillery_-_geograph.org.uk_-_1720026.jpg/500px-Royal_Brackla_Distillery_-_geograph.org.uk_-_1720026.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Brackla_Distillery_-_geograph.org.uk_-_1720026.jpg",
+   "credit": "nairnbairn",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q2171061",
@@ -3176,7 +4320,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "royal-lochnagar"
+  "slug": "royal-lochnagar",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Royal_Lochnagar_Distillery_Main_Building_2012.jpg/500px-Royal_Lochnagar_Distillery_Main_Building_2012.jpg",
+   "width": 500,
+   "height": 270,
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Lochnagar_Distillery_Main_Building_2012.jpg",
+   "credit": "Stefan Schäfer, Lich",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q2227027",
@@ -3192,7 +4345,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "saucel"
+  "slug": "saucel",
+  "image": null
  },
  {
   "id": "Q982716",
@@ -3210,7 +4364,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "scapa"
+  "slug": "scapa",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Scapa.jpg/500px-Scapa.jpg",
+   "width": 500,
+   "height": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Scapa.jpg",
+   "credit": "Lakeworther",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q982655",
@@ -3228,7 +4391,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "speyburn-glenlivet"
+  "slug": "speyburn-glenlivet",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Speyburn_Distillery_-_geograph.org.uk_-_6568.jpg/500px-Speyburn_Distillery_-_geograph.org.uk_-_6568.jpg",
+   "width": 500,
+   "height": 261,
+   "page": "https://commons.wikimedia.org/wiki/File:Speyburn_Distillery_-_geograph.org.uk_-_6568.jpg",
+   "credit": "Anne Burgess",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982719",
@@ -3244,7 +4416,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "springbank"
+  "slug": "springbank",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Wellcloseandsigns.jpg/500px-Wellcloseandsigns.jpg",
+   "width": 500,
+   "height": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Wellcloseandsigns.jpg",
+   "credit": "Ian Macilwain (www.broombank.co.uk)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q2314000",
@@ -3260,7 +4441,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "springside"
+  "slug": "springside",
+  "image": null
  },
  {
   "id": "Q2320462",
@@ -3276,7 +4458,16 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "st-magdalene"
+  "slug": "st-magdalene",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Old_St_Magdalene%27s_Distillery_-_geograph.org.uk_-_554867.jpg/500px-Old_St_Magdalene%27s_Distillery_-_geograph.org.uk_-_554867.jpg",
+   "width": 500,
+   "height": 309,
+   "page": "https://commons.wikimedia.org/wiki/File:Old_St_Magdalene%27s_Distillery_-_geograph.org.uk_-_554867.jpg",
+   "credit": "Tom Sargent",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q167043",
@@ -3292,7 +4483,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "strathclyde-grain"
+  "slug": "strathclyde-grain",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Strathclyde_Distillery_-_geograph.org.uk_-_1167982.jpg/500px-Strathclyde_Distillery_-_geograph.org.uk_-_1167982.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Strathclyde_Distillery_-_geograph.org.uk_-_1167982.jpg",
+   "credit": "Stephen Sweeney",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q2353852",
@@ -3308,7 +4508,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "strathdee"
+  "slug": "strathdee",
+  "image": null
  },
  {
   "id": "Q983051",
@@ -3328,7 +4529,16 @@
   "trails": [
    "Malt Whisky Trail"
   ],
-  "slug": "strathisla"
+  "slug": "strathisla",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Strathisla_Distillery_2.jpg/500px-Strathisla_Distillery_2.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Strathisla_Distillery_2.jpg",
+   "credit": "my friend, Y. Kohno",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q473301",
@@ -3344,7 +4554,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "strathmill"
+  "slug": "strathmill",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Strathmill_Distillery_-_geograph.org.uk_-_1070412.jpg/500px-Strathmill_Distillery_-_geograph.org.uk_-_1070412.jpg",
+   "width": 500,
+   "height": 325,
+   "page": "https://commons.wikimedia.org/wiki/File:Strathmill_Distillery_-_geograph.org.uk_-_1070412.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q2356880",
@@ -3360,7 +4579,8 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "stromness"
+  "slug": "stromness",
+  "image": null
  },
  {
   "id": "Q278",
@@ -3378,7 +4598,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "talisker"
+  "slug": "talisker",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Talisker_Destillery_in_Carbost_2012.JPG/500px-Talisker_Destillery_in_Carbost_2012.JPG",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Talisker_Destillery_in_Carbost_2012.JPG",
+   "credit": "Chmee2",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q2391436",
@@ -3394,7 +4623,8 @@
   "status": "closed",
   "visitorCentre": false,
   "trails": [],
-  "slug": "tambowie"
+  "slug": "tambowie",
+  "image": null
  },
  {
   "id": "Q982676",
@@ -3412,7 +4642,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "tamdhu"
+  "slug": "tamdhu",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Tamdhu_Entrance_-_geograph.org.uk_-_1070533.jpg/500px-Tamdhu_Entrance_-_geograph.org.uk_-_1070533.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Tamdhu_Entrance_-_geograph.org.uk_-_1070533.jpg",
+   "credit": "Andrew Wood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q1474840",
@@ -3428,7 +4667,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "tamnavulin"
+  "slug": "tamnavulin",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Tamnavulin_Distillery_-_geograph.org.uk_-_1947733.jpg/500px-Tamnavulin_Distillery_-_geograph.org.uk_-_1947733.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Tamnavulin_Distillery_-_geograph.org.uk_-_1947733.jpg",
+   "credit": "Tamnavulin Distillery by Colin Kinnear",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q3516728",
@@ -3444,7 +4692,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "teaninich"
+  "slug": "teaninich",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Teaninich_Distillery_-_geograph.org.uk_-_1234906.jpg/500px-Teaninich_Distillery_-_geograph.org.uk_-_1234906.jpg",
+   "width": 500,
+   "height": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:Teaninich_Distillery_-_geograph.org.uk_-_1234906.jpg",
+   "credit": "Derek Spence",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q61855379",
@@ -3460,7 +4717,8 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "the-glasgow"
+  "slug": "the-glasgow",
+  "image": null
  },
  {
   "id": "Q301412",
@@ -3476,7 +4734,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "the-glenlivet"
+  "slug": "the-glenlivet",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Glenlivet.jpg/500px-The_Glenlivet.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:The_Glenlivet.jpg",
+   "credit": "Kkonstan",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+  }
  },
  {
   "id": "Q982492",
@@ -3492,7 +4759,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "the-glenrothes"
+  "slug": "the-glenrothes",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Rothes_Glenrothes_distillery_letters.jpg/500px-Rothes_Glenrothes_distillery_letters.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Rothes_Glenrothes_distillery_letters.jpg",
+   "credit": "Ikiwaner",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": "Q982891",
@@ -3510,7 +4786,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "the-macallan"
+  "slug": "the-macallan",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Approach_to_the_Macallan_Distillery_%26_Visitor_Centre-geograph-6189211-by-Peter-Moore.jpg/500px-Approach_to_the_Macallan_Distillery_%26_Visitor_Centre-geograph-6189211-by-Peter-Moore.jpg",
+   "width": 500,
+   "height": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Approach_to_the_Macallan_Distillery_%26_Visitor_Centre-geograph-6189211-by-Peter-Moore.jpg",
+   "credit": "Peter Moore",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q982775",
@@ -3526,7 +4811,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "the-speyside"
+  "slug": "the-speyside",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Distillery_Still.tif/lossy-page1-500px-Distillery_Still.tif.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Distillery_Still.tif",
+   "credit": "SusanSpey",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q982673",
@@ -3542,7 +4836,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "tobermory"
+  "slug": "tobermory",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tobermory_Distillery.jpg/500px-Tobermory_Distillery.jpg",
+   "width": 500,
+   "height": 266,
+   "page": "https://commons.wikimedia.org/wiki/File:Tobermory_Distillery.jpg",
+   "credit": "DeFacto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q982680",
@@ -3558,7 +4861,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "tomatin"
+  "slug": "tomatin",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tomatin_Distillery_-_geograph.org.uk_-_233099.jpg/500px-Tomatin_Distillery_-_geograph.org.uk_-_233099.jpg",
+   "width": 500,
+   "height": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Tomatin_Distillery_-_geograph.org.uk_-_233099.jpg",
+   "credit": "Nick Forwood",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q2440708",
@@ -3574,7 +4886,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "tomintoul"
+  "slug": "tomintoul",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Tomintoul_Distillery_-_2006.jpg/500px-Tomintoul_Distillery_-_2006.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Tomintoul_Distillery_-_2006.jpg",
+   "credit": "Des Colhoun",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q105812096",
@@ -3590,7 +4911,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "torabhaig"
+  "slug": "torabhaig",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Skye_Teangue_1.jpg/500px-Skye_Teangue_1.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Skye_Teangue_1.jpg",
+   "credit": "PaulT (Gunther Tschuch)",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q982986",
@@ -3606,7 +4936,16 @@
   "status": "active",
   "visitorCentre": false,
   "trails": [],
-  "slug": "tormore"
+  "slug": "tormore",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Tormore_Distillery_GB_1990089.jpg/500px-Tormore_Distillery_GB_1990089.jpg",
+   "width": 500,
+   "height": 323,
+   "page": "https://commons.wikimedia.org/wiki/File:Tormore_Distillery_GB_1990089.jpg",
+   "credit": "Tasma3197",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": "Q982597",
@@ -3622,7 +4961,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "tullibardine"
+  "slug": "tullibardine",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Tullibardine_Distillery_Visitor_Centre._Blackford%2C_Perthshire_-_geograph.org.uk_-_49374.jpg/500px-Tullibardine_Distillery_Visitor_Centre._Blackford%2C_Perthshire_-_geograph.org.uk_-_49374.jpg",
+   "width": 500,
+   "height": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Tullibardine_Distillery_Visitor_Centre._Blackford,_Perthshire_-_geograph.org.uk_-_49374.jpg",
+   "credit": "Brian D Osborne",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": "Q3741441",
@@ -3638,7 +4986,16 @@
   "status": "active",
   "visitorCentre": true,
   "trails": [],
-  "slug": "wolfburn"
+  "slug": "wolfburn",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Wolfburn_stills_lacquered_low_res.jpg/500px-Wolfburn_stills_lacquered_low_res.jpg",
+   "width": 500,
+   "height": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Wolfburn_stills_lacquered_low_res.jpg",
+   "credit": "Htayler",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": "Q2600580",
@@ -3654,6 +5011,7 @@
   "status": "lost",
   "visitorCentre": false,
   "trails": [],
-  "slug": "yoker"
+  "slug": "yoker",
+  "image": null
  }
 ]
