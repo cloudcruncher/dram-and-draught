@@ -35,6 +35,7 @@ const still = distilleries
   <script>
     import { whiskyRegions, beerStyles, flavourWheel, retailers, caskTypes } from '../data/knowledge';
     import type { BeerStyle } from '../data/knowledge';
+    import { beerHex } from '../lib/drinkArt';
     import { addXP, addGameXP, recordBest, getState, bindXP } from '../lib/state';
     import { stillQuestion, caskQuestion, abvDuel } from '../lib/games';
     import type { StillD } from '../lib/games';
@@ -212,7 +213,6 @@ const still = distilleries
     }
 
     // ---------- d. Style Sleuth
-    const swatch: Record<string, string> = { straw: '#f2dc7a', gold: '#e0a62a', amber: '#c27a1c', copper: '#a5521b', brown: '#5e3419', black: '#1c120d', hazy: '#e8c26a' };
     function sleuth() {
       const round = () => {
         stage.replaceChildren(); say('');
@@ -222,7 +222,7 @@ const still = distilleries
         const fits = (x: BeerStyle) => abv >= x.abv[0] && abv <= x.abv[1] && ibu >= x.ibu[0] && ibu <= x.ibu[1] && x.colour === s.colour;
         const valid = beerStyles.filter(fits);
         const opts = shuffle([s, ...shuffle(beerStyles.filter((x) => !fits(x))).slice(0, 3)]).map((x) => x.name);
-        const sw = el('span', 'swatch'); sw.style.background = swatch[s.colour]!; sw.setAttribute('role', 'img'); sw.setAttribute('aria-label', `Colour ${s.colour}`);
+        const sw = el('span', 'swatch'); sw.style.background = beerHex[s.colour]; sw.setAttribute('role', 'img'); sw.setAttribute('aria-label', `Colour ${s.colour}`);
         const p = el('p'); p.append(sw, ` ${s.colour} · ABV ${abv}% · ${ibu} IBU`);
         stage.append(el('p', '', 'Which beer style fits these numbers?'), p);
         const grid = optionsGrid(opts, (label, b) => {

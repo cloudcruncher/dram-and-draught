@@ -180,11 +180,17 @@ def test_overpass_rejects_partial_mirror_answer(tmp_path, monkeypatch):
 IMAGE_HOSTS = ("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")
 
 
-def test_images_are_free_credited_commons_files():
-    rows = load("distilleries.json") + load("breweries.json")
-    images = [r["image"] for r in rows if r.get("image")]
-    assert len(images) >= 100, "Commons lookup lost most photos: check the pipeline log"
-    for i in images:
+def test_bottle_photos_are_free_credited_commons_files():
+    photos = load("bottle_photos.json")
+    picks = json.loads((ROOT / "pipeline" / "bottle_photos.json").read_text())["photos"]
+    assert len(photos) >= 20, "Commons lookup lost most bottle photos: check the pipeline log"
+    assert set(photos) <= set(picks), "every published photo must be a hand-picked one"
+    tasting = (ROOT / "src" / "data" / "tasting.ts").read_text()
+    for bid in picks:
+        assert f'id: "{bid}"' in tasting, f"bottle_photos.json names unknown bottle {bid}"
+    # Venue photos were dropped on purpose: the map shows places, the tasting shelf shows bottles.
+    assert not any("image" in r for r in load("distilleries.json") + load("breweries.json"))
+    for i in photos.values():
         assert i["src"].startswith(IMAGE_HOSTS) and "utm_" not in i["src"]
         assert i["page"].startswith("https://commons.wikimedia.org/wiki/File:")
         assert i["credit"] and "<" not in i["credit"]

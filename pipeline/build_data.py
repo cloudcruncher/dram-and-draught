@@ -4,11 +4,11 @@ Sources (both openly licensed, attribution written into meta.json):
 - Wikidata (CC0): Scottish whisky distilleries, founded/closed year, owner, website, Wikipedia link.
 - OpenStreetMap via Overpass (ODbL 1.0): London breweries and brewery taprooms; Scottish distillery
   visitor-centre tags where mappers added them.
-- Wikimedia Commons: photos named by Wikidata (P18) or OSM tags. Each keeps its own free licence and
-  author, written next to the image; files without a free licence are dropped.
+- Wikimedia Commons: whisky bottle photos, hand-picked per bottle in pipeline/bottle_photos.json. Each
+  keeps its own free licence and author, written next to the image; files without a free licence are dropped.
 
 Run: uv run python pipeline/build_data.py
-Writes public/data/distilleries.json, breweries.json, meta.json. Stdlib only.
+Writes public/data/distilleries.json, breweries.json, bottle_photos.json, meta.json. Stdlib only.
 """
 
 from __future__ import annotations
@@ -33,13 +33,12 @@ OVERPASS = [
 ]
 
 WIKIDATA_QUERY = """
-SELECT ?d ?dLabel ?coord ?inception ?dissolved ?ownerLabel ?website ?article ?image WHERE {
+SELECT ?d ?dLabel ?coord ?inception ?dissolved ?ownerLabel ?website ?article WHERE {
   ?d wdt:P31 wd:Q10373548 ; wdt:P17 wd:Q145 ; wdt:P625 ?coord .
   OPTIONAL { ?d wdt:P571 ?inception }
   OPTIONAL { ?d wdt:P576 ?dissolved }
   OPTIONAL { ?d wdt:P127 ?owner }
   OPTIONAL { ?d wdt:P856 ?website }
-  OPTIONAL { ?d wdt:P18 ?image }
   OPTIONAL { ?article schema:about ?d ; schema:isPartOf <https://en.wikipedia.org/> }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
@@ -560,48 +559,24 @@ def commons_images(files: set[str]) -> dict[str, dict]:
                 for f in asked.get(pg["title"], []):
                     known[f] = record
             # Save after every batch so a later failure keeps what already worked.
-            write_cache(cache, dict(sorted(known.items())))
+            write_cache(cache, {f: known[f] for f in sorted(known) if f in files})
             pause(1)
     except Exception as e:  # network or API shape: fall back to the last good answer
         print(f"  using cached commons_images.json ({str(e)[:80]})", file=sys.stderr)
     return {f: known[f] for f in files if known.get(f)}
 
 
-def wikidata_images(qids: set[str]) -> dict[str, str]:
-    """P18 image for a handful of Wikidata items (breweries tagged in OSM)."""
-    if not qids:
-        return {}
-    cache = CACHE / "wikidata_brewery_images.json"
-    query = "SELECT ?d ?image WHERE { VALUES ?d { %s } ?d wdt:P18 ?image }" % " ".join(
-        f"wd:{q}" for q in sorted(qids) if re.fullmatch(r"Q\d+", q)
-    )
-    try:
-        data = get_json(
-            "https://query.wikidata.org/sparql",
-            urllib.parse.urlencode({"query": query}).encode(),
-            {"Accept": "application/sparql-results+json"},
-            timeout=60,
-        )
-        write_cache(cache, data)
-    except Exception as e:
-        if not cache.exists():
-            print(f"  brewery images skipped ({str(e)[:80]})", file=sys.stderr)
-            return {}
-        data = json.loads(cache.read_text())
-    out = {}
-    for b in data["results"]["bindings"]:
-        f = commons_file(b["image"]["value"])
-        if f:
-            out.setdefault(b["d"]["value"].rsplit("/", 1)[-1], f)
-    return out
+BOTTLE_PHOTOS = Path(__file__).resolve().parent / "bottle_photos.json"
 
 
-def attach_images(rows: list[dict], files: dict[str, str]) -> None:
-    """files maps row id -> Commons file name; sets row['image'] to a record or None."""
+def build_bottle_photos() -> dict[str, dict]:
+    """Hand-picked Commons file per tasting-shelf bottle -> {bottle id: image record}, free licences only."""
+    picks: dict[str, str] = json.loads(BOTTLE_PHOTOS.read_text())["photos"]
+    files = {bid: f for bid, f in picks.items() if commons_file(f)}
     found = commons_images(set(files.values()))
-    for r in rows:
-        r["image"] = found.get(files.get(r["id"], ""))
-    print(f"  {sum(1 for r in rows if r['image'])} of {len(rows)} with a free photo")
+    out = {bid: found[f] for bid, f in sorted(files.items()) if f in found}
+    print(f"  {len(out)} of {len(picks)} bottle photos with a free licence")
+    return out
 
 
 def build_distilleries() -> list[dict]:
@@ -652,8 +627,6 @@ def build_distilleries() -> list[dict]:
                 "wikipedia": safe_url(b.get("article", {}).get("value")),
             },
         )
-        if not d.get("_image"):
-            d["_image"] = commons_file(b.get("image", {}).get("value"))
         owner = b.get("ownerLabel", {}).get("value")
         if owner and not re.fullmatch(r"Q\d+", owner) and owner not in d["owners"]:
             d["owners"].append(clean_text(owner))
@@ -716,12 +689,7 @@ def build_distilleries() -> list[dict]:
         prev = merged.get(d["slug"])
         if prev is None or (bool(d["wikipedia"]), bool(d["website"])) > (bool(prev["wikipedia"]), bool(prev["website"])):
             merged[d["slug"]] = d
-        if prev is not None:  # keep a photo from whichever item had one
-            merged[d["slug"]]["_image"] = merged[d["slug"]]["_image"] or (d if merged[d["slug"]] is prev else prev)["_image"]
     out = list(merged.values())
-    attach_images(out, {d["id"]: d["_image"] for d in out if d["_image"]})
-    for d in out:
-        del d["_image"]
     out.sort(key=lambda d: d["name"])
     return out
 
@@ -744,8 +712,6 @@ def build_breweries() -> list[dict]:
     seen = set()
     out = []
     found = set()
-    files: dict[str, str] = {}
-    qids: dict[str, str] = {}
     for e in overpass(LONDON_QUERY, "london_breweries"):
         t = e.get("tags", {})
         name = t.get("name")
@@ -772,11 +738,6 @@ def build_breweries() -> list[dict]:
         )
         postcode = t.get("addr:postcode", "")
         district = re.sub(r"[^A-Z0-9]", "", postcode.split()[0].upper()) or None if postcode else None
-        f = commons_file(t.get("wikimedia_commons")) or commons_file(t.get("image"))
-        if f:
-            files[vid] = f
-        elif re.fullmatch(r"Q\d+", t.get("wikidata", "")):
-            qids[vid] = t["wikidata"]
         on_mile = 51.492 <= lat <= 51.504 and -0.085 <= lon <= -0.055
         out.append(
             {
@@ -802,11 +763,6 @@ def build_breweries() -> list[dict]:
     unchecked = [d["name"] for d in out if d["id"] not in VENUE_CHECKS]
     if unchecked:
         print(f"  note: {len(unchecked)} London venues not hand-checked yet: {', '.join(unchecked)}")
-    by_qid = wikidata_images(set(qids.values()))
-    for vid, q in qids.items():
-        if q in by_qid:
-            files[vid] = by_qid[q]
-    attach_images(out, files)
     out.sort(key=lambda d: d["name"])
     return out
 
@@ -815,6 +771,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     distilleries = build_distilleries()
     breweries = build_breweries()
+    bottle_photos = build_bottle_photos()
     if len(distilleries) < 100 or len(breweries) < 50:
         sys.exit(
             f"Refusing to write: too few rows ({len(distilleries)} distilleries, {len(breweries)} breweries)"
@@ -825,13 +782,20 @@ def main() -> None:
         except (OSError, ValueError):
             return None
 
-    unchanged = existing("distilleries.json") == distilleries and existing("breweries.json") == breweries
+    unchanged = (
+        existing("distilleries.json") == distilleries
+        and existing("breweries.json") == breweries
+        and existing("bottle_photos.json") == bottle_photos
+    )
     old_meta = existing("meta.json")
     (OUT / "distilleries.json").write_text(
         json.dumps(distilleries, ensure_ascii=False, indent=1)
     )
     (OUT / "breweries.json").write_text(
         json.dumps(breweries, ensure_ascii=False, indent=1)
+    )
+    (OUT / "bottle_photos.json").write_text(
+        json.dumps(bottle_photos, ensure_ascii=False, indent=1)
     )
     meta = {
         # Only move the build date when the content moved, so an unchanged refresh commits nothing.
@@ -854,7 +818,7 @@ def main() -> None:
                 "name": "Wikimedia Commons contributors",
                 "licence": "Free licences, credited per image",
                 "url": "https://commons.wikimedia.org/",
-                "used_for": "Distillery and brewery photos; author and licence shown with each photo",
+                "used_for": "Whisky bottle photos; author and licence shown with each photo",
             },
         ],
         "notes": "Whisky regions are derived from location with a few named overrides; a brewery listed in "

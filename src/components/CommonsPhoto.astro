@@ -1,0 +1,13 @@
+---
+// A Wikimedia Commons photo with the credit line its free licence requires, always visible.
+import type { Photo } from '../lib/photo';
+interface Props { photo: Photo; alt: string }
+const { photo: p, alt } = Astro.props;
+const http = (u: string | null | undefined): u is string => !!u && /^https?:\/\//i.test(u);
+---
+{http(p.src) && http(p.page) && (
+  <figure class="photo">
+    <img src={p.src} alt={alt} width={p.width ?? undefined} height={p.height ?? undefined} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <figcaption>Photo: <a href={p.page} target="_blank" rel="noopener noreferrer">{p.credit}</a>, {http(p.licenceUrl) ? <a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a> : p.licence}</figcaption>
+  </figure>
+)}

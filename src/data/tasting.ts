@@ -3,6 +3,7 @@
 // typical, 0-5, on the same axes as the region profiles. Beer list: see topBeers below.
 
 import type { Region } from "./knowledge";
+import type { WhiskyColour } from "../lib/drinkArt";
 import { beerStyles, whiskyCards, beerCards } from "./knowledge";
 
 /** 1 Starter, 2 Explorer, 3 Enthusiast */
@@ -36,6 +37,8 @@ export interface Bottle {
   distillery: string;
   region: Region;
   cask: string;
+  /** Typical colour in the glass, for the drawn bottle. Caramel colouring (E150a) can shift it. */
+  colour: WhiskyColour;
   tier: Tier;
   profile: WhiskyProfile;
   /** What to look for when you taste it */
@@ -59,6 +62,7 @@ export const bottles: Bottle[] = [
     distillery: "Glenlivet",
     region: "Speyside",
     cask: "American and European oak",
+    colour: "gold",
     tier: 1,
     profile: p(0, 4, 4, 1, 0, 2),
     notice:
@@ -70,6 +74,7 @@ export const bottles: Bottle[] = [
     distillery: "Glenfiddich",
     region: "Speyside",
     cask: "Bourbon and sherry casks",
+    colour: "gold",
     tier: 1,
     profile: p(0, 4, 3, 1, 0, 2),
     notice: "Fresh green apple and pear. Notice how light the body feels.",
@@ -80,6 +85,7 @@ export const bottles: Bottle[] = [
     distillery: "Balvenie",
     region: "Speyside",
     cask: "Bourbon cask, sherry cask finish",
+    colour: "amber",
     tier: 1,
     profile: p(0, 3, 4, 2, 0, 3),
     notice:
@@ -91,6 +97,7 @@ export const bottles: Bottle[] = [
     distillery: "Aberlour",
     region: "Speyside",
     cask: "Bourbon and sherry casks",
+    colour: "amber",
     tier: 1,
     profile: p(0, 4, 4, 2, 0, 3),
     notice:
@@ -102,6 +109,7 @@ export const bottles: Bottle[] = [
     distillery: "Glenfarclas",
     region: "Speyside",
     cask: "Sherry casks",
+    colour: "amber",
     tier: 2,
     profile: p(0, 4, 4, 3, 0, 4),
     notice:
@@ -113,6 +121,7 @@ export const bottles: Bottle[] = [
     distillery: "Macallan",
     region: "Speyside",
     cask: "Sherry-seasoned oak",
+    colour: "deep",
     tier: 2,
     profile: p(0, 4, 4, 3, 0, 4),
     notice: "Dried fruit, ginger and wood spice. Rich, rounded and oily.",
@@ -123,6 +132,7 @@ export const bottles: Bottle[] = [
     distillery: "Cragganmore",
     region: "Speyside",
     cask: "Refill casks",
+    colour: "gold",
     tier: 2,
     profile: p(1, 3, 3, 2, 0, 3),
     notice: "A complex Speysider with a whisper of smoke under honey and malt.",
@@ -133,6 +143,7 @@ export const bottles: Bottle[] = [
     distillery: "Benromach",
     region: "Speyside",
     cask: "Bourbon and sherry casks",
+    colour: "amber",
     tier: 2,
     profile: p(2, 3, 3, 2, 0, 3),
     notice:
@@ -145,6 +156,7 @@ export const bottles: Bottle[] = [
     distillery: "Glenmorangie",
     region: "Highland",
     cask: "Ex-bourbon casks",
+    colour: "pale",
     tier: 1,
     profile: p(0, 4, 4, 1, 0, 2),
     notice:
@@ -156,6 +168,7 @@ export const bottles: Bottle[] = [
     distillery: "Dalwhinnie",
     region: "Highland",
     cask: "Refill casks",
+    colour: "gold",
     tier: 1,
     profile: p(1, 2, 4, 1, 0, 2),
     notice:
@@ -167,6 +180,7 @@ export const bottles: Bottle[] = [
     distillery: "Aberfeldy",
     region: "Highland",
     cask: "Bourbon and sherry casks",
+    colour: "gold",
     tier: 1,
     profile: p(0, 3, 5, 1, 0, 3),
     notice: "Heather honey and vanilla. Sweet and smooth.",
@@ -177,6 +191,7 @@ export const bottles: Bottle[] = [
     distillery: "GlenDronach",
     region: "Highland",
     cask: "Pedro Ximénez and oloroso sherry casks",
+    colour: "deep",
     tier: 2,
     profile: p(0, 4, 5, 3, 0, 4),
     notice:
@@ -188,6 +203,7 @@ export const bottles: Bottle[] = [
     distillery: "Oban",
     region: "Highland",
     cask: "Refill casks",
+    colour: "amber",
     tier: 2,
     profile: p(1, 3, 3, 2, 2, 3),
     notice:
@@ -199,6 +215,7 @@ export const bottles: Bottle[] = [
     distillery: "Clynelish",
     region: "Highland",
     cask: "Refill casks",
+    colour: "gold",
     tier: 3,
     profile: p(1, 3, 3, 2, 2, 3),
     notice:
@@ -210,6 +227,7 @@ export const bottles: Bottle[] = [
     distillery: "Pulteney",
     region: "Highland",
     cask: "Ex-bourbon casks",
+    colour: "gold",
     tier: 2,
     profile: p(0, 3, 3, 2, 3, 2),
     notice:
@@ -222,6 +240,7 @@ export const bottles: Bottle[] = [
     distillery: "Auchentoshan",
     region: "Lowland",
     cask: "First-fill bourbon casks",
+    colour: "pale",
     tier: 1,
     profile: p(0, 3, 4, 1, 0, 1),
     notice: "Triple distilled, so very light: vanilla, citrus, coconut.",
@@ -232,6 +251,7 @@ export const bottles: Bottle[] = [
     distillery: "Glenkinchie",
     region: "Lowland",
     cask: "Refill casks",
+    colour: "gold",
     tier: 1,
     profile: p(0, 3, 3, 1, 0, 1),
     notice: "Grassy, floral and delicate. A good aperitif dram.",
@@ -243,6 +263,7 @@ export const bottles: Bottle[] = [
     distillery: "Arran",
     region: "Islands",
     cask: "Bourbon and sherry casks",
+    colour: "pale",
     tier: 1,
     profile: p(0, 4, 3, 2, 1, 2),
     notice: "Citrus and apple, unpeated. Islands are not all smoky.",
@@ -253,6 +274,7 @@ export const bottles: Bottle[] = [
     distillery: "Highland Park",
     region: "Islands",
     cask: "Sherry-seasoned oak",
+    colour: "amber",
     tier: 1,
     profile: p(2, 3, 4, 2, 1, 3),
     notice:
@@ -264,6 +286,7 @@ export const bottles: Bottle[] = [
     distillery: "Talisker",
     region: "Islands",
     cask: "Refill casks",
+    colour: "amber",
     tier: 2,
     profile: p(3, 2, 2, 4, 4, 3),
     notice:
@@ -275,6 +298,7 @@ export const bottles: Bottle[] = [
     distillery: "Jura",
     region: "Islands",
     cask: "Bourbon cask, sherry finish",
+    colour: "amber",
     tier: 1,
     profile: p(1, 3, 4, 1, 1, 2),
     notice: "Sweet and gently smoky; an easy island dram.",
@@ -286,6 +310,7 @@ export const bottles: Bottle[] = [
     distillery: "Bunnahabhain",
     region: "Islay",
     cask: "Bourbon and sherry casks",
+    colour: "amber",
     tier: 2,
     profile: p(0, 4, 4, 2, 3, 4),
     notice:
@@ -297,6 +322,7 @@ export const bottles: Bottle[] = [
     distillery: "Bruichladdich",
     region: "Islay",
     cask: "Mainly American oak",
+    colour: "pale",
     tier: 2,
     profile: p(0, 4, 3, 1, 3, 2),
     notice: "Unpeated, floral and coastal: Islay without smoke.",
@@ -307,6 +333,7 @@ export const bottles: Bottle[] = [
     distillery: "Bowmore",
     region: "Islay",
     cask: "Bourbon and sherry casks",
+    colour: "amber",
     tier: 2,
     profile: p(3, 3, 3, 1, 3, 3),
     notice:
@@ -318,6 +345,7 @@ export const bottles: Bottle[] = [
     distillery: "Caol Ila",
     region: "Islay",
     cask: "Refill casks",
+    colour: "pale",
     tier: 2,
     profile: p(4, 2, 2, 2, 4, 2),
     notice:
@@ -329,6 +357,7 @@ export const bottles: Bottle[] = [
     distillery: "Kilchoman",
     region: "Islay",
     cask: "Bourbon casks, sherry finish",
+    colour: "pale",
     tier: 2,
     profile: p(4, 3, 3, 2, 3, 2),
     notice: "A young farm distillery’s smoke: citrus, vanilla and bonfire.",
@@ -339,6 +368,7 @@ export const bottles: Bottle[] = [
     distillery: "Laphroaig",
     region: "Islay",
     cask: "Ex-bourbon casks",
+    colour: "gold",
     tier: 2,
     profile: p(5, 1, 2, 2, 5, 4),
     notice:
@@ -350,6 +380,7 @@ export const bottles: Bottle[] = [
     distillery: "Ardbeg",
     region: "Islay",
     cask: "Ex-bourbon casks",
+    colour: "pale",
     tier: 3,
     profile: p(5, 3, 3, 3, 4, 3),
     notice: "Huge smoke, but look under it for lemon, espresso and sweetness.",
@@ -360,6 +391,7 @@ export const bottles: Bottle[] = [
     distillery: "Lagavulin",
     region: "Islay",
     cask: "Ex-bourbon and sherry casks",
+    colour: "deep",
     tier: 3,
     profile: p(5, 3, 3, 2, 4, 5),
     notice:
@@ -372,6 +404,7 @@ export const bottles: Bottle[] = [
     distillery: "Glen Scotia",
     region: "Campbeltown",
     cask: "Bourbon cask, PX sherry finish",
+    colour: "amber",
     tier: 2,
     profile: p(1, 3, 4, 2, 2, 3),
     notice:
@@ -383,6 +416,7 @@ export const bottles: Bottle[] = [
     distillery: "Springbank",
     region: "Campbeltown",
     cask: "Bourbon and sherry casks",
+    colour: "gold",
     tier: 3,
     profile: p(2, 3, 2, 3, 3, 4),
     notice:
@@ -394,6 +428,7 @@ export const bottles: Bottle[] = [
     distillery: "Glengyle",
     region: "Campbeltown",
     cask: "Bourbon and sherry casks",
+    colour: "gold",
     tier: 3,
     profile: p(2, 3, 3, 2, 3, 3),
     notice: "Waxy citrus with a touch of smoke and brine.",
@@ -405,6 +440,7 @@ export const bottles: Bottle[] = [
     distillery: "Aberlour",
     region: "Speyside",
     cask: "Oloroso sherry butts, cask strength",
+    colour: "mahogany",
     tier: 3,
     profile: p(0, 4, 4, 4, 0, 5),
     notice:

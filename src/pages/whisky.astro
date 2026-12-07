@@ -6,8 +6,8 @@ import distilleries from '../../public/data/distilleries.json';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const regionColour = Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour]));
-const slim = distilleries.map(({ id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia, image }) => ({
-  id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia, image,
+const slim = distilleries.map(({ id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia }) => ({
+  id, name, lat, lon, founded, closed, region, status, visitorCentre, trails, website, wikipedia,
 }));
 const ghosts = distilleries.filter((d) => d.status !== 'active').sort((a, z) => a.name.localeCompare(z.name));
 const axes = [['smoke', 'Smoke'], ['fruit', 'Fruit'], ['sweet', 'Sweet'], ['spice', 'Spice'], ['maritime', 'Maritime'], ['body', 'Body']] as const;
@@ -68,12 +68,6 @@ const axes = [['smoke', 'Smoke'], ['fruit', 'Fruit'], ['sweet', 'Sweet'], ['spic
   <div class="grid g3">
     {ghosts.map((g) => (
       <article class="card ghost-card" data-ghost={g.id}>
-        {g.image && /^https?:\/\//i.test(g.image.src) && /^https?:\/\//i.test(g.image.page) && (
-          <figure class="photo">
-            <img src={g.image.src} alt={`${g.name} distillery`} width={g.image.width ?? undefined} height={g.image.height ?? undefined} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-            <figcaption>Photo: <a href={g.image.page} target="_blank" rel="noopener noreferrer">{g.image.credit}</a>, {g.image.licenceUrl && /^https?:\/\//i.test(g.image.licenceUrl) ? <a href={g.image.licenceUrl} target="_blank" rel="noopener noreferrer">{g.image.licence}</a> : g.image.licence} (tinted, cropped)</figcaption>
-          </figure>
-        )}
         <h3>{g.name}</h3>
         <p class="small muted">{g.region} · {g.status === 'lost' ? 'Lost' : 'Closed'}{g.founded ? ` · founded ${g.founded}` : ''}{g.closed ? ` · closed ${g.closed}` : ''}{g.founded && g.closed ? ` · ran ${g.closed - g.founded} years` : ''}</p>
         {g.owners.length > 0 && <p class="small">Owners: {g.owners.join(', ')}</p>}
@@ -86,8 +80,7 @@ const axes = [['smoke', 'Smoke'], ['fruit', 'Fruit'], ['sweet', 'Sweet'], ['spic
   <script>
     import { makeMap, L, tip } from '../lib/map';
     import { isStamped, stamp, bindXP, isHttpUrl } from '../lib/state';
-    import { photoFigure, type Photo } from '../lib/photo';
-    interface D { id: string; name: string; lat: number; lon: number; founded: number | null; closed: number | null; region: string; status: string; visitorCentre: boolean; trails: string[]; website: string | null; wikipedia: string | null; image: Photo | null }
+    interface D { id: string; name: string; lat: number; lon: number; founded: number | null; closed: number | null; region: string; status: string; visitorCentre: boolean; trails: string[]; website: string | null; wikipedia: string | null }
     const data = JSON.parse(document.getElementById('d-data')!.textContent!) as D[];
     const colours = JSON.parse(document.getElementById('d-colours')!.textContent!) as Record<string, string>;
     const map = makeMap(document.getElementById('map')!, [57.2, -4.2], 6);
@@ -103,8 +96,6 @@ const axes = [['smoke', 'Smoke'], ['fruit', 'Fruit'], ['sweet', 'Sweet'], ['spic
 
     const popup = (d: D): HTMLElement => {
       const el = document.createElement('div');
-      const fig = photoFigure(d.image, `${d.name} distillery`);
-      if (fig) el.append(fig);
       const h = document.createElement('strong'); h.textContent = d.name; el.append(h);
       const p = document.createElement('div');
       p.textContent = `${d.region} · ${d.status === 'active' ? 'Active' : d.status === 'lost' ? 'Lost' : 'Closed'}` +

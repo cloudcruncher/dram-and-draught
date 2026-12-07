@@ -1,0 +1,28 @@
+{
+ "note": "Hand-picked Wikimedia Commons photo per tasting-shelf bottle (id from src/data/tasting.ts). Only add a file that shows this exact expression; the pipeline drops any file whose licence is not free. Bottles without an entry get a drawn bottle in their typical colour. Checked by eye 2026-12-07.",
+ "photos": {
+  "glenlivet-12": "The Glenlivet - 12 yr Single Malt.JPG",
+  "glenfiddich-12": "Glenfiddich12yo.jpg",
+  "balvenie-doublewood-12": "Balvenie DoubleWood Single Malt.jpg",
+  "aberlour-12": "Aberlour 12 (5744804646).jpg",
+  "glenfarclas-15": "A bottle of Glenfarclas 15 Years Old.png",
+  "cragganmore-12": "Gragganmore Single Malt Speyside Scotch Whisky 12 years old.jpg",
+  "glenmorangie-original": "Glenmorangie - 10 years old -Scotch Whisky.JPG",
+  "dalwhinnie-15": "Dalwhinnie Single Highland Malt 15 years old.jpg",
+  "aberfeldy-12": "Aberfeldy12.png",
+  "oban-14": "Oban 14yo.jpg",
+  "clynelish-14": "Clynelish14yo.jpg",
+  "auchentoshan-american-oak": "Auchentoshan American OAK.jpg",
+  "glenkinchie-12": "Glenkinchie single malt Scotch whisky 12 year old.jpg",
+  "highland-park-12": "Bottle of Highland Park Single Malt 12y (2).JPG",
+  "talisker-10": "Talisker 10 blau voll.jpg",
+  "jura-10": "Jura Single Malt Whisky 10 years old.jpg",
+  "classic-laddie": "Bruichladdich Scottish Barley Single Malt Scotch Whisky.jpg",
+  "bowmore-12": "Bowmore Single Malt Scotch Whisky 12 years old.jpg",
+  "caol-ila-12": "Caol Ila Islay Single Malt Whisky aged 12 years.jpg",
+  "laphroaig-10": "Laphroaig - 10 years old - Scotch Whisky.JPG",
+  "ardbeg-10": "Ardbeg Ten.jpg",
+  "lagavulin-16": "Lagavulin Single Islay Malt 16.jpg",
+  "aberlour-abunadh": "Aberlour Abunadh Highland Single Malt Whisky Cask Strength (14596952096).jpg"
+ }
+}
