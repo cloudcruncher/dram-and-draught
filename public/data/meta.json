@@ -21,7 +21,7 @@
    "name": "Wikimedia Commons contributors",
    "licence": "Free licences, credited per image",
    "url": "https://commons.wikimedia.org/",
-   "used_for": "Distillery and brewery photos; author and licence shown with each photo"
+   "used_for": "Whisky bottle photos; author and licence shown with each photo"
   }
  ],
  "notes": "Whisky regions are derived from location with a few named overrides; a brewery listed in OpenStreetMap may have closed. Prices are never scraped: shop links open retailer searches."

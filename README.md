@@ -26,6 +26,7 @@ Layout: `src/pages` (home, start, whisky, beer, taste, play, learn, experiences,
 
 - Wikidata, CC0 1.0: Scottish distilleries (location, founded and closed year, owner, website, Wikipedia link).
 - OpenStreetMap contributors, ODbL 1.0: London breweries and taprooms, visitor-centre tags, and the map tiles. Attribution is shown on every map and in the footer. Derived data stays under ODbL.
+- Wikimedia Commons contributors, free licences: whisky bottle photos, hand-picked per bottle in `pipeline/bottle_photos.json` (only files showing that exact expression); author and licence shown under each photo. Bottles without a free photo, and every beer, get our own drawing: the bottle in its typical colour, or the beer in its style's colour and glass.
 - Knowledge text is original, written from producer and published sources.
 - Top 50 UK beers: ranking from [We Are Beer, Top 50 UK Beers 2026](https://wearebeer.com/top-50-uk-beers/); style, ABV and town checked against brewery, CAMRA and retailer listings (null where unverified). Update `topBeers` when a new list is published.
 

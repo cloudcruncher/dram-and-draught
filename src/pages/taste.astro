@@ -1,13 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { bottles, topBeers, tierNames, validateTasting, TOP_BEERS_SOURCE } from '../data/tasting';
-import { whiskyRegions, retailers } from '../data/knowledge';
+import { whiskyRegions, retailers, beerStyles } from '../data/knowledge';
+import CommonsPhoto from '../components/CommonsPhoto.astro';
+import { beerGlassSvg, whiskyBottleSvg, midSentence } from '../lib/drinkArt';
+import type { Photo } from '../lib/photo';
+import bottlePhotos from '../../public/data/bottle_photos.json';
 validateTasting();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rel = 'noopener noreferrer nofollow';
 const whiskyShops = retailers.filter((r) => r.drinks.includes('whisky'));
 const beerShops = retailers.filter((r) => r.drinks.includes('beer'));
 const regionColour = Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour]));
+const http = (u: string | null | undefined) => !!u && /^https?:\/\//i.test(u);
+// Only photos that will actually render; anything else falls back to the drawn bottle.
+const photos = Object.fromEntries(Object.entries(bottlePhotos as Record<string, Photo>).filter(([, p]) => http(p.src) && http(p.page)));
+const styleById = new Map(beerStyles.map((s) => [s.id, s]));
 const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region.localeCompare(z.region) || a.name.localeCompare(z.name));
 ---
 <Layout title="Tasting passport" current="taste" description="Stamp the drinks you taste, not just the places you visit: a starter whisky shelf and the UK Top 50 beers of 2026, with picks based on what you liked.">
@@ -47,6 +55,11 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
     <ul class="taste-list">
       {byTierThenRegion.map((b) => (
         <li class="card whisky" style={`border-top-color:${regionColour[b.region]}`} id={`w-${b.id}`} data-kind="whisky" data-id={b.id} data-tier={b.tier} data-region={b.region}>
+          <div class="drink-media">
+            {photos[b.id]
+              ? <CommonsPhoto photo={photos[b.id]!} alt={`Bottle of ${b.name}`} />
+              : <figure><Fragment set:html={whiskyBottleSvg(b.colour, `Drawing of a bottle of ${b.name}, ${b.colour} in colour`)} /><figcaption>Drawing: typical {b.colour} colour (no free photo of this bottle yet)</figcaption></figure>}
+          </div>
           <p class="small muted">{tierNames[b.tier]} · {b.region} · {b.cask}</p>
           <h3>{b.name}</h3>
           <p>{b.notice}</p>
@@ -66,6 +79,9 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
     <ol class="taste-list">
       {topBeers.map((b) => (
         <li class="card beer" id={`b-${b.id}`} data-kind="beer" data-id={b.id} data-tier={b.tier} data-name={`${b.brewery} ${b.name}`}>
+          {(() => { const st = styleById.get(b.styleId)!; return (
+            <div class="drink-media"><figure><Fragment set:html={beerGlassSvg(st.colour, st.glass, `Drawing of a ${st.colour} ${b.style.toLowerCase()} in a ${midSentence(st.glass)}`)} /><figcaption>Typical {st.name}: {st.colour}, served in a {midSentence(st.glass)}</figcaption></figure></div>
+          ); })()}
           <p class="small muted"><span class="rank">#{b.rank}</span> · {tierNames[b.tier]} · {b.style}{b.abv !== null && ` · ${b.abv}%`}</p>
           <h3>{b.name}</h3>
           <p class="small">{b.brewery}{b.town && `, ${b.town}`}</p>
