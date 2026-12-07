@@ -4,6 +4,8 @@ Sources (both openly licensed, attribution written into meta.json):
 - Wikidata (CC0): Scottish whisky distilleries, founded/closed year, owner, website, Wikipedia link.
 - OpenStreetMap via Overpass (ODbL 1.0): London breweries and brewery taprooms; Scottish distillery
   visitor-centre tags where mappers added them.
+- Wikimedia Commons: photos named by Wikidata (P18) or OSM tags. Each keeps its own free licence and
+  author, written next to the image; files without a free licence are dropped.
 
 Run: uv run python pipeline/build_data.py
 Writes public/data/distilleries.json, breweries.json, meta.json. Stdlib only.
@@ -11,6 +13,7 @@ Writes public/data/distilleries.json, breweries.json, meta.json. Stdlib only.
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -30,12 +33,13 @@ OVERPASS = [
 ]
 
 WIKIDATA_QUERY = """
-SELECT ?d ?dLabel ?coord ?inception ?dissolved ?ownerLabel ?website ?article WHERE {
+SELECT ?d ?dLabel ?coord ?inception ?dissolved ?ownerLabel ?website ?article ?image WHERE {
   ?d wdt:P31 wd:Q10373548 ; wdt:P17 wd:Q145 ; wdt:P625 ?coord .
   OPTIONAL { ?d wdt:P571 ?inception }
   OPTIONAL { ?d wdt:P576 ?dissolved }
   OPTIONAL { ?d wdt:P127 ?owner }
   OPTIONAL { ?d wdt:P856 ?website }
+  OPTIONAL { ?d wdt:P18 ?image }
   OPTIONAL { ?article schema:about ?d ; schema:isPartOf <https://en.wikipedia.org/> }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
@@ -433,6 +437,173 @@ def clean_name(label: str) -> str:
     return re.sub(r"\s+distillery$", "", label, flags=re.I).strip()
 
 
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+# Commons serves fixed thumbnail steps; asking for one of them avoids on-demand resizing and rate limits.
+THUMB_WIDTH = 500
+# Explicit allow-list of short names Commons templates produce. GFDL-only (needs its full text shipped),
+# NC, ND and fair-use files are not free for us to reuse.
+FREE_LICENCE = re.compile(
+    r"^(cc0( 1\.0)?|cc by(-sa)? \d\.\d( [a-z]{2,3}| igo)?|public domain( mark( 1\.0)?)?|pd-[a-z0-9-]+)$", re.I
+)
+NOT_FREE = re.compile(r"\b(nc|nd|non|fair|gfdl)\b", re.I)
+IMAGE_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
+
+
+def is_free_licence(licence: str | None) -> bool:
+    return bool(licence and FREE_LICENCE.match(licence) and not NOT_FREE.search(licence))
+
+
+def commons_file(value: str | None) -> str | None:
+    """'File:X.jpg', 'X.jpg' or a Commons FilePath/wiki/upload URL -> 'X.jpg' with spaces, else None."""
+    if not value or not isinstance(value, str):
+        return None
+    v = value.strip().split(";")[0].strip()
+    if v.startswith("http"):
+        u = urllib.parse.urlparse(v)
+        host = (u.hostname or "").lower()
+        parts = urllib.parse.unquote(u.path).split("/")
+        if host == "commons.wikimedia.org":
+            v = parts[-1]
+        elif host in IMAGE_HOSTS and len(parts) > 2 and parts[1:3] == ["wikipedia", "commons"]:
+            # .../commons/thumb/a/ab/X.jpg/800px-X.jpg names the file in the segment before the size.
+            v = parts[-2] if "thumb" in parts and re.match(r"^\d+px-", parts[-1]) else parts[-1]
+        else:  # other hosts, or a local Wikipedia upload that may be fair use
+            return None
+    v = re.sub(r"^(File|Image):", "", v, flags=re.I).replace("_", " ").strip()
+    return v if re.search(r"\.(jpe?g|png|webp|tiff?|gif)$", v, re.I) else None
+
+
+def plain(markup: str | None, limit: int = 160) -> str | None:
+    """Commons metadata is HTML: keep the text only, cut at a word boundary."""
+    if not markup:
+        return None
+    text = html.unescape(re.sub(r"<[^>]*>", " ", markup))
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0] + "…"
+    return clean_text(text) or None
+
+
+def untracked(url: str | None) -> str | None:
+    """Drop the utm_* parameters Commons adds to image URLs."""
+    if not url:
+        return None
+    u = urllib.parse.urlparse(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query) if not k.startswith("utm_")]
+    return u._replace(query=urllib.parse.urlencode(q)).geturl()
+
+
+def commons_image(info: dict) -> dict | None:
+    """One Commons imageinfo answer -> the image record we publish, or None unless free and creditable."""
+    meta = info.get("extmetadata", {})
+    val = lambda k: meta.get(k, {}).get("value")  # noqa: E731
+    licence = plain(val("LicenseShortName"), 40)
+    if not is_free_licence(licence) or val("NonFree") == "true":
+        return None
+    src = untracked(safe_url(info.get("thumburl")))
+    page = safe_url(info.get("descriptionurl"))
+    if not src or not page or urllib.parse.urlparse(src).hostname not in IMAGE_HOSTS:
+        return None
+    # CC BY/BY-SA: use the attribution the author asked for, else the author. Never invent a credit.
+    credit = plain(val("Attribution")) or plain(val("Artist"))
+    if not credit:
+        if val("AttributionRequired") == "true":
+            return None
+        credit = "Wikimedia Commons"
+    licence_url = safe_url(val("LicenseUrl"))
+    if licence_url and urllib.parse.urlparse(licence_url).hostname not in {"creativecommons.org", "www.creativecommons.org"}:
+        licence_url = None
+    return {
+        "src": src,
+        "width": info.get("thumbwidth"),
+        "height": info.get("thumbheight"),
+        "page": page,
+        "credit": credit,
+        "licence": licence,
+        "licenceUrl": licence_url,
+    }
+
+
+def commons_images(files: set[str]) -> dict[str, dict]:
+    """Licence, author and thumbnail for each Commons file. Cached per file so an API outage keeps the last answer."""
+    cache = CACHE / "commons_images.json"
+    known: dict = json.loads(cache.read_text()) if cache.exists() else {}
+    todo = sorted(files)
+    print(f"Commons: {len(todo)} images")
+    try:
+        for i in range(0, len(todo), 50):
+            body = urllib.parse.urlencode({
+                "action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo",
+                "redirects": "1", "iiprop": "url|extmetadata", "iiurlwidth": THUMB_WIDTH,
+                "iiextmetadatafilter": "Artist|Attribution|AttributionRequired|LicenseShortName|LicenseUrl|NonFree",
+                "titles": "|".join("File:" + f for f in todo[i : i + 50]),
+            }).encode()
+            data = get_json(COMMONS_API, body, timeout=60)
+            if "continue" in data:
+                raise RuntimeError("Commons answer truncated")
+            q = data["query"]
+            # The API normalises titles and follows renames: map each answer back to every name that led to it.
+            asked: dict[str, list[str]] = {}
+            for f in todo[i : i + 50]:
+                t = "File:" + f
+                for step in ("normalized", "redirects"):
+                    t = next((n["to"] for n in q.get(step, []) if n["from"] == t), t)
+                asked.setdefault(t, []).append(f)
+            for pg in q["pages"]:
+                info = (pg.get("imageinfo") or [None])[0]
+                if info:
+                    record = commons_image(info)
+                elif pg.get("missing") or pg.get("invalid"):
+                    record = None
+                else:  # no answer for this file: keep what the cache had
+                    continue
+                for f in asked.get(pg["title"], []):
+                    known[f] = record
+            # Save after every batch so a later failure keeps what already worked.
+            write_cache(cache, dict(sorted(known.items())))
+            pause(1)
+    except Exception as e:  # network or API shape: fall back to the last good answer
+        print(f"  using cached commons_images.json ({str(e)[:80]})", file=sys.stderr)
+    return {f: known[f] for f in files if known.get(f)}
+
+
+def wikidata_images(qids: set[str]) -> dict[str, str]:
+    """P18 image for a handful of Wikidata items (breweries tagged in OSM)."""
+    if not qids:
+        return {}
+    cache = CACHE / "wikidata_brewery_images.json"
+    query = "SELECT ?d ?image WHERE { VALUES ?d { %s } ?d wdt:P18 ?image }" % " ".join(
+        f"wd:{q}" for q in sorted(qids) if re.fullmatch(r"Q\d+", q)
+    )
+    try:
+        data = get_json(
+            "https://query.wikidata.org/sparql",
+            urllib.parse.urlencode({"query": query}).encode(),
+            {"Accept": "application/sparql-results+json"},
+            timeout=60,
+        )
+        write_cache(cache, data)
+    except Exception as e:
+        if not cache.exists():
+            print(f"  brewery images skipped ({str(e)[:80]})", file=sys.stderr)
+            return {}
+        data = json.loads(cache.read_text())
+    out = {}
+    for b in data["results"]["bindings"]:
+        f = commons_file(b["image"]["value"])
+        if f:
+            out.setdefault(b["d"]["value"].rsplit("/", 1)[-1], f)
+    return out
+
+
+def attach_images(rows: list[dict], files: dict[str, str]) -> None:
+    """files maps row id -> Commons file name; sets row['image'] to a record or None."""
+    found = commons_images(set(files.values()))
+    for r in rows:
+        r["image"] = found.get(files.get(r["id"], ""))
+    print(f"  {sum(1 for r in rows if r['image'])} of {len(rows)} with a free photo")
+
+
 def build_distilleries() -> list[dict]:
     print("Wikidata: Scottish distilleries")
     body = urllib.parse.urlencode({"query": WIKIDATA_QUERY}).encode()
@@ -481,6 +652,8 @@ def build_distilleries() -> list[dict]:
                 "wikipedia": safe_url(b.get("article", {}).get("value")),
             },
         )
+        if not d.get("_image"):
+            d["_image"] = commons_file(b.get("image", {}).get("value"))
         owner = b.get("ownerLabel", {}).get("value")
         if owner and not re.fullmatch(r"Q\d+", owner) and owner not in d["owners"]:
             d["owners"].append(clean_text(owner))
@@ -543,7 +716,12 @@ def build_distilleries() -> list[dict]:
         prev = merged.get(d["slug"])
         if prev is None or (bool(d["wikipedia"]), bool(d["website"])) > (bool(prev["wikipedia"]), bool(prev["website"])):
             merged[d["slug"]] = d
+        if prev is not None:  # keep a photo from whichever item had one
+            merged[d["slug"]]["_image"] = merged[d["slug"]]["_image"] or (d if merged[d["slug"]] is prev else prev)["_image"]
     out = list(merged.values())
+    attach_images(out, {d["id"]: d["_image"] for d in out if d["_image"]})
+    for d in out:
+        del d["_image"]
     out.sort(key=lambda d: d["name"])
     return out
 
@@ -566,6 +744,8 @@ def build_breweries() -> list[dict]:
     seen = set()
     out = []
     found = set()
+    files: dict[str, str] = {}
+    qids: dict[str, str] = {}
     for e in overpass(LONDON_QUERY, "london_breweries"):
         t = e.get("tags", {})
         name = t.get("name")
@@ -592,6 +772,11 @@ def build_breweries() -> list[dict]:
         )
         postcode = t.get("addr:postcode", "")
         district = re.sub(r"[^A-Z0-9]", "", postcode.split()[0].upper()) or None if postcode else None
+        f = commons_file(t.get("wikimedia_commons")) or commons_file(t.get("image"))
+        if f:
+            files[vid] = f
+        elif re.fullmatch(r"Q\d+", t.get("wikidata", "")):
+            qids[vid] = t["wikidata"]
         on_mile = 51.492 <= lat <= 51.504 and -0.085 <= lon <= -0.055
         out.append(
             {
@@ -617,6 +802,11 @@ def build_breweries() -> list[dict]:
     unchecked = [d["name"] for d in out if d["id"] not in VENUE_CHECKS]
     if unchecked:
         print(f"  note: {len(unchecked)} London venues not hand-checked yet: {', '.join(unchecked)}")
+    by_qid = wikidata_images(set(qids.values()))
+    for vid, q in qids.items():
+        if q in by_qid:
+            files[vid] = by_qid[q]
+    attach_images(out, files)
     out.sort(key=lambda d: d["name"])
     return out
 
@@ -659,6 +849,12 @@ def main() -> None:
                 "licence": "ODbL 1.0",
                 "url": "https://www.openstreetmap.org/copyright",
                 "used_for": "London breweries and taprooms; distillery visitor-centre tags",
+            },
+            {
+                "name": "Wikimedia Commons contributors",
+                "licence": "Free licences, credited per image",
+                "url": "https://commons.wikimedia.org/",
+                "used_for": "Distillery and brewery photos; author and licence shown with each photo",
             },
         ],
         "notes": "Whisky regions are derived from location with a few named overrides; a brewery listed in "

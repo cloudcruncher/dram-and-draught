@@ -158,6 +158,12 @@ textarea { width: 100%; min-height: 6rem; }
 .stamp-list li.done { border: 2px solid var(--hop); transform: rotate(-.6deg); }
 .ghost-card { opacity: .92; border-style: dashed; }
 .ghost-card h3 { color: var(--peat); }
+/* Commons photos: credit line is required by the licence, so keep it visible under every image. */
+.photo { margin: 0 0 .6rem; }
+.photo img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--line); object-fit: cover; }
+.ghost-card .photo img { aspect-ratio: 4 / 3; filter: grayscale(.6) sepia(.15); }
+.photo figcaption { font-size: .72rem; line-height: 1.3; margin-top: .25rem; opacity: .8; }
+.leaflet-popup-content .photo { width: 240px; }
 
 /* games */
 .game { max-width: 720px; }
