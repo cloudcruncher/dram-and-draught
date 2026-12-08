@@ -1,0 +1,383 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { validateTasting } from '../data/tasting';
+validateTasting();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="Flavour maps" current="flavour-map" description="Every whisky on the starter shelf and every beer style on one chart each: delicate to smoky, light to rich, pale to dark, soft to hoppy. See where your taste sits.">
+  <h1>Flavour maps</h1>
+  <p class="lead muted">The whole shelf on one chart. Drinks close together taste alike; the further apart, the bigger the change. Tap a dot to see what it is, what sits near it and whether you have tasted it. Your 👍 on the <a href={`${base}/taste/`}>Tasting passport</a> put <strong>“You”</strong> on the map.</p>
+
+  <div class="tabs" role="group" aria-label="Drink type" id="kind">
+    <button class="chip" type="button" data-kind="whisky" aria-pressed="true">Whisky</button>
+    <button class="chip" type="button" data-kind="beer" aria-pressed="false">Beer</button>
+    <button class="chip" type="button" id="names" aria-pressed="true">Show names</button>
+  </div>
+
+  <div class="fm-top">
+    <figure class="card fm-chart">
+      <svg id="fmap" viewBox="0 0 640 580" role="group" aria-labelledby="fmap-t"><title id="fmap-t">Flavour map</title></svg>
+      <figcaption class="small muted">
+        <span class="legend" id="fm-legend"></span>
+        <span id="fm-how"></span>
+      </figcaption>
+    </figure>
+    <p class="sr" role="status" id="fm-said"></p>
+    <aside class="card fm-detail" id="detail" aria-label="Chosen drink">
+      <p class="muted" style="margin:0">Choose a dot on the map (or Tab to it and press Enter) to see the drink here.</p>
+    </aside>
+  </div>
+
+  <h2 id="corners-h">By corner</h2>
+  <div class="grid g2" id="corners"></div>
+  <p class="small muted">Positions come from the same typical 0 to 5 flavour scores as <a href={`${base}/compare/`}>Compare drinks</a>, folded onto two axes, so some detail is lost: two whiskies at one spot can still differ in fruit. Beers are placed by style. Dots that share a spot are nudged apart so you can tap each one.</p>
+
+  <style is:global>
+    .fm-top { display: grid; gap: 1rem; grid-template-columns: minmax(0, 3fr) minmax(min(100%, 260px), 2fr); align-items: start; margin-top: 1rem; }
+    @media (max-width: 820px) { .fm-top { grid-template-columns: 1fr; } }
+    .fm-chart { margin: 0; }
+    #fmap { width: 100%; display: block; overflow: visible; }
+    #fmap .dot-g { cursor: pointer; outline: none; }
+    #fmap .dot-g:focus-visible .hit, #fmap .dot-g.sel .hit { stroke: var(--focus); stroke-width: 3; }
+    #fmap .lbl { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+    #fmap.nonames .lbl, #fmap .lbl-hover { display: none; }
+    #fmap .dot-g:hover .lbl, #fmap .dot-g:focus-visible .lbl, #fmap .dot-g.sel .lbl { display: inline; font-weight: 700; }
+    .fm-chart figcaption { display: grid; gap: .4rem; margin-top: .4rem; }
+    .fm-detail h2 { margin-top: 0; font-size: 1.35rem; }
+    .fm-detail ul { padding-left: 1.1rem; }
+    .fm-detail .beer-row { display: grid; gap: .3rem; justify-items: start; padding: .45rem 0; border-top: 1px solid var(--line); }
+    .fm-key { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; vertical-align: -2px; margin-right: .3rem; }
+    #corners h3 { margin-top: 0; }
+    #corners ul { padding-left: 1.1rem; margin: 0; }
+    #corners a { cursor: pointer; }
+  </style>
+
+  <script>
+    import { bottles, topBeers, tierNames } from '../data/tasting';
+    import { beerStyles, whiskyRegions } from '../data/knowledge';
+    import { getState, getVerdict, bindXP, base } from '../lib/state';
+    import type { TasteKind } from '../lib/state';
+    import { items, axesFor, tasteControls } from '../lib/taste';
+    import { targetFromVerdicts } from '../lib/recommend';
+    import type { Profile } from '../lib/recommend';
+    import { beerHex } from '../lib/drinkArt';
+    import { mapPoint, mapSpecs, cornerOf, spread, relax, mapNeighbours, placeLabels, labelBox } from '../lib/flavourMap';
+    import type { Placed } from '../lib/flavourMap';
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    // Plot area inside the 640x580 viewBox.
+    const L = 112, R = 620, T = 40, B = 500;
+    const sx = (x: number) => L + (x / 5) * (R - L);
+    const sy = (y: number) => B - (y / 5) * (B - T);
+
+    interface Dot {
+      id: string;
+      name: string;
+      short: string;
+      sub: string;
+      colour: string;
+      profile: Profile;
+      /** Beer only: the Top 50 beers of this style */
+      beers?: typeof topBeers;
+    }
+
+    const regionColour = new Map(whiskyRegions.map((r) => [r.name, r.colour]));
+    const bottleById = new Map(bottles.map((b) => [b.id, b]));
+    const styleById = new Map(beerStyles.map((s) => [s.id, s]));
+
+    // Short map names: the distillery, or the bottle name when a distillery has two bottles.
+    const perDistillery = new Map<string, number>();
+    for (const b of bottles) perDistillery.set(b.distillery, (perDistillery.get(b.distillery) ?? 0) + 1);
+    const dots: Record<TasteKind, Dot[]> = {
+      whisky: bottles.map((b) => ({
+        id: b.id,
+        name: b.name,
+        short: (perDistillery.get(b.distillery) ?? 0) > 1 ? b.name.replace(/^The /, '') : b.distillery,
+        sub: `${b.region} · ${b.cask}`,
+        colour: regionColour.get(b.region) ?? '#999',
+        profile: b.profile as unknown as Profile,
+      })),
+      beer: beerStyles.map((s) => {
+        const beers = topBeers.filter((b) => b.styleId === s.id);
+        return {
+          id: s.id,
+          name: s.name,
+          short: s.name,
+          sub: `${s.family} · ${s.abv[0]}–${s.abv[1]}% ABV · ${beers.length ? `${beers.length} in the UK Top 50` : 'none in the UK Top 50'}`,
+          colour: beerHex[s.colour],
+          profile: s.profile as unknown as Profile,
+          beers,
+        };
+      }),
+    };
+
+    const params = new URLSearchParams(location.search);
+    let kind: TasteKind = params.get('k') === 'beer' ? 'beer' : 'whisky';
+    let selected: string | null = params.get('id');
+    let showNames = true;
+
+    const $ = (id: string) => document.getElementById(id)!;
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const svg = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+      const e = document.createElementNS(SVG, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+
+    /** Tasted and liked, per dot. A beer style counts when any of its Top 50 beers does. */
+    function status(d: Dot): { tasted: boolean; liked: boolean } {
+      const s = getState();
+      if (kind === 'whisky') {
+        return { tasted: s.tasted.whisky.includes(d.id), liked: s.tasted.whisky.includes(d.id) && getVerdict('whisky', d.id) === 'up' };
+      }
+      const ids = (d.beers ?? []).map((b) => b.id).filter((id) => s.tasted.beer.includes(id));
+      return { tasted: ids.length > 0, liked: ids.some((id) => getVerdict('beer', id) === 'up') };
+    }
+
+    /** Where "You" sits: the recommender's taste target from your thumbs, on this map. */
+    function youPoint(): { x: number; y: number } | null {
+      const s = getState();
+      const tasted = new Set(s.tasted[kind]);
+      const liked = items[kind].filter((i) => tasted.has(i.id) && getVerdict(kind, i.id) === 'up').map((i) => i.profile);
+      const disliked = items[kind].filter((i) => tasted.has(i.id) && getVerdict(kind, i.id) === 'down').map((i) => i.profile);
+      const t = targetFromVerdicts(liked, disliked, axesFor(kind));
+      return t ? mapPoint(kind, t) : null;
+    }
+
+    let placed: Placed<Dot>[] = [];
+
+    function layout() {
+      placed = relax(spread(dots[kind].map((d) => ({ item: d, ...mapPoint(kind, d.profile) }))));
+    }
+
+    function drawMap() {
+      const spec = mapSpecs[kind];
+      const g = $('fmap') as unknown as SVGSVGElement;
+      g.querySelectorAll(':scope > :not(title)').forEach((n) => n.remove());
+      g.classList.toggle('nonames', !showNames);
+      $('fmap-t').textContent = `${kind === 'whisky' ? 'Whisky' : 'Beer style'} flavour map: ${spec.x.low} to ${spec.x.high} across, ${spec.y.low} to ${spec.y.high} up`;
+
+      // Quadrants, grid and corner names.
+      const mx = sx(2.5), my = sy(2.5);
+      g.append(svg('rect', { x: L, y: T, width: R - L, height: B - T, fill: 'var(--surface-2)', 'fill-opacity': 0.45, stroke: 'var(--line)', rx: 8 }));
+      for (let i = 1; i < 5; i++) {
+        g.append(svg('line', { x1: sx(i), y1: T, x2: sx(i), y2: B, stroke: 'var(--line)', 'stroke-dasharray': '2 5' }));
+        g.append(svg('line', { x1: L, y1: sy(i), x2: R, y2: sy(i), stroke: 'var(--line)', 'stroke-dasharray': '2 5' }));
+      }
+      g.append(svg('line', { x1: mx, y1: T, x2: mx, y2: B, stroke: 'var(--ink-soft)', 'stroke-opacity': 0.5 }));
+      g.append(svg('line', { x1: L, y1: my, x2: R, y2: my, stroke: 'var(--ink-soft)', 'stroke-opacity': 0.5 }));
+      const corner = (txt: string, x: number, y: number, anchor: string) =>
+        g.append(svg('text', { x, y, 'text-anchor': anchor, 'font-size': 13, 'font-style': 'italic', fill: 'var(--ink-soft)', 'aria-hidden': 'true' }, txt));
+      corner(spec.corners[0], L + 10, T + 20, 'start');
+      corner(spec.corners[1], R - 10, T + 20, 'end');
+      corner(spec.corners[2], L + 10, B - 10, 'start');
+      corner(spec.corners[3], R - 10, B - 10, 'end');
+
+      // Axis names with arrows.
+      const axisText = { 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)', 'aria-hidden': 'true' };
+      g.append(svg('text', { ...axisText, x: L, y: B + 26, 'text-anchor': 'start' }, `← ${spec.x.low}`));
+      g.append(svg('text', { ...axisText, x: R, y: B + 26, 'text-anchor': 'end' }, `${spec.x.high} →`));
+      g.append(svg('text', { ...axisText, x: 18, y: B, 'text-anchor': 'start', transform: `rotate(-90 18 ${B})` }, `← ${spec.y.low}`));
+      g.append(svg('text', { ...axisText, x: 18, y: T, 'text-anchor': 'end', transform: `rotate(-90 18 ${T})` }, `${spec.y.high} →`));
+
+      // You.
+      const you = youPoint();
+      if (you) {
+        const x = sx(you.x), y = sy(you.y);
+        g.append(svg('circle', { cx: x, cy: y, r: 30, fill: 'var(--amber-fill)', 'fill-opacity': 0.16, stroke: 'var(--amber-fill)', 'stroke-dasharray': '4 4', 'aria-hidden': 'true' }));
+        g.append(svg('text', { x, y: y - 34, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--amber)', 'aria-hidden': 'true' }, 'You'));
+      }
+
+      // Dots top to bottom (also the Tab order). Names go wherever they clear other dots and
+      // names, the selected drink first; a name with no clear spot shows on hover and focus.
+      const order = [...placed].sort((a, z) => z.dy - a.dy || a.dx - z.dx);
+      const radius = (d: Dot) => (kind === 'beer' ? 7 + Math.sqrt(d.beers?.length ?? 0) * 2.2 : 8);
+      const LH = 12;
+      const textW = (t: string) => t.length * 6.2 + 2;
+      const prio = [...order].sort((a, z) => Number(z.item.id === selected) - Number(a.item.id === selected));
+      const sides = placeLabels(
+        prio.map((p) => ({ cx: sx(p.dx), cy: sy(p.dy), r: radius(p.item), w: textW(p.item.short), h: LH })),
+        // Left of 26 is the vertical axis title; the card's padding leaves room past 640.
+        { x: 26, y: T - 12, w: 636, h: B - T + 30 },
+      );
+      const sideOf = new Map(prio.map((p, i) => [p.item.id, sides[i] ?? null]));
+      for (const p of order) {
+        const d = p.item;
+        const st = status(d);
+        const x = sx(p.dx), y = sy(p.dy);
+        const r = radius(d);
+        const grp = svg('g', { class: 'dot-g', tabindex: 0, role: 'button', 'data-id': d.id });
+        const label = `${d.name}: ${cornerOf(kind, p)}. ${d.sub}.${st.tasted ? ' Tasted.' : ''}${st.liked ? ' Liked.' : ''}`;
+        grp.setAttribute('aria-label', label);
+        if (selected === d.id) { grp.classList.add('sel'); grp.setAttribute('aria-current', 'true'); }
+        if (Math.hypot(p.dx - p.x, p.dy - p.y) > 0.05) {
+          grp.append(svg('line', { x1: sx(p.x), y1: sy(p.y), x2: x, y2: y, stroke: 'var(--ink-soft)', 'stroke-opacity': 0.4 }));
+        }
+        const hollow = kind === 'beer' && !(d.beers?.length);
+        grp.append(svg('circle', { class: 'hit', cx: x, cy: y, r, fill: hollow ? 'var(--surface)' : d.colour, stroke: st.tasted ? 'var(--ok)' : 'var(--ink-soft)', 'stroke-width': st.tasted ? 3 : 1.2 }));
+        if (hollow) grp.append(svg('circle', { cx: x, cy: y, r: r - 3.5, fill: d.colour, 'fill-opacity': 0.55, 'pointer-events': 'none' }));
+        if (st.liked) grp.append(svg('text', { x: x + r - 2, y: y - r + 4, 'font-size': 12, 'text-anchor': 'middle', 'aria-hidden': 'true' }, '★'));
+        const side = sideOf.get(d.id) ?? null;
+        const box = labelBox(side ?? (p.dx < 4.2 ? 'right' : 'left'), x, y, r, textW(d.short), LH);
+        grp.append(svg('text', { class: side ? 'lbl' : 'lbl lbl-hover', x: box.x, y: box.y + LH - 2, 'aria-hidden': 'true' }, d.short));
+        grp.addEventListener('click', () => select(d.id));
+        grp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.id); }
+        });
+        g.append(grp);
+      }
+    }
+
+    function drawLegend() {
+      const lg = $('fm-legend');
+      const key = (colour: string, text: string, extra = '') => {
+        const s = el('span');
+        const k = el('span', undefined, 'fm-key');
+        k.style.background = colour;
+        k.style.border = extra || '1px solid var(--ink-soft)';
+        k.setAttribute('aria-hidden', 'true');
+        s.append(k, text);
+        return s;
+      };
+      const parts: HTMLElement[] = kind === 'whisky'
+        ? whiskyRegions.map((r) => key(r.colour, r.name))
+        : [key('var(--surface)', 'Style with no Top 50 beer'), el('span', 'Bigger dot: more Top 50 beers; colour: the beer in the glass')];
+      parts.push(key('transparent', 'Tasted', '3px solid var(--ok)'), el('span', '★ Liked'));
+      const you = youPoint();
+      if (you) parts.push(el('span', `◌ You (from your 👍 and 👎): ${cornerOf(kind, you)}`));
+      lg.replaceChildren(...parts);
+      const spec = mapSpecs[kind];
+      $('fm-how').textContent = `Across: ${spec.x.how}. Up: ${spec.y.how}.`;
+    }
+
+    function drawCorners() {
+      const spec = mapSpecs[kind];
+      const box = $('corners');
+      box.replaceChildren(...spec.corners.map((c) => {
+        const card = el('section', undefined, `card ${kind}`);
+        card.append(el('h3', c));
+        const here = placed.filter((p) => cornerOf(kind, p) === c).sort((a, z) => a.item.name.localeCompare(z.item.name));
+        if (!here.length) { card.append(el('p', 'Nothing here yet.', 'small muted')); return card; }
+        const ul = el('ul');
+        for (const p of here) {
+          const li = el('li');
+          const a = el('a', p.item.name); a.href = `?k=${kind}&id=${encodeURIComponent(p.item.id)}`;
+          a.addEventListener('click', (e) => { e.preventDefault(); select(p.item.id); $('fmap').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+          li.append(a);
+          if (status(p.item).tasted) li.append(' ✓');
+          ul.append(li);
+        }
+        card.append(ul);
+        return card;
+      }));
+    }
+
+    function drawDetail() {
+      const box = $('detail');
+      const p = placed.find((q) => q.item.id === selected);
+      if (!p) {
+        box.replaceChildren(el('p', 'Choose a dot on the map (or Tab to it and press Enter) to see the drink here.', 'muted'));
+        return;
+      }
+      const d = p.item;
+      const h = el('h2', d.name);
+      const out: Node[] = [el('p', `${cornerOf(kind, p)} · ${d.sub}`, 'small muted'), h];
+      if (kind === 'whisky') {
+        const b = bottleById.get(d.id)!;
+        out.push(el('p', b.notice), el('p', `Level: ${tierNames[b.tier]}`, 'small'));
+        const ctl = el('p'); ctl.append(tasteControls('whisky', d.id, d.name));
+        out.push(ctl);
+      } else {
+        const s = styleById.get(d.id)!;
+        out.push(el('p', s.description));
+        if (d.beers?.length) {
+          out.push(el('h3', 'From the UK Top 50'));
+          for (const b of d.beers) {
+            const row = el('div', undefined, 'beer-row');
+            row.append(el('span', `#${b.rank} ${b.brewery} ${b.name}${b.abv !== null ? `, ${b.abv}%` : ''}`), tasteControls('beer', b.id, `${b.brewery} ${b.name}`));
+            out.push(row);
+          }
+        } else {
+          out.push(el('p', 'No beer of this style made the UK Top 50 this year: look for one in a London taproom.', 'small muted'));
+        }
+      }
+      const near = mapNeighbours(p, placed, 3);
+      if (near.length) {
+        out.push(el('h3', 'Close by on the map'));
+        const ul = el('ul');
+        for (const n of near) {
+          const li = el('li');
+          const a = el('a', n.item.name); a.href = `?k=${kind}&id=${encodeURIComponent(n.item.id)}`;
+          a.addEventListener('click', (e) => { e.preventDefault(); select(n.item.id); });
+          li.append(a);
+          ul.append(li);
+        }
+        out.push(ul);
+      }
+      const links = el('p', undefined, 'small');
+      if (kind === 'whisky') {
+        const card = el('a', 'See card'); card.href = `${base('taste/')}#w-${d.id}`;
+        links.append(card);
+        if (near[0]) {
+          const cmp = el('a', `Compare with ${near[0].item.name}`);
+          cmp.href = `${base('compare/')}?k=whisky&ids=${encodeURIComponent(`${d.id},${near[0].item.id}`)}`;
+          links.append(' · ', cmp);
+        }
+      } else if (d.beers?.length) {
+        const card = el('a', 'See beer cards'); card.href = `${base('taste/')}#b-${d.beers[0]!.id}`;
+        links.append(card);
+      }
+      if (links.childNodes.length) out.push(links);
+      box.replaceChildren(...out);
+      $('fm-said').textContent = `${d.name}, ${cornerOf(kind, p)}`;
+    }
+
+    function syncUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('k', kind);
+      if (selected) u.searchParams.set('id', selected); else u.searchParams.delete('id');
+      history.replaceState(null, '', u);
+    }
+
+    function select(id: string) {
+      selected = id;
+      syncUrl();
+      drawMap();
+      drawDetail();
+      (document.querySelector(`#fmap .dot-g[data-id="${CSS.escape(id)}"]`) as SVGGElement | null)?.focus({ preventScroll: true });
+    }
+
+    function render() {
+      document.querySelectorAll<HTMLButtonElement>('#kind [data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+      if (selected && !dots[kind].some((d) => d.id === selected)) selected = null;
+      layout();
+      syncUrl();
+      drawMap();
+      drawLegend();
+      drawCorners();
+      drawDetail();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('#kind [data-kind]').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.kind === kind) return;
+      kind = b.dataset.kind as TasteKind;
+      selected = null;
+      render();
+    }));
+    $('names').addEventListener('click', () => {
+      showNames = !showNames;
+      $('names').setAttribute('aria-pressed', String(showNames));
+      $('fmap').classList.toggle('nonames', !showNames);
+    });
+    // Tasting or thumbs changed (from the detail panel): repaint rings, stars and "You", keep the panel.
+    window.addEventListener('dd:taste', () => { drawMap(); drawLegend(); drawCorners(); });
+    render();
+    bindXP();
+  </script>
+</Layout>

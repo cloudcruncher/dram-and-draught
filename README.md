@@ -1,6 +1,6 @@
 # Dram & Draught
 
-A free, static, gamified knowledge base and passport for Scotch whisky (Scotland) and London craft beer. Map and stamp 222 distilleries (126 active, the rest "ghosts") and 101 London breweries and taprooms, earn XP and levels, learn from knowledge cards, play five games and keep a private tasting journal. A tasting passport stamps the drinks you taste (a 33-bottle starter whisky shelf and the We Are Beer Top 50 UK Beers 2026), separate from venue visits, and uses your 👍/👎 to recommend what to try next. Nine guided paths (Starter, Explorer and Enthusiast) and a four-question taste finder help newcomers start. All progress lives in your browser: `localStorage` (`dd:v1`) for XP and stamps, IndexedDB for the journal and its photos. Nothing is fetched at runtime except OpenStreetMap map tiles.
+A free, static, gamified knowledge base and passport for Scotch whisky (Scotland) and London craft beer. Map and stamp 222 distilleries (126 active, the rest "ghosts") and 101 London breweries and taprooms, earn XP and levels, learn from knowledge cards, play five games and keep a private tasting journal. A tasting passport stamps the drinks you taste (a 33-bottle starter whisky shelf and the We Are Beer Top 50 UK Beers 2026), separate from venue visits, and uses your 👍/👎 to recommend what to try next. Two flavour maps (whisky: delicate to smoky, light to rich; beer styles: pale to dark, soft to hoppy) put every drink on one chart and show where your taste sits. Nine guided paths (Starter, Explorer and Enthusiast) and a four-question taste finder help newcomers start. All progress lives in your browser: `localStorage` (`dd:v1`) for XP and stamps, IndexedDB for the journal and its photos. Nothing is fetched at runtime except OpenStreetMap map tiles.
 
 Built with Astro 7 (static output), TypeScript (strict) and Leaflet. Site base: `/dram-and-draught`.
 
@@ -20,7 +20,7 @@ npm run build              # static site into dist/
 npm run preview
 ```
 
-Layout: `src/pages` (home, start, whisky, beer, taste, play, learn, experiences, shop, journal, about), `src/layouts/Layout.astro`, `src/lib/state.ts` (XP, stamps, levels), `src/lib/journal.ts` (IndexedDB), `src/data/knowledge.ts` (hand-written knowledge base), `src/data/tasting.ts` (bottles, Top 50 beers, guided paths; `validateTasting()` fails the build on a broken reference), `src/lib/recommend.ts` (nearest-profile recommender).
+Layout: `src/pages` (home, start, whisky, beer, taste, flavour-map, compare, play, learn, experiences, shop, journal, about), `src/layouts/Layout.astro`, `src/lib/state.ts` (XP, stamps, levels), `src/lib/journal.ts` (IndexedDB), `src/data/knowledge.ts` (hand-written knowledge base), `src/data/tasting.ts` (bottles, Top 50 beers, guided paths; `validateTasting()` fails the build on a broken reference), `src/lib/recommend.ts` (nearest-profile recommender), `src/lib/flavourMap.ts` (flavour-map positions and dot layout).
 
 ## Data and licences
 

@@ -2,9 +2,9 @@
 // recommender uses. Whisky bottles are widely sold core-range expressions; profiles are
 // typical, 0-5, on the same axes as the region profiles. Beer list: see topBeers below.
 
-import type { Region } from "./knowledge";
+import type { Region } from "./knowledge.ts";
 import type { WhiskyColour } from "../lib/drinkArt";
-import { beerStyles, whiskyCards, beerCards } from "./knowledge";
+import { beerStyles, whiskyCards, beerCards } from "./knowledge.ts";
 
 /** 1 Starter, 2 Explorer, 3 Enthusiast */
 export type Tier = 1 | 2 | 3;
