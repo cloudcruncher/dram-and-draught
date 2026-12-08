@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Layout title="Compare drinks" current="taste" description="Put two or three whiskies or beers side by side: flavour chart, what differs, what they share, and which bottle to try next.">
   <h1>Compare drinks</h1>
-  <p class="lead muted">Choose two or three drinks to see their flavours side by side, what sets them apart, and <strong>which bottle to try next</strong>. Tip: on the <a href={`${base}/taste/`}>Tasting passport</a>, tap “Compare” on any card.</p>
+  <p class="lead muted">Choose two or three drinks to see their flavours side by side, what sets them apart, and <strong>which bottle to try next</strong>. Tip: on the <a href={`${base}/taste/`}>Tasting passport</a>, tap “Compare” on any card. Want the whole shelf on one chart? See the <a href={`${base}/flavour-map/`}>Flavour maps</a>.</p>
 
   <div class="tabs" role="group" aria-label="Drink type" id="kind">
     <button class="chip" type="button" data-kind="whisky" aria-pressed="true">Whisky</button>
