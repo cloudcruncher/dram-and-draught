@@ -31,11 +31,23 @@ export const whiskyAxes = [
   "body",
 ] as const;
 
+/** Blends come from many distilleries, so they sit on the shelf as their own "region". */
+export type ShelfRegion = Region | "Blended";
+export const BLENDED_COLOUR = "#b0568a";
+export type WhiskyKind = "Single malt" | "Blended malt" | "Blended Scotch";
+
 export interface Bottle {
   id: string;
   name: string;
+  /** The distillery, or for a blend the company that blends it */
   distillery: string;
-  region: Region;
+  region: ShelfRegion;
+  /** Defaults to single malt */
+  kind?: WhiskyKind;
+  /** A lesser-known bottle that punches above its fame */
+  gem?: true;
+  /** Map label when the distillery name would mislead or clash */
+  short?: string;
   cask: string;
   /** Typical colour in the glass, for the drawn bottle. Caramel colouring (E150a) can shift it. */
   colour: WhiskyColour;
@@ -446,6 +458,213 @@ export const bottles: Bottle[] = [
     notice:
       "Cask strength, around 60%. Taste it neat, then add water a few drops at a time and note how it changes.",
   },
+  // Hidden gems: single malts with less fame than flavour
+  {
+    id: "craigellachie-13",
+    name: "Craigellachie 13",
+    distillery: "Craigellachie",
+    region: "Speyside",
+    cask: "Mostly refill American oak",
+    colour: "gold",
+    tier: 2,
+    gem: true,
+    profile: p(1, 3, 2, 3, 0, 4),
+    notice:
+      "Not a typical Speysider: worm-tub condensers make it meaty, oily and a little sulphury, with pineapple and malt underneath. Taste it next to Glenlivet 12.",
+  },
+  {
+    id: "mortlach-12",
+    name: "Mortlach 12 The Wee Witchie",
+    distillery: "Mortlach",
+    region: "Speyside",
+    cask: "European and American oak",
+    colour: "amber",
+    tier: 2,
+    gem: true,
+    profile: p(0, 3, 3, 3, 0, 5),
+    notice:
+      "“The Beast of Dufftown”: a heavy, savoury Speysider with dark chocolate, cherry jam and a meaty weight. The name comes from its smallest still.",
+  },
+  {
+    id: "ben-nevis-10",
+    name: "Ben Nevis 10",
+    distillery: "Ben Nevis",
+    region: "Highland",
+    cask: "Bourbon and sherry casks",
+    colour: "gold",
+    tier: 2,
+    gem: true,
+    profile: p(1, 4, 3, 3, 0, 4),
+    notice:
+      "Waxy, fruity and big-boned, with a faint old-style smokiness. A favourite among whisky geeks that few casual drinkers have met.",
+  },
+  {
+    id: "glen-garioch-12",
+    name: "Glen Garioch 12",
+    distillery: "Glen Garioch",
+    region: "Highland",
+    cask: "Bourbon and sherry casks",
+    colour: "amber",
+    tier: 2,
+    gem: true,
+    profile: p(0, 3, 3, 3, 0, 4),
+    notice:
+      "Bottled strong and without chill filtering: malty, buttery, with baked apple and a spicy bite. Try a drop of water.",
+  },
+  {
+    id: "deanston-12",
+    name: "Deanston 12",
+    distillery: "Deanston",
+    region: "Highland",
+    cask: "Bourbon casks",
+    colour: "gold",
+    tier: 1,
+    gem: true,
+    profile: p(0, 3, 4, 2, 0, 3),
+    notice:
+      "Honey, malt and a waxy, almost creamy texture, from a distillery in an old cotton mill. Great value and easy to like.",
+  },
+  {
+    id: "ledaig-10",
+    short: "Ledaig 10",
+    name: "Ledaig 10",
+    distillery: "Tobermory",
+    region: "Islands",
+    cask: "Bourbon casks",
+    colour: "pale",
+    tier: 3,
+    gem: true,
+    profile: p(4, 2, 2, 3, 3, 4),
+    notice:
+      "The peated malt from Tobermory on Mull: earthy, briny smoke that is wilder than Islay. Compare it with Caol Ila 12.",
+  },
+  // Blends: Scotch made from many distilleries
+  {
+    id: "jw-black-12",
+    short: "JW Black 12",
+    name: "Johnnie Walker Black Label 12",
+    distillery: "Johnnie Walker",
+    region: "Blended",
+    kind: "Blended Scotch",
+    cask: "Mostly American oak, some sherry casks",
+    colour: "amber",
+    tier: 1,
+    profile: p(2, 3, 3, 2, 1, 3),
+    notice:
+      "The benchmark blend: soft vanilla and toffee from grain whisky, dried fruit from malt, and a wisp of smoke on the finish.",
+  },
+  {
+    id: "jw-green-15",
+    short: "JW Green 15",
+    name: "Johnnie Walker Green Label 15",
+    distillery: "Johnnie Walker",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "Mixed casks",
+    colour: "amber",
+    tier: 2,
+    profile: p(2, 3, 3, 3, 2, 3),
+    notice:
+      "All malt, no grain. Built around Talisker, Caol Ila, Linkwood and Cragganmore: see if you can pick out the pepper, the smoke, the flowers and the malt.",
+  },
+  {
+    id: "chivas-12",
+    short: "Chivas 12",
+    name: "Chivas Regal 12",
+    distillery: "Chivas Brothers",
+    region: "Blended",
+    kind: "Blended Scotch",
+    cask: "Mixed casks",
+    colour: "gold",
+    tier: 1,
+    profile: p(0, 3, 4, 1, 0, 2),
+    notice:
+      "Honey, ripe apple and vanilla with a Speyside heart. Smooth and round: the classic easy blend.",
+  },
+  {
+    id: "monkey-shoulder",
+    short: "Monkey Shoulder",
+    name: "Monkey Shoulder",
+    distillery: "William Grant & Sons",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "First-fill bourbon casks",
+    colour: "gold",
+    tier: 1,
+    profile: p(0, 3, 4, 2, 0, 2),
+    notice:
+      "Speyside malts married together: vanilla, orange and honey. Made for mixing, but good neat too.",
+  },
+  {
+    id: "naked-malt",
+    short: "Naked Malt",
+    name: "Naked Malt",
+    distillery: "Ian Macleod",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "First-fill sherry casks",
+    colour: "amber",
+    tier: 1,
+    profile: p(0, 4, 4, 2, 0, 3),
+    notice:
+      "Sherry-cask richness at a friendly price: raisins, toffee and orange. Compare it with Aberlour 12.",
+  },
+  {
+    id: "compass-box-artists-blend",
+    short: "Artist’s Blend",
+    name: "Compass Box Artist’s Blend",
+    distillery: "Compass Box",
+    region: "Blended",
+    kind: "Blended Scotch",
+    cask: "First-fill American oak, sherry and French oak",
+    colour: "pale",
+    tier: 1,
+    profile: p(0, 3, 4, 1, 0, 2),
+    notice:
+      "Proof that a blend can be crafted, not just cheap: bright vanilla, pear and lemon, with grain whisky doing the heavy lifting.",
+  },
+  {
+    id: "compass-box-orchard-house",
+    short: "Orchard House",
+    name: "Compass Box Orchard House",
+    distillery: "Compass Box",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "American oak",
+    colour: "pale",
+    tier: 2,
+    profile: p(0, 5, 3, 1, 0, 2),
+    notice:
+      "A basket of fruit: crisp apple, pear and apricot. Built to show off fruity malts.",
+  },
+  {
+    id: "compass-box-spice-tree",
+    short: "Spice Tree",
+    name: "Compass Box The Spice Tree",
+    distillery: "Compass Box",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "Casks fitted with toasted French oak heads",
+    colour: "amber",
+    tier: 2,
+    profile: p(0, 3, 3, 4, 0, 4),
+    notice:
+      "Clove, cinnamon and ginger over honeyed Highland malt. The spice comes from toasted French oak, not from anything added.",
+  },
+  {
+    id: "compass-box-peat-monster",
+    short: "Peat Monster",
+    name: "Compass Box The Peat Monster",
+    distillery: "Compass Box",
+    region: "Blended",
+    kind: "Blended malt",
+    cask: "American oak",
+    colour: "pale",
+    tier: 3,
+    profile: p(5, 2, 2, 2, 3, 4),
+    notice:
+      "Islay smoke softened by richer Highland malt. If Ardbeg feels too wild, start here.",
+  },
 ];
 
 // ---------------------------------------------------------------- beer
@@ -709,6 +928,82 @@ export const journeys: Journey[] = [
         ids: ["lagavulin-16", "ardbeg-10"],
         why: "Peat plus age or complexity. Compare with where you started.",
         cards: ["w-older"],
+      },
+    ],
+  },
+  {
+    id: "w-blends",
+    drink: "whisky",
+    tier: 1,
+    icon: "🎨",
+    name: "The blender’s art",
+    summary:
+      "Most Scotch sold is blended. Taste how blenders build flavour from many distilleries.",
+    steps: [
+      {
+        title: "A classic blended Scotch",
+        ids: ["jw-black-12", "chivas-12"],
+        why: "Malt and grain whisky together: soft, round and built to taste the same every year.",
+        cards: ["w-categories", "w-blending"],
+      },
+      {
+        title: "A craft blend",
+        ids: ["compass-box-artists-blend"],
+        why: "Same idea, smaller batches and fussier casks. Notice how much grain whisky brings.",
+        cards: ["w-compass-box"],
+      },
+      {
+        title: "All malt, no grain",
+        ids: ["monkey-shoulder", "naked-malt", "compass-box-orchard-house"],
+        why: "A blended malt mixes single malts only: fuller than a blend, more rounded than one distillery.",
+        cards: ["w-label-single"],
+      },
+      {
+        title: "Spot the parts",
+        ids: ["jw-green-15"],
+        why: "Four named malts in one glass. Taste Talisker or Caol Ila first, then hunt for them here.",
+        cards: [],
+      },
+      {
+        title: "Blended with a twist",
+        ids: ["compass-box-spice-tree", "compass-box-peat-monster"],
+        why: "A blend can be bold: oak spice or Islay smoke, balanced by the other malts.",
+        cards: ["w-compass-box"],
+      },
+    ],
+  },
+  {
+    id: "w-gems",
+    drink: "whisky",
+    tier: 2,
+    icon: "💎",
+    name: "Hidden gems",
+    summary:
+      "Distilleries that mostly feed blends, or simply stay quiet. Big flavour, smaller names.",
+    steps: [
+      {
+        title: "Meaty Speyside",
+        ids: ["craigellachie-13", "mortlach-12"],
+        why: "Worm tubs and odd stills make Speyside heavy and savoury. Compare with Glenlivet 12.",
+        cards: ["w-worm-tubs"],
+      },
+      {
+        title: "Big, old-style Highland malt",
+        ids: ["ben-nevis-10", "glen-garioch-12"],
+        why: "Waxy fruit from Ben Nevis, malt and spice from Glen Garioch: both bottled with plenty of body.",
+        cards: ["w-chill"],
+      },
+      {
+        title: "Easy-going value",
+        ids: ["deanston-12"],
+        why: "Honeyed and creamy, from an old cotton mill. A gem for the price.",
+        cards: [],
+      },
+      {
+        title: "Island smoke off the beaten track",
+        ids: ["ledaig-10"],
+        why: "Peat from Mull, not Islay: earthier and wilder.",
+        cards: ["w-peat-elsewhere"],
       },
     ],
   },
