@@ -184,7 +184,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     function details(p: TasteItem): [string, string | Node][] {
       if (kind === 'whisky') {
         const b = bottleById.get(p.id)!;
-        return [['Region', b.region], ['Cask', b.cask], ['Level', tierNames[b.tier]], ['What to notice', b.notice]];
+        return [['Region', b.region === 'Blended' ? 'Blend (many distilleries)' : b.region], ['Kind', b.kind ?? 'Single malt'], ['Cask', b.cask], ['Level', tierNames[b.tier]], ['What to notice', b.notice]];
       }
       const b = beerById.get(p.id)!;
       const st = styleById.get(b.styleId);

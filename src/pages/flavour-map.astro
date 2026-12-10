@@ -53,7 +53,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </style>
 
   <script>
-    import { bottles, topBeers, tierNames } from '../data/tasting';
+    import { bottles, topBeers, tierNames, BLENDED_COLOUR } from '../data/tasting';
     import { beerStyles, whiskyRegions } from '../data/knowledge';
     import { getState, getVerdict, bindXP, base } from '../lib/state';
     import type { TasteKind } from '../lib/state';
@@ -81,7 +81,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       beers?: typeof topBeers;
     }
 
-    const regionColour = new Map(whiskyRegions.map((r) => [r.name, r.colour]));
+    const regionColour = new Map<string, string>([...whiskyRegions.map((r) => [r.name, r.colour] as const), ['Blended', BLENDED_COLOUR]]);
     const bottleById = new Map(bottles.map((b) => [b.id, b]));
     const styleById = new Map(beerStyles.map((s) => [s.id, s]));
 
@@ -92,8 +92,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       whisky: bottles.map((b) => ({
         id: b.id,
         name: b.name,
-        short: (perDistillery.get(b.distillery) ?? 0) > 1 ? b.name.replace(/^The /, '') : b.distillery,
-        sub: `${b.region} · ${b.cask}`,
+        short: b.short ?? ((perDistillery.get(b.distillery) ?? 0) > 1 ? b.name.replace(/^The /, '') : b.distillery),
+        sub: `${b.kind ?? b.region}${b.gem ? ' · hidden gem' : ''} · ${b.cask}`,
         colour: regionColour.get(b.region) ?? '#999',
         profile: b.profile as unknown as Profile,
       })),
@@ -246,7 +246,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         return s;
       };
       const parts: HTMLElement[] = kind === 'whisky'
-        ? whiskyRegions.map((r) => key(r.colour, r.name))
+        ? [...whiskyRegions.map((r) => key(r.colour, r.name)), key(BLENDED_COLOUR, 'Blends')]
         : [key('var(--surface)', 'Style with no Top 50 beer'), el('span', 'Bigger dot: more Top 50 beers; colour: the beer in the glass')];
       parts.push(key('transparent', 'Tasted', '3px solid var(--ok)'), el('span', '★ Liked'));
       const you = youPoint();

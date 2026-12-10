@@ -40,7 +40,7 @@ export const items: Record<TasteKind, TasteItem[]> = {
     id: b.id,
     name: b.name,
     tier: b.tier,
-    sub: `${b.region} · ${b.cask}`,
+    sub: `${b.kind ?? b.region} · ${b.cask}`,
     profile: b.profile as unknown as Profile,
   })),
   beer: topBeers.map((b) => ({

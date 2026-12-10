@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { bottles, topBeers, tierNames, validateTasting, TOP_BEERS_SOURCE } from '../data/tasting';
+import { bottles, topBeers, tierNames, validateTasting, TOP_BEERS_SOURCE, BLENDED_COLOUR } from '../data/tasting';
 import { whiskyRegions, retailers, beerStyles } from '../data/knowledge';
 import CommonsPhoto from '../components/CommonsPhoto.astro';
 import { beerGlassSvg, whiskyBottleSvg, midSentence } from '../lib/drinkArt';
@@ -11,12 +11,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rel = 'noopener noreferrer nofollow';
 const whiskyShops = retailers.filter((r) => r.drinks.includes('whisky'));
 const beerShops = retailers.filter((r) => r.drinks.includes('beer'));
-const regionColour = Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour]));
+const regionColour: Record<string, string> = { ...Object.fromEntries(whiskyRegions.map((r) => [r.name, r.colour])), Blended: BLENDED_COLOUR };
 const http = (u: string | null | undefined) => !!u && /^https?:\/\//i.test(u);
 // Only photos that will actually render; anything else falls back to the drawn bottle.
 const photos = Object.fromEntries(Object.entries(bottlePhotos as Record<string, Photo>).filter(([, p]) => http(p.src) && http(p.page)));
 const styleById = new Map(beerStyles.map((s) => [s.id, s]));
-const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region.localeCompare(z.region) || a.name.localeCompare(z.name));
+const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || Number(a.region === 'Blended') - Number(z.region === 'Blended') || a.region.localeCompare(z.region) || a.name.localeCompare(z.name));
 ---
 <Layout title="Tasting passport" current="taste" description="Stamp the drinks you taste, not just the places you visit: a starter whisky shelf and the UK Top 50 beers of 2026, with picks based on what you liked.">
   <h1>Tasting passport</h1>
@@ -45,22 +45,23 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
   </div>
   <form class="filters" id="filters" aria-label="List filters" onsubmit="return false">
     <div><label for="f-tier">Level</label><select id="f-tier"><option value="">All levels</option>{([1, 2, 3] as const).map((t) => <option value={t}>{tierNames[t]}</option>)}</select></div>
-    <div data-only="whisky"><label for="f-region">Region</label><select id="f-region"><option value="">All regions</option>{whiskyRegions.map((r) => <option>{r.name}</option>)}</select></div>
+    <div data-only="whisky"><label for="f-region">Region</label><select id="f-region"><option value="">All regions</option>{whiskyRegions.map((r) => <option>{r.name}</option>)}<option value="Blended">Blends</option></select></div>
+    <label class="chk" for="f-gem" data-only="whisky"><input type="checkbox" id="f-gem" /> Hidden gems only</label>
     <label class="chk" for="f-todo"><input type="checkbox" id="f-todo" /> Not yet tasted</label>
   </form>
   <p class="small muted" id="count" role="status" aria-live="polite"></p>
 
   <section id="panel-whisky" aria-label="Whisky shelf">
-    <p class="small muted">Core-range bottles that UK specialists and many supermarkets stock. Shop links open a retailer search: check stock and price there.</p>
+    <p class="small muted">Core-range single malts, a few 💎 hidden gems, and blends from Johnnie Walker to Compass Box, all stocked by UK specialists and many supermarkets. Shop links open a retailer search: check stock and price there.</p>
     <ul class="taste-list">
       {byTierThenRegion.map((b) => (
-        <li class="card whisky" style={`border-top-color:${regionColour[b.region]}`} id={`w-${b.id}`} data-kind="whisky" data-id={b.id} data-tier={b.tier} data-region={b.region}>
+        <li class="card whisky" style={`border-top-color:${regionColour[b.region]}`} id={`w-${b.id}`} data-kind="whisky" data-id={b.id} data-tier={b.tier} data-region={b.region} data-gem={b.gem ? '1' : undefined}>
           <div class="drink-media">
             {photos[b.id]
               ? <CommonsPhoto photo={photos[b.id]!} alt={`Bottle of ${b.name}`} />
               : <figure><Fragment set:html={whiskyBottleSvg(b.colour, `Drawing of a bottle of ${b.name}, ${b.colour} in colour`)} /><figcaption>Drawing: typical {b.colour} colour (no free photo of this bottle yet)</figcaption></figure>}
           </div>
-          <p class="small muted">{tierNames[b.tier]} · {b.region} · {b.cask}</p>
+          <p class="small muted">{tierNames[b.tier]} · {b.kind ?? b.region} · {b.cask}{b.gem && <> · <strong class="gem">💎 Hidden gem</strong></>}</p>
           <h3>{b.name}</h3>
           <p>{b.notice}</p>
           <p class="small links">
@@ -194,6 +195,7 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
         total++;
         const show = (!f('f-tier').value || c.dataset.tier === f('f-tier').value)
           && (tab !== 'whisky' || !f('f-region').value || c.dataset.region === f('f-region').value)
+          && (tab !== 'whisky' || !f('f-gem').checked || c.dataset.gem === '1')
           && (!f('f-todo').checked || !tasted.has(c.dataset.id!));
         c.hidden = !show;
         c.classList.toggle('done', tasted.has(c.dataset.id!));
@@ -216,7 +218,7 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
       for (const r of recs) {
         const li = document.createElement('li');
         const a = document.createElement('a'); a.href = `#${k === 'whisky' ? 'w' : 'b'}-${r.item.id}`; a.textContent = r.item.name;
-        a.addEventListener('click', () => { tab = k; f('f-tier').value = ''; f('f-region').value = ''; f('f-todo').checked = false; paintList(); });
+        a.addEventListener('click', () => { tab = k; f('f-tier').value = ''; f('f-region').value = ''; f('f-gem').checked = false; f('f-todo').checked = false; paintList(); });
         const sub = document.createElement('span'); sub.className = 'small muted'; sub.style.display = 'block';
         sub.textContent = r.because ? `${r.item.sub} · because you liked ${r.because.name}` : r.item.sub;
         li.append(a, sub); ul.append(li);
@@ -230,7 +232,9 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
       const s = getState();
       const w = new Set(s.tasted.whisky.filter((id) => bottles.some((b) => b.id === id)));
       const b = new Set(s.tasted.beer.filter((id) => topBeers.some((x) => x.id === id)));
-      const regions = new Set(bottles.filter((x) => w.has(x.id)).map((x) => x.region));
+      const regions = new Set(bottles.filter((x) => w.has(x.id) && x.region !== 'Blended').map((x) => x.region));
+      const blends = bottles.filter((x) => x.region === 'Blended' && w.has(x.id)).length;
+      const gems = bottles.filter((x) => x.gem && w.has(x.id)).length;
       const top = (n: number) => topBeers.filter((x) => x.rank <= n && b.has(x.id)).length;
       const smoky = bottles.filter((x) => x.profile.smoke >= 4 && w.has(x.id)).length;
       const families = new Set(topBeers.filter((x) => b.has(x.id)).map((x) => x.styleId));
@@ -238,6 +242,8 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
         { id: 'w5', icon: '🥃', name: 'First flight', desc: 'Taste 5 whiskies', done: w.size >= 5, progress: `${Math.min(w.size, 5)}/5` },
         { id: 'w-regions', icon: '🗺️', name: 'Map in a glass', desc: 'Taste a whisky from all 6 regions', done: regions.size >= 6, progress: `${regions.size}/6` },
         { id: 'w-smoke', icon: '🔥', name: 'Peat freak', desc: 'Taste 3 heavily peated whiskies', done: smoky >= 3, progress: `${Math.min(smoky, 3)}/3` },
+        { id: 'w-blends', icon: '🎨', name: 'Blender’s eye', desc: 'Taste 3 blends', done: blends >= 3, progress: `${Math.min(blends, 3)}/3` },
+        { id: 'w-gems', icon: '💎', name: 'Gem hunter', desc: 'Taste 3 hidden gems', done: gems >= 3, progress: `${Math.min(gems, 3)}/3` },
         { id: 'w-all', icon: '🏆', name: 'Top shelf', desc: `Taste all ${bottles.length} whiskies`, done: w.size >= bottles.length, progress: `${w.size}/${bottles.length}` },
         { id: 'b-top10', icon: '🔟', name: 'Top 10', desc: 'Taste the UK Top 10', done: top(10) >= 10, progress: `${top(10)}/10` },
         { id: 'b-styles', icon: '🎨', name: 'Style spread', desc: 'Taste 6 different beer styles', done: families.size >= 6, progress: `${Math.min(families.size, 6)}/6` },
@@ -262,7 +268,7 @@ const byTierThenRegion = [...bottles].sort((a, z) => a.tier - z.tier || a.region
       const s = getState();
       document.getElementById('n-whisky')!.textContent = String(s.tasted.whisky.filter((id) => findItem('whisky', id)).length);
       document.getElementById('n-beer')!.textContent = String(s.tasted.beer.filter((id) => findItem('beer', id)).length);
-      const regions = new Set(bottles.filter((x) => s.tasted.whisky.includes(x.id)).map((x) => x.region));
+      const regions = new Set(bottles.filter((x) => s.tasted.whisky.includes(x.id) && x.region !== 'Blended').map((x) => x.region));
       document.getElementById('n-regions')!.textContent = `${regions.size}/6`;
     }
     const all = () => { paintList(); recList('whisky'); recList('beer'); paintBadges(); paintStats(); };
