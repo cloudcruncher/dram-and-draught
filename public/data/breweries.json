@@ -1040,22 +1040,6 @@
   "slug": "the-five-points-brewery-taproom"
  },
  {
-  "id": "osm-n8263743019",
-  "name": "The Goodness Brewing Company",
-  "lat": 51.59328,
-  "lon": -0.1141,
-  "kind": "taproom",
-  "district": null,
-  "street": null,
-  "website": "https://thegoodnessbrew.co/pages/taproom",
-  "openingHours": null,
-  "beerMile": false,
-  "realAle": false,
-  "tours": null,
-  "brewDay": null,
-  "slug": "the-goodness-brewing-company"
- },
- {
   "id": "osm-n9891375140",
   "name": "The Green Goddess",
   "lat": 51.47714,
